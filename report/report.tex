@@ -289,14 +289,14 @@ YOLO26n 检测 & 在 32 张验证图上将 SPPF 输出激活从 SiLU 换为 ReLU
 \par\noindent\begin{tabularx}{\linewidth}{@{}lp{45mm}X@{}}\toprule
 证据 & 对应操作 & 仓库文件与页码\\\midrule
 E01 & 手册 1--14 章，联网与自检 & 第 2 页。\code{data/robot/} 中的环境、软件包和 ROS 2 记录。\\
-E02 & 第 15、18 章，键控与监看 & 第 2--3 页。\code{movement-summary.json}、\code{drive-and-detect.mp4}。\\
-E03 & 第 16--17 章，标定与点动 & 第 4、7 页。\code{calibration.json}、\code{wrist-jaw.csv}、\code{elbow.mp4}。\\
+E02 & 第 15、18 章，键控与自检 & 第 2--3 页。\code{movement-summary.json}、\code{drive-and-detect.mp4}。\\
+E03 & 第 16--17 章，标定与点动 & 第 4、7、14 页。五轴标定、肘部录像、夹爪近照及采样。\\
 E04 & 第 19--20 章，21.1 补图规划 & 第 3 页。\code{data/maps/} 中 8 份地图、两次规划输出和地图更新日志。\\
-E05-A & 21.2--3 板端服务与实时识别 & 第 5 页。\code{data/recognition/} 及 \code{bottle-live.mp4}。\\
+E05-A & 21.2--3 板端实时识别 & 第 5 页。\code{data/recognition/} 及 \code{bottle-live.mp4}。\\
 E05-B/C & 21.4、21.7 近距与三维定位 & 第 6--7 页。相机内参、帧配对、各轮坐标、停车复核。\\
 E05-D & 检测参数的实测对照 & 第 9--10 页。两轮阈值测试和 19 张跨场景图片。\\
 E06-A/B & 21.7--9 本车示教与试夹 & 第 7--8 页。七个姿态、抓取抬升反馈与现场视频。\\
-E06-C & 抓放全程检测 & 第 8--10 页。\code{atlas-trial.mp4}，第 41、51、66 秒及对应源帧。\\\bottomrule
+E06-C & 抓放全程检测 & 第 8--10 页。\code{atlas-trial.mp4}，第 41、51、66 秒的源帧。\\\bottomrule
 \end{tabularx}\par
 \sub{个人贡献与自评}
 各成员独立填写学号、本人承担的任务、完成情况和贡献，注明证据编号并按百分制自评。
@@ -308,4 +308,31 @@ E06-C & 抓放全程检测 & 第 8--10 页。\code{atlas-trial.mp4}，第 41、5
 \end{tabularx}\par
 \sub{资料来源}
 课程组《新车从零完整操作手册》与《深度学习与强化学习：机器人实践结课任务书（修订）》。实验数据取自第 3 组采集的 ROS 2 消息、Atlas 推理输出、舵机反馈和现场影像。程序名按配套工具包中的文件名列示。
+\pagehead{14}{附录 E\quad 手册第 16、17、21 章}{夹爪近照、回撤记录与源码复核}
+\sub{用两张近照检查小幅点动}
+为减小手持拍摄角度变化的影响，我们用 SIFT 分别匹配两块防滑垫上的纹理，通过 RANSAC 剔除异常点，再比较两组平面变换在同一参考点处的投影。
+\par
+\centerline{\includegraphics[width=.385\linewidth]{../code/experiments/offline/jaw/jaw_4007.jpg}\hspace{5mm}\includegraphics[width=.385\linewidth]{../code/experiments/offline/jaw/jaw_3983.jpg}}
+\capx{图 11\quad 夹爪目标为 4007 刻度（左）和 3983 刻度（右）时的防滑垫近照。}
+\par
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}\toprule
+匹配比率上限 & 左垫内点 & 右垫内点 & 上部（px） & 中部（px） & 下部（px）\\\midrule
+0.65 & 533 & 293 & 20.42 & 20.40 & 20.51\\
+0.80 & 1048 & 554 & 20.70 & 20.47 & 20.47\\
+0.90 & 1503 & 765 & 20.62 & 20.47 & 20.42\\\bottomrule
+\end{tabularx}\par
+三组结果均按图宽 3669 像素折算。表中后三列为两垫在三个参考点的水平相对位移绝对值，范围为 20.40--20.70 像素。照片支持两垫发生相对移动的判断。防滑垫会形变，实际指间距离需用标尺测量。
+\sub{松爪与手动回撤}
+12 月 15 日下午的示教日志按北京时间记录。第 8 页的录像取自当日稍后的另一轮抓放。
+\par
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+时刻 & 现场操作 & 反馈与对照\\\midrule
+14:34:54 & 登记高位 & 手腕 1651，夹爪 5217。三帧测得瓶身在车前 32.09 cm。\\
+14:35:25 & 试夹预检 & 程序核对了六步下探路径和目标瓶位置。\\
+14:48:45 & 按键松爪 & 夹爪实测 5215，松键后保持目标为 5215。\\
+14:49:08 & 回撤至高位附近 & 手腕 1658，与高位相差 7 刻度。夹爪保持在 5215。\\\bottomrule
+\end{tabularx}\par
+\sub{按实验记录复核代码}
+\href{https://github.com/asafox2086/DL_CAR/tree/main/code}{\textbf{打开项目源码目录}}\quad 在 \code{experiments/offline/jaw/} 中运行 \code{compare.py} 可复算图 11 的纹理匹配。示教日志与 25 段轨迹保存在 \code{turtlebot/arm_observations/}，共计 6318 组关节采样。
+\src{材料\quad \code{code/experiments/offline/jaw/fit.json}、\code{code/turtlebot/arm_observations/station_teach.txt}。}
 \end{document}

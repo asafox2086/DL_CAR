@@ -1,0 +1,2 @@
+model turtlebot4 a0ba374edd1a124da1d5654dc9a1fa45bce6e5d6c5dd400d5cd902e4ade4c948
+links 38 joint_names ['wheel_drop_left_joint', 'left_wheel_joint', 'wheel_drop_right_joint', 'right_wheel_joint']

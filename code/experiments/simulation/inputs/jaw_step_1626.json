@@ -1,0 +1,51 @@
+{
+  "mac": "02:00:00:00:00:03",
+  "port": "usb-FTDI_FT232R_USB_UART_GROUP003-if00-port0",
+  "before": {
+    "11": {
+      "torque": 1,
+      "error": 0,
+      "goal": 2982,
+      "pos": 2981,
+      "current_ticks": 4,
+      "voltage": 12.4,
+      "temp": 39
+    },
+    "12": {
+      "torque": 1,
+      "error": 0,
+      "goal": 2063,
+      "pos": 2064,
+      "current_ticks": 0,
+      "voltage": 12.3,
+      "temp": 36
+    },
+    "13": {
+      "torque": 1,
+      "error": 0,
+      "goal": 2297,
+      "pos": 2298,
+      "current_ticks": 0,
+      "voltage": 12.3,
+      "temp": 33
+    },
+    "14": {
+      "torque": 1,
+      "error": 0,
+      "goal": 2646,
+      "pos": 2646,
+      "current_ticks": 0,
+      "voltage": 12.3,
+      "temp": 34
+    },
+    "15": {
+      "torque": 1,
+      "error": 0,
+      "goal": 4050,
+      "pos": 4050,
+      "current_ticks": 0,
+      "voltage": 12.3,
+      "temp": 35
+    }
+  }
+}

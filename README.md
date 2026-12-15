@@ -1,10 +1,16 @@
 # 第 3 组 · 校园垃圾捡拾机器人实验
 
-**[机器人实验报告 · 13 页](report/report.pdf)**　·　[Atlas 板端四项实验报告](atlas-labs/report.pdf)　·　[抓放全程识别录像](media/videos/atlas-trial.mp4)　·　[夹爪现场录像](media/videos/grasp-side.mp4)
+**[机器人实验报告 · 14 页](report/report.pdf)**　·　[Atlas 板端四项实验报告](atlas-labs/report.pdf)　·　[抓放全程识别录像](media/videos/atlas-trial.mp4)　·　[夹爪现场录像](media/videos/grasp-side.mp4)
 
 2026 年 12 月，第 3 组用 TurtleBot 4、OAK-D、机械臂和 Atlas 200I DK A2 做了空瓶识别与定点抓放实验。车载相机提供彩色图和深度图，Atlas 标出瓶子，车端把瓶壁上的测量点换算到底盘坐标系。停车后，机械臂按本车示教的六步路径下探、夹持、抬升，再把瓶子放回原处。
 
 ![第 3 组实验平台与目标瓶](media/photos/platform.jpg)
+
+## 实验代码和模型
+
+[按手册和报告页码查源码](code/)　·　[车端与机械臂](code/turtlebot/)　·　[采集和仿真](code/experiments/)　·　[Atlas 四项实验](code/atlas-labs/)　·　[模型下载](code/atlas-labs/models/)　·　[复现四段录像](code/media/)
+
+要跟一遍空瓶抓放，可依次查看 [Atlas 推理桥](code/turtlebot/robot/atlas_bridge.py)、[三维定位](code/turtlebot/robot/bottle_localize.py)、[示教记录](code/turtlebot/fixtures/teaching/bottle_pick_profile.json)、[抓放程序](code/turtlebot/robot/bottle_pick.py)和[逐帧结果](data/trial/)。仓库根目录运行 `python code/verify.py`，可在电脑上复核两份报告的数据和公开模型摘要。公开版的连接信息和设备标识使用示例值。
 
 ## 先看识别
 
@@ -34,15 +40,17 @@
 | 手册章节 | 报告页码 | 实测结果 | 对应材料 |
 |---|---|---|---|
 | 1–14、18 · 环境与自检 | 2 | 19 个模块导入成功，43 份部署文件通过摘要比对，12 月 15 日上午版通过 138 项离线测试 | [环境](data/robot/environment.txt) · [部署清单核对](data/robot/packages.json) · [ROS 2 话题和 TF](data/robot/ros-health.json) |
-| 15 · 底盘键控 | 3 | 三段直行合计 13.778 cm，左转 13.335° | [四段里程计读数](data/robot/movement-summary.json) · [底盘与识别演示](media/videos/drive-and-detect.mp4) |
-| 16–17 · 五轴标定 | 4 | 五轴初始位附近的往返误差最大为 2 刻度 | [五轮通信](data/robot/readback.json) · [标定](data/robot/calibration.json) · [保持](data/robot/hold.json) · [手腕与空爪](data/robot/wrist-jaw.csv) · [夹爪复测](data/robot/jaw-test.json) |
+| 15 · 底盘键控 | 3 | 三段直行合计 13.778 cm，左转 13.335° | [分段原片与 1224 条里程计](data/drive/) · [四段里程计读数](data/robot/movement-summary.json) · [底盘与识别演示](media/videos/drive-and-detect.mp4) |
+| 16–17 · 五轴标定 | 4、14 | 五轴初始位附近的往返误差最大为 2 刻度 | [五轮通信](data/robot/readback.json) · [标定](data/robot/calibration.json) · [保持](data/robot/hold.json) · [手腕与空爪](data/robot/wrist-jaw.csv) · [夹爪复测](data/robot/jaw-test.json) · [近照对照](code/experiments/offline/jaw/) · [松爪与回撤](code/turtlebot/arm_observations/station_teach.txt) |
 | 16–17 · 肘部键控 | 4 | 三段点动累计约 1.49°，另一次连续键控最大偏转 16.26° | [分段录像](media/videos/elbow.mp4) · [分段采样](data/robot/E03-elbow-samples.csv) · [连续反馈回放](media/videos/elbow-trace.mp4) · [253 个采样点](data/robot/elbow-continuous.tsv) |
 | 19–20、21.1 · 建图与补图规划 | 3 | 保存 8 份地图。两次规划分别给出直行 0.15 m 和先转 20° 再前进 0.24 m 的首段目标 | [地图文件](data/maps/) · [方案一](data/maps/plan-a.txt) · [方案二](data/maps/plan-b.txt) · [地图更新](data/maps/map-stream.txt) |
-| 21.2–3 · 部署与识别 | 5 | 两条服务分别返回 10 帧结果。实时录像的板端推理耗时中位数为 23.13 ms | [单图](data/recognition/photo-response.txt) · [CPU](data/recognition/cpu-10.txt) · [AscendCL](data/recognition/live-10.txt) · [45 帧结果](data/recognition/live-45.json) · [源图](data/recognition/live-rgb/) |
+| 21.2–3 · 部署与识别 | 5 | 两条服务分别返回 10 帧结果。实时录像的板端推理耗时中位数为 23.13 ms | [单图](data/recognition/photo-response.txt) · [直连](data/recognition/atlas-direct.txt) · [定位复测](data/recognition/atlas-bottle-recheck.txt) · [CPU](data/recognition/cpu-10.txt) · [AscendCL](data/recognition/live-10.txt) · [45 帧结果](data/recognition/live-45.json) · [源图](data/recognition/live-rgb/) |
 | 21.4、21.7 · 近距深度与定位 | 6–7 | 两次配对复测的时间差均为 0.07 ms。停车复核测得前向 32.39 cm，三次雷达匹配点为 6、9、8 | [相机内参](data/recognition/camera.json) · [配对](data/recognition/pairing.json) · [桌面首轮](data/recognition/E05_table_run1/) · [标签测距](data/recognition/label-depth.json) · [停车复核](data/robot/stationary-depth.txt) |
 | 21.7–9 · 本车示教和定点抓取 | 7–8、12 | 空爪开位 5213、闭位 6297。自动抓取时在 5660 刻度出现夹持反馈，六步抬升回到示教高位 | [验收位置与路径](data/robot/teaching.json) · [抬升记录](data/robot/lift.txt) · [下探照片](media/photos/low.jpg) · [持瓶照片](media/photos/held.jpg) |
 | 拓展 · 置信度与场景对照 | 9–10 | 两轮各 50 帧，另以 19 张图片核对跨场景表现 | [阈值一](data/recognition/conf_test_1797299155298790061/) · [阈值二](data/recognition/conf_test_1797299228122443272/) · [跨场景结果](data/recognition/cross-scene.json) |
 | 拓展 · 离线仿真与回放 | 11 | 三种瓶径共采样 270 个姿态，比较两种转向路径和四轴归位顺序。18 组模拟夹持反馈符合预期 | [瓶径](data/robot/simulation.json) · [转向](data/robot/transit_comparison.json) · [归位](data/robot/home_simulation.json) · [夹持判定](data/robot/E06-replay-result.json) |
+
+手册第 21 章第 1 节的记录包含补图规划和保存的地图，实际底盘位移来自键盘控制。第 17 章区分标定附近的小幅回位、示教高位回撤和跨姿态归位仿真。第 18 章的记录是网页服务依赖自检。
 
 ## 如何复核抓放记录
 
@@ -54,10 +62,10 @@
 
 ## Atlas 板端四项实验
 
-[板端实验报告](atlas-labs/report.pdf)收录垃圾图像分类、扩散模型表情生成、财经文本分类和 YOLO26n 目标检测，另附[实验图片](atlas-labs/figures/)和 [LaTeX 源码](atlas-labs/Atlas板端实验报告.tex)。机器人抓放使用 YOLOv5s-COCO 与 AscendCL。板端课程报告中的 YOLO26n 服务使用 ONNX Runtime CPU。
+[板端实验报告](atlas-labs/report.pdf)收录垃圾图像分类、扩散模型表情生成、财经文本分类和 YOLO26n 目标检测，另附[实验图片](atlas-labs/figures/)和 [LaTeX 源码](atlas-labs/Atlas板端实验报告.tex)。[实验四训练和导出](code/atlas-labs/yolo26_lab/)配有 [SiLU 权重](code/atlas-labs/models/baseline/best.pt)、[ReLU 权重](code/atlas-labs/models/relu/best.pt)及 [ONNX 模型](code/atlas-labs/models/relu/best.onnx)。机器人抓放使用 YOLOv5s-COCO 与 AscendCL。板端课程报告中的 YOLO26n 服务使用 ONNX Runtime CPU。
 
 ## 复核数据与生成报告
 
 在仓库根目录运行 `python report/verify.py`，可用 Python 3.9 及以上版本的标准库复核地图、里程计、关节读数、图片摘要和识别统计。
 
-[机器人报告源码](report/report.tex)使用 XeLaTeX 和 ctex，优先选用宋体和黑体，系统缺少这两款字体时使用 Fandol。仓库内已保存[矢量图和高清 PNG](report/figures/)。如需重画，安装 Matplotlib、NumPy 和 Pillow 后运行 `python report/plot.py`。保留目录结构，分别在 `report/` 和 `atlas-labs/` 内对主文件运行两次 XeLaTeX 即可生成对应 PDF。
+[机器人报告源码](report/report.tex)使用 XeLaTeX 和 ctex，优先选用宋体和黑体，系统缺少这两款字体时使用 Fandol。仓库内已保存[矢量图和高清 PNG](report/figures/)。如需重画，安装 Matplotlib、NumPy 和 Pillow 后运行 `python report/plot.py`。保留目录结构和 `code/experiments/offline/jaw/` 中的近照，分别在 `report/` 和 `atlas-labs/` 内对主文件运行两次 XeLaTeX 即可生成对应 PDF。

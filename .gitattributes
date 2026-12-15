@@ -8,3 +8,9 @@
 *.mp4 binary
 *.pdf binary
 *.pgm binary
+*.avi binary
+*.npz binary
+*.sh text eol=lf
+*.stl binary
+*.onnx binary
+*.pt binary

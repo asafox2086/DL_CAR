@@ -3,3 +3,13 @@
 *.out
 *.toc
 *.synctex.gz
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.ssh/
+*.token
+*.key
+*.pem
+id_ed25519*

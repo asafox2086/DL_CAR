@@ -1,0 +1,5 @@
+d684110d62959677f00352109666912e4d84b30612ccbf59b09732c0db2877d9  runs/yolo26-compare/baseline/weights/best.pt
+d684110d62959677f00352109666912e4d84b30612ccbf59b09732c0db2877d9  runs/yolo26-compare/baseline/weights/last.pt
+1dac4d3cfe1f4d0d392bc72e7b2abe79c7b15dcd95c4af596ca259d778672935  runs/yolo26-compare/relu/weights/best.onnx
+3f15b54ffbc05df8524877d20aafa42c3701afbef9a42bc7dbba926121748a43  runs/yolo26-compare/relu/weights/best.pt
+3f15b54ffbc05df8524877d20aafa42c3701afbef9a42bc7dbba926121748a43  runs/yolo26-compare/relu/weights/last.pt

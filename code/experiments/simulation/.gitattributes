@@ -1,0 +1,4 @@
+*.urdf binary
+*.stl binary
+*.dae binary
+inputs/*.json text eol=lf
