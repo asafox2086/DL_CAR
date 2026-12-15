@@ -1,0 +1,378 @@
+[
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058044,
+      "nanosec": 747413444
+    },
+    "latency_ms": 23.18,
+    "round_trip_ms": 194.5,
+    "frame_age_ms": 559.8,
+    "bottles": [],
+    "ns": 1797058044747413444
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058044,
+      "nanosec": 947390434
+    },
+    "latency_ms": 23.16,
+    "round_trip_ms": 179.2,
+    "frame_age_ms": 600.3,
+    "bottles": [],
+    "ns": 1797058044947390434
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058045,
+      "nanosec": 247339653
+    },
+    "latency_ms": 22.98,
+    "round_trip_ms": 180.4,
+    "frame_age_ms": 557.8,
+    "bottles": [],
+    "ns": 1797058045247339653
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058045,
+      "nanosec": 747300271
+    },
+    "latency_ms": 23.12,
+    "round_trip_ms": 179.2,
+    "frame_age_ms": 316.5,
+    "bottles": [],
+    "ns": 1797058045747300271
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058045,
+      "nanosec": 947287173
+    },
+    "latency_ms": 23.05,
+    "round_trip_ms": 176.9,
+    "frame_age_ms": 371.1,
+    "bottles": [],
+    "ns": 1797058045947287173
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058046,
+      "nanosec": 247237227
+    },
+    "latency_ms": 23.07,
+    "round_trip_ms": 177.2,
+    "frame_age_ms": 328.3,
+    "bottles": [],
+    "ns": 1797058046247237227
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058046,
+      "nanosec": 547218677
+    },
+    "latency_ms": 23.23,
+    "round_trip_ms": 179.4,
+    "frame_age_ms": 291.0,
+    "bottles": [],
+    "ns": 1797058046547218677
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058046,
+      "nanosec": 747195847
+    },
+    "latency_ms": 22.97,
+    "round_trip_ms": 188.7,
+    "frame_age_ms": 356.0,
+    "bottles": [],
+    "ns": 1797058046747195847
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058047,
+      "nanosec": 45492572
+    },
+    "latency_ms": 23.25,
+    "round_trip_ms": 181.2,
+    "frame_age_ms": 305.8,
+    "bottles": [],
+    "ns": 1797058047045492572
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058047,
+      "nanosec": 245469458
+    },
+    "latency_ms": 23.03,
+    "round_trip_ms": 180.3,
+    "frame_age_ms": 361.0,
+    "bottles": [],
+    "ns": 1797058047245469458
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058047,
+      "nanosec": 545451388
+    },
+    "latency_ms": 23.22,
+    "round_trip_ms": 176.5,
+    "frame_age_ms": 313.9,
+    "bottles": [],
+    "ns": 1797058047545451388
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058047,
+      "nanosec": 745429066
+    },
+    "latency_ms": 22.9,
+    "round_trip_ms": 175.2,
+    "frame_age_ms": 369.0,
+    "bottles": [],
+    "ns": 1797058047745429066
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058048,
+      "nanosec": 45378001
+    },
+    "latency_ms": 23.19,
+    "round_trip_ms": 173.8,
+    "frame_age_ms": 325.0,
+    "bottles": [],
+    "ns": 1797058048045378001
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058048,
+      "nanosec": 245355286
+    },
+    "latency_ms": 23.07,
+    "round_trip_ms": 187.5,
+    "frame_age_ms": 399.3,
+    "bottles": [],
+    "ns": 1797058048245355286
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058048,
+      "nanosec": 545348073
+    },
+    "latency_ms": 23.01,
+    "round_trip_ms": 186.0,
+    "frame_age_ms": 356.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7639,
+        "bbox": [
+          349,
+          264,
+          412,
+          440
+        ]
+      }
+    ],
+    "ns": 1797058048545348073,
+    "delta_ms": 0.074424,
+    "valid": 87,
+    "issue": "框内深度混杂，不能确认瓶身"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058048,
+      "nanosec": 745325276
+    },
+    "latency_ms": 23.23,
+    "round_trip_ms": 190.4,
+    "frame_age_ms": 417.6,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7826,
+        "bbox": [
+          349,
+          265,
+          412,
+          438
+        ]
+      }
+    ],
+    "ns": 1797058048745325276,
+    "delta_ms": 0.073322,
+    "valid": 15,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058049,
+      "nanosec": 45275336
+    },
+    "latency_ms": 23.03,
+    "round_trip_ms": 179.3,
+    "frame_age_ms": 363.6,
+    "bottles": [],
+    "ns": 1797058049045275336
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058049,
+      "nanosec": 345256722
+    },
+    "latency_ms": 23.2,
+    "round_trip_ms": 173.2,
+    "frame_age_ms": 313.3,
+    "bottles": [],
+    "ns": 1797058049345256722
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058049,
+      "nanosec": 545234775
+    },
+    "latency_ms": 22.96,
+    "round_trip_ms": 179.7,
+    "frame_age_ms": 375.8,
+    "bottles": [],
+    "ns": 1797058049545234775
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058049,
+      "nanosec": 845184001
+    },
+    "latency_ms": 23.01,
+    "round_trip_ms": 180.7,
+    "frame_age_ms": 336.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.6705,
+        "bbox": [
+          349,
+          317,
+          411,
+          424
+        ]
+      }
+    ],
+    "ns": 1797058049845184001,
+    "delta_ms": 0.054352,
+    "valid": 244,
+    "cluster": 217,
+    "camera_xyz": [
+      0.05217480338182018,
+      0.11828874186473519,
+      0.5
+    ]
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058050,
+      "nanosec": 145165951
+    },
+    "latency_ms": 23.09,
+    "round_trip_ms": 181.2,
+    "frame_age_ms": 306.7,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8421,
+        "bbox": [
+          350,
+          255,
+          412,
+          424
+        ]
+      }
+    ],
+    "ns": 1797058050145165951,
+    "delta_ms": 0.068078,
+    "valid": 237,
+    "cluster": 165,
+    "camera_xyz": [
+      0.05306588453625257,
+      0.08718731967576497,
+      0.5230000019073486
+    ]
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058050,
+      "nanosec": 345143491
+    },
+    "latency_ms": 23.08,
+    "round_trip_ms": 176.7,
+    "frame_age_ms": 357.9,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8479,
+        "bbox": [
+          350,
+          255,
+          412,
+          425
+        ]
+      }
+    ],
+    "ns": 1797058050345143491,
+    "delta_ms": 0.067102,
+    "valid": 235,
+    "cluster": 217,
+    "camera_xyz": [
+      0.05575162975163765,
+      0.0836191078753421,
+      0.5230000019073486
+    ]
+  }
+]

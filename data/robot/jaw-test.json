@@ -1,0 +1,340 @@
+[
+  {
+    "file": "jaw_test_1215a-101323.txt",
+    "readings": [
+      {
+        "11": {
+          "torque": 1,
+          "error": 0,
+          "goal": 3074,
+          "pos": 3075,
+          "current_ticks": -2,
+          "voltage": 12.3,
+          "temp": 33
+        },
+        "12": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2176,
+          "pos": 2177,
+          "current_ticks": -3,
+          "voltage": 12.4,
+          "temp": 33
+        },
+        "13": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2146,
+          "pos": 2144,
+          "current_ticks": 6,
+          "voltage": 12.3,
+          "temp": 32
+        },
+        "14": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2636,
+          "pos": 2633,
+          "current_ticks": 23,
+          "voltage": 12.3,
+          "temp": 33
+        },
+        "15": {
+          "torque": 1,
+          "error": 0,
+          "goal": 4031,
+          "pos": 4031,
+          "current_ticks": 0,
+          "voltage": 12.3,
+          "temp": 32
+        }
+      },
+      {
+        "id": 15,
+        "before": 4031,
+        "target": 4007,
+        "actual": 4007,
+        "error": 0
+      },
+      {
+        "id": 15,
+        "position": 4007
+      },
+      {
+        "11": {
+          "torque": 1,
+          "error": 0,
+          "goal": 3074,
+          "pos": 3075,
+          "current_ticks": -3,
+          "voltage": 12.3,
+          "temp": 34
+        },
+        "12": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2176,
+          "pos": 2177,
+          "current_ticks": -3,
+          "voltage": 12.3,
+          "temp": 32
+        },
+        "13": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2146,
+          "pos": 2145,
+          "current_ticks": 10,
+          "voltage": 12.2,
+          "temp": 32
+        },
+        "14": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2636,
+          "pos": 2633,
+          "current_ticks": 24,
+          "voltage": 12.3,
+          "temp": 34
+        },
+        "15": {
+          "torque": 1,
+          "error": 0,
+          "goal": 4007,
+          "pos": 4007,
+          "current_ticks": 0,
+          "voltage": 12.3,
+          "temp": 32
+        }
+      }
+    ]
+  },
+  {
+    "file": "jaw_test_1215b-102437.txt",
+    "readings": [
+      {
+        "11": {
+          "torque": 1,
+          "error": 0,
+          "goal": 3074,
+          "pos": 3075,
+          "current_ticks": -2,
+          "voltage": 12.3,
+          "temp": 35
+        },
+        "12": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2176,
+          "pos": 2178,
+          "current_ticks": -6,
+          "voltage": 12.3,
+          "temp": 33
+        },
+        "13": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2146,
+          "pos": 2145,
+          "current_ticks": 6,
+          "voltage": 12.2,
+          "temp": 33
+        },
+        "14": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2636,
+          "pos": 2633,
+          "current_ticks": 23,
+          "voltage": 12.3,
+          "temp": 36
+        },
+        "15": {
+          "torque": 1,
+          "error": 0,
+          "goal": 4007,
+          "pos": 4007,
+          "current_ticks": 0,
+          "voltage": 12.3,
+          "temp": 33
+        }
+      },
+      {
+        "id": 15,
+        "before": 4007,
+        "target": 3983,
+        "actual": 3983,
+        "error": 0
+      },
+      {
+        "id": 15,
+        "position": 3983
+      },
+      [
+        [
+          4007,
+          0
+        ],
+        [
+          4007,
+          0
+        ],
+        [
+          4006,
+          0
+        ],
+        [
+          4001,
+          -6
+        ],
+        [
+          3991,
+          -9
+        ],
+        [
+          3984,
+          -5
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          -4
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ],
+        [
+          3983,
+          0
+        ]
+      ],
+      {
+        "11": {
+          "torque": 1,
+          "error": 0,
+          "goal": 3074,
+          "pos": 3075,
+          "current_ticks": -3,
+          "voltage": 12.3,
+          "temp": 35
+        },
+        "12": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2176,
+          "pos": 2178,
+          "current_ticks": -2,
+          "voltage": 12.3,
+          "temp": 33
+        },
+        "13": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2146,
+          "pos": 2145,
+          "current_ticks": 15,
+          "voltage": 12.3,
+          "temp": 33
+        },
+        "14": {
+          "torque": 1,
+          "error": 0,
+          "goal": 2636,
+          "pos": 2633,
+          "current_ticks": 22,
+          "voltage": 12.3,
+          "temp": 36
+        },
+        "15": {
+          "torque": 1,
+          "error": 0,
+          "goal": 3983,
+          "pos": 3983,
+          "current_ticks": 0,
+          "voltage": 12.3,
+          "temp": 33
+        }
+      }
+    ]
+  }
+]

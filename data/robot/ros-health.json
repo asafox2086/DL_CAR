@@ -1,0 +1,82 @@
+[
+  {
+    "item": "turtlebot4.service",
+    "status": true,
+    "details": "active"
+  },
+  {
+    "item": "雷达数据",
+    "status": true,
+    "details": "新消息 98 条，有效回波 562"
+  },
+  {
+    "item": "里程计数据",
+    "status": true,
+    "details": "新消息 260 条，速度 0.0"
+  },
+  {
+    "item": "电量数据",
+    "status": true,
+    "details": "新消息 3 条，电量 96.0%"
+  },
+  {
+    "item": "停靠数据",
+    "status": true,
+    "details": "新消息 13 条，在座=False"
+  },
+  {
+    "item": "车轮数据",
+    "status": true,
+    "details": "新消息 406 条"
+  },
+  {
+    "item": "危险状态数据",
+    "status": true,
+    "details": "新消息 52 条，事件数=1"
+  },
+  {
+    "item": "雷达时钟",
+    "status": true,
+    "details": 0.151
+  },
+  {
+    "item": "里程计时钟",
+    "status": true,
+    "details": 0.091
+  },
+  {
+    "item": "相机图像",
+    "status": true,
+    "details": "/oakd/rgb/preview/image_raw，新帧 100 条"
+  },
+  {
+    "item": "TF odom → base_link",
+    "status": true,
+    "details": "已连接"
+  },
+  {
+    "item": "TF base_link → rplidar_link",
+    "status": true,
+    "details": "已连接"
+  },
+  {
+    "item": "软件包 turtlebot4_navigation",
+    "status": true,
+    "details": "/opt/ros/humble"
+  },
+  {
+    "item": "软件包 slam_toolbox",
+    "status": true,
+    "details": "/opt/ros/humble"
+  },
+  {
+    "item": "软件包 nav2_map_server",
+    "status": true,
+    "details": "/opt/ros/humble"
+  },
+  {
+    "item": "车载网页依赖",
+    "status": true,
+    "details": "OpenCV 和 NumPy"
+  }
+]

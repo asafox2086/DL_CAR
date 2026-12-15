@@ -1,0 +1,6 @@
+depth {"x": 0.32394026143051147, "y": 0.0011861339015229594, "z": 0.12418109973424851, "stamp_ns": 1797062162426364993, "bbox": [272, 181, 371, 478], "valid_points": 48, "pair_ms": 0.1, "method": "aligned_depth", "frames": 3, "spread_mm": 2.5, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+target_in_mission_window True
+stationary_bottle PASS
+matches {"1797062162808892051": 6, "1797062162924914744": 4, "1797062163060005857": 5}
+support_scans 3 distinct_beams 4 bins [2, 3, 4, 5]
+no velocity publisher True

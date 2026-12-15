@@ -1,0 +1,15 @@
+{
+  "frames": 42,
+  "bottle": 42,
+  "paired": 40,
+  "sampled": 247,
+  "min_valid_points": 28,
+  "valid_min_med_max": [
+    0,
+    13.0,
+    30
+  ],
+  "cluster_frames": 0,
+  "saved": 1,
+  "confirmed": null
+}

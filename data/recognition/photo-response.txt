@@ -1,0 +1,3 @@
+health ready
+HTTP 200 reports/bottle_1212_a/rgb.jpg 255 ms
+{"backend": "AscendCL", "model": "YOLOv5s-COCO", "latency_ms": 23.08, "detections": [{"class_id": 39, "label": "bottle", "confidence": 0.6454, "bbox": [246, 257, 292, 375]}]}

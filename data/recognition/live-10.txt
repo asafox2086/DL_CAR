@@ -1,0 +1,3 @@
+【检测】订阅 /atlas/yolo/detections。请先启动已部署的 Atlas 推理和 ROS 桥。
+【通过】收到 10 帧识别，最近一帧检测数量：0
+{"backend": "AscendCL", "model": "YOLOv5s-COCO", "bottles": [], "latency_ms_median": 23.0, "round_trip_ms_median": 174.9, "frame_age_ms_median": 315.8}
