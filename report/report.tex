@@ -1,0 +1,70 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage[unicode,hidelinks]{hyperref}
+\graphicspath{{../media/photos/}}
+\hypersetup{pdftitle={校园垃圾捡拾机器人：定点抓放实验},pdfauthor={第3组}}
+\pagestyle{plain}
+\setlength{\parindent}{2em}\setlength{\parskip}{4pt}\renewcommand{\arraystretch}{1.3}
+\newcommand{\capline}[1]{\par{\centering\small #1\par}}
+\begin{document}
+\begin{center}{\LARGE\bfseries 校园垃圾捡拾机器人定点抓放实验}\par
+第 3 组\quad 实机记录：2026 年 12 月 12 日、15 日\end{center}
+\section*{实验目的与结果}
+本组以空饮料瓶为对象，先测量移动底盘与机械臂的响应，再将车载相机的瓶身定位结果与示教姿态对应，在底盘静止时完成夹持、抬升和原位放回。最后一次抓放录像中，Atlas 返回 376 个源帧的检测结果，每帧均检出瓶子。抬升前、抬起后和放回后三个时刻，瓶身检测框下缘的纵坐标分别为 477、451 和 478 像素。
+\section*{平台与实验步骤}
+TurtleBot 4 搭载 Create 3 底盘、OAK-D 相机、激光雷达和五轴机械臂。车载 ROS 2 Humble 提供彩色图像、深度图、雷达扫描与里程计。Atlas 对彩色图像执行 YOLOv5s-COCO 推理，车端按源时间戳配对检测框与深度图，取框内有效点，换算为底盘坐标系中的瓶身表面位置。
+\begin{center}\includegraphics[width=.49\linewidth,height=42mm,keepaspectratio]{platform.jpg}\hfill
+\includegraphics[width=.47\linewidth,height=42mm,keepaspectratio]{gripper-side.jpg}\end{center}
+\capline{图 1\quad 左为本组设备与瓶子，右为现场视频中的夹爪和瓶口。}
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+任务书关口 & 实验操作与观测结果\\\midrule
+E01 接入与自检 & 核对本组小车与 Atlas 的连接，车端成功导入 19 个模块，定位到建图、导航与相机软件包。\\
+E02 底盘与传感器 & 键控直行、转向和停车，读取里程计、雷达及相机反馈。\\
+E03 机械臂 & 读取 11--15 号舵机，登记初始姿态，记录肘部点动与抓放路径。\\
+E04 建图 & 使用激光扫描与里程计更新栅格地图，保存移动前后的 PGM 和 YAML。\\
+E05 识别定位 & 获取瓶身检测框，配对深度并变换到 \texttt{base\_link}。\\
+E06 定点抓取 & 核对停车位置，按示教路径进爪、夹持、抬升及原位放回。\\\bottomrule
+\end{tabularx}
+\newpage
+\section*{底盘、地图与关节测量}
+底盘依次完成直行、直行、左转和直行。三段直行的里程计位移为 3.897、6.278 和 3.603 cm，合计 13.778 cm。左转段转角为 $13.335^\circ$，伴随 0.21 cm 位移。四段记录的末次线速度和角速度均为零。
+\begin{center}\includegraphics[width=.475\linewidth,height=40mm]{map_before.png}\hfill
+\includegraphics[width=.475\linewidth,height=40mm]{map_after.png}\end{center}
+\capline{图 2\quad 前两段直行前（左）与直行后（右）的地图。黑为占用，白为空闲，灰为未知。}
+两次采图的分辨率均为 5 cm/格。前两段累计前进约 10.18 cm，地图由 $302\times172$ 格扩展为 $303\times176$ 格，已观测空闲格由 11,981 增至 14,404，增加 2,423 个。两份地图分别保留各自原点，便于按实际坐标比较。
+
+机械臂依次读取底座、肩、肘、腕与夹爪的编码器。首次标定回程相对登记初始位的五轴最大误差为 2 刻度。另一次肘部连续键控的 253 个采样点中，最大偏转为 $16.26^\circ$。抓放使用单独记录的高位和下探路径，腕部沿六个示教目标逐段接近瓶口，反向经过这些目标时抬升瓶子。
+\section*{停车位置与瓶身深度复核}
+首轮近距检测中，14 帧均检出瓶子，其中 13 帧完成深度配对。12 月 15 日的一次静止复核在瓶身区域保留 97 个有效点。程序取连续三帧的位置估计，并用三帧的空间离散度衡量稳定性。
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+静止复核量 & 实测值\\\midrule
+瓶身表面点（前、左、上）& $(32.39,\,-0.47,\,13.15)$ cm\\
+彩色与深度帧时间差 & 0.1 ms\\
+三帧空间离散度 & 3.8 mm\\
+连续三次雷达扫描的匹配点数 & 6、9、8\\\bottomrule
+\end{tabular}\end{center}
+此处左向坐标为负，表示瓶身位于车体中心线右侧。测得前向距离落在本组设定的 27.5--32.5 cm 停车范围内，横向偏移量小于 7.5 cm。深度测量对应可见瓶壁；透明瓶身的背景透射和夹爪遮挡会改变有效点的分布。
+\newpage
+\section*{抓放过程与全程识别}
+操作员先登记空爪开位与闭位，再记录腕部从高位到瓶口的六步路径。示教开位为 5213 刻度，空爪闭位为 6297 刻度。一次持瓶记录中，15 号夹爪在 5660 刻度建立夹持反馈，电流读数为 65 个原始刻度。瓶身限制了夹爪继续闭合，腕部随后沿原路回到示教高位。放回时腕部下探，现场观察瓶底承重后松爪，再撤回空爪。
+
+12 月 15 日 17:44:43 至 17:46:18 的 Atlas 记录给出了整段动作期间的检测框。下表使用原始图像的像素坐标，$y$ 自上而下增大。三个时刻的检测框下缘先上移 26 像素，随后回到与起点相差 1 像素的位置。该变化与视频中瓶身抬起、落回的顺序一致。实际抬升高度需要同期深度和相机几何关系换算。
+\begin{center}
+\includegraphics[width=.319\linewidth]{frame-161.jpg}\hfill
+\includegraphics[width=.319\linewidth]{frame-201.jpg}\hfill
+\includegraphics[width=.319\linewidth]{frame-261.jpg}
+\end{center}
+\capline{图 3\quad 抬升前、抬起与放回后的车载图像。白框依次来自第 161、201、261 条检测。}
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+源帧序号 & 相对首帧时间 & 框上缘 $y$ & 框下缘 $y$\\\midrule
+161 & 40.9 s & 226 & 477\\201 & 51.1 s & 197 & 451\\261 & 66.4 s & 225 & 478\\\bottomrule
+\end{tabular}\end{center}
+\subsection*{识别结果与复核方式}
+相邻首末源帧间隔为 95.69 s。376 条识别结果全部匹配到对应原图，每帧的最高瓶子置信度中位数为 0.8605，范围为 0.5404--0.8927。板端推理耗时中位数为 23.12 ms，车板往返耗时中位数为 186.7 ms。往返时间包含发送图像、接收结果等环节。两项耗时分别反映模型执行速度和整条识别链路的响应速度。
+
+车载录像左上方的标签随瓶身移动，画面下方显示结果序号、时间戳和耗时。复核时可按序号在 \texttt{frames.csv} 中查找原图，再从 \texttt{detections.jsonl} 读取框坐标。现场录像提供另一视角，可观察夹爪与瓶口的相对位置。
+\subsection*{附录材料}
+同仓库的《Atlas 板端实验报告》收录垃圾图像分类、表情生成、财经文本分类和 YOLO26n 检测实验。该报告记录的 YOLO26n 服务使用 ONNX Runtime CPU；本次抓放录像记录的检测服务使用 AscendCL 运行 YOLOv5s-COCO。
+\end{document}
