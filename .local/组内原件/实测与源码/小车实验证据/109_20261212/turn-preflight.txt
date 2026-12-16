@@ -1,0 +1,23 @@
+{'safety_override': 'none', 'wheels_stop_threshold_sec': 0.5}
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 573, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 77.99999713897705, "voltage": 15.29699993133545}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "scan": {"valid_returns": 559, "frame": "rplidar_link"}, "wheels": {"enabled": true}, "hazards": {"count": 0, "types": [], "events": []}, "dock": {"docked": false}, "battery": {"percent": 77.99999713897705, "voltage": 15.29699993133545}}, "ready": true}
+cmd_vel publishers [('teleop_twist_joy_node', '/'), ('whu_cleanup_manager', '/'), ('whu_cleanup_manager', '/')]
+nearest points by angle, metres from base_link
+-180 60 1.309
+-150 73 0.61
+-120 34 1.164
+-90 0 None
+-60 17 7.187
+-30 76 1.996
+0 71 0.536
+30 40 2.037
+60 0 None
+90 38 1.067
+120 90 1.128
+150 60 1.778
+forward None turn None

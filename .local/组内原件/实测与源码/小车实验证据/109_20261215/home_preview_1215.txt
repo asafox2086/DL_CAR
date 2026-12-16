@@ -1,0 +1,4 @@
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0", "motors": {"11": {"torque": 1, "error": 0, "goal": 3074, "pos": 3075, "current_ticks": -1, "voltage": 12.3, "temp": 33}, "12": {"torque": 1, "error": 0, "goal": 2176, "pos": 2178, "current_ticks": -3, "voltage": 12.3, "temp": 31}, "13": {"torque": 1, "error": 0, "goal": 2146, "pos": 2144, "current_ticks": 15, "voltage": 12.2, "temp": 29}, "14": {"torque": 1, "error": 0, "goal": 2636, "pos": 2633, "current_ticks": 23, "voltage": 12.3, "temp": 31}, "15": {"torque": 1, "error": 0, "goal": 4031, "pos": 4031, "current_ticks": 0, "voltage": 12.3, "temp": 32}}}
+【归位规划】按当前关节位置搜索返回路径，不要求匹配旧路线 {"start": [3075, 2178, 2144, 2633, 4031], "home": [3266, 2322, 1907, 2936, -211]}
+【停止】 {"reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}
+{"status": "blocked", "at": 1797300521.8761122, "start": [3075, 2178, 2144, 2633, 4031], "home": [3266, 2322, 1907, 2936, -211], "reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}

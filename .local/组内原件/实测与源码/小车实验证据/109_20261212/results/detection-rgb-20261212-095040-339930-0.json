@@ -1,0 +1,1 @@
+{"model_id": "course.yolo26n", "version": "relu-coco-20261125", "task": "detection", "image_size": [640, 480], "count": 0, "detections": [], "nms_mode": "end_to_end", "score_threshold": 0.25, "backend": "onnxruntime-cpu", "inference_ms": 375.166, "letterbox": {"width": 640, "height": 640, "resized_width": 640, "resized_height": 480, "left": 0, "top": 80}}

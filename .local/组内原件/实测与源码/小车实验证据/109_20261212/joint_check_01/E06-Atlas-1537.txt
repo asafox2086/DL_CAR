@@ -1,0 +1,9 @@
+【检测】订阅 /atlas/yolo/detections。请先启动已部署的 Atlas 推理和 ROS 桥。
+【通过】收到 10 帧识别，最近一帧检测数量：3
+{"backend": "AscendCL", "model": "YOLOv5s-COCO", "bottles": [], "latency_ms_median": 23.1, "round_trip_ms_median": 194.4, "frame_age_ms_median": 866.5}
+【检测】等待 Atlas 瓶子识别、配对深度及相机到底盘的坐标。
+【进度】画面中需要一个清楚的瓶子
+【进度】画面中需要一个清楚的瓶子
+【进度】画面中需要一个清楚的瓶子
+【进度】画面中需要一个清楚的瓶子
+【待处理】缺少三帧一致的定位。画面中需要一个清楚的瓶子

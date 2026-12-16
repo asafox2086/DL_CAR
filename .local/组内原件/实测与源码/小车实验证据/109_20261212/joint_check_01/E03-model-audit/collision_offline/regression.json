@@ -1,0 +1,59 @@
+{
+  "scope": "offline_model_only",
+  "model_sha256": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f",
+  "versions": {
+    "python-fcl": "0.7.0.11",
+    "numpy": "2.6.0rc1"
+  },
+  "meshes": {
+    "bumper_collision.dae": {
+      "sha256": "f727eaf549c0a2fdd546af9703f2a518d75c4dc6ea4628662dce8898b05d51dd",
+      "triangles": 766
+    },
+    "chain_link1.stl": {
+      "sha256": "d2b84e13ccd3f923148bb26c95723bb3c9e7af0a7cc85cd315ee70ce7629dd1f",
+      "triangles": 21376
+    },
+    "chain_link2.stl": {
+      "sha256": "20a6cc8a673b90ab02f97e4c2f0437ff692e71daded8a82a77b54254ae877c66",
+      "triangles": 7866
+    },
+    "chain_link3.stl": {
+      "sha256": "e6904447bca7888acb6a3a170d220b12e92f6dbf53c560987527cfd115f6eb19",
+      "triangles": 18412
+    },
+    "chain_link4.stl": {
+      "sha256": "9da72baf0854e0335bf0fe199da3676c57625e17277a4fa455b995130b29ffab",
+      "triangles": 15638
+    },
+    "chain_link5.stl": {
+      "sha256": "75e7596295dd5f5cbc68d81b2c875058f28721f98d7402d2d431ccf2334b57a6",
+      "triangles": 12958
+    },
+    "chain_link_grip_l.stl": {
+      "sha256": "fb4dfabe68712bbba34deb9f8469f9187009c07579dccd5401b82d08de425267",
+      "triangles": 2682
+    },
+    "chain_link_grip_r.stl": {
+      "sha256": "a5bfc10a067c806a19062e2fcb58989623a09edc0e9bbc4fd735a56d83f99752",
+      "triangles": 2712
+    }
+  },
+  "count": 14,
+  "passed": [
+    "neutral_49_pairs",
+    "neutral_chassis_reference",
+    "neutral_lidar_reference",
+    "neutral_camera_reference",
+    "fixture_63_pairs",
+    "near_fixture_touch",
+    "far_fixture_gap",
+    "analytic_50mm_gap",
+    "opposite_finger_mimic",
+    "joint_rotation_in_local_frame",
+    "reject_extra_keys",
+    "reject_missing_joint",
+    "reject_nan",
+    "reject_out_of_model_limit"
+  ]
+}

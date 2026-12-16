@@ -1,0 +1,14 @@
+第 3 组小车实验交接
+版本：main 分支（用 git log -1 查看当前提交）
+仅供获授权组员使用。本私有仓库已包含全部接入资料与实测分卷：
+.local/team.json、.local/turtlebot、.local/组内原件。
+请不要把仓库改为公开，也不要把 .local 内容或解锁文件转发到公开位置。
+
+1. 克隆到本机可写的短路径。先读 docs/README.md。原版操作手册与板卡登录说明在 .local/组内原件，查看 ubuntu 默认密码及课堂口令说明。账号设置以管理员现行分配为准。
+2. 首次密码登录只需 Windows PowerShell 和 OpenSSH 客户端。连接实验室网络，在仓库根目录双击 Login.cmd，在终端按提示输入课堂口令和验证码。退出输入 exit。
+3. 使用实验模块时，在包含 tools 文件夹的 DL_CAR 目录打开 PowerShell，准备 Python 3.9 及以上（建议 3.12），按照指南安装依赖，再运行 python tools/prepare_team.py --check。
+4. 在 Windows 执行 .\tools\team.ps1 -Action Enroll 登记自己的公钥，按需将本机密钥载入 ssh-agent，然后用 .\tools\team.ps1 -Action Check 和 .\tools\team.ps1 -Module Group3Check 核对部署和现场状态。
+5. 抓放复现看 docs/README.md 第 3、4 节。车上当前状态优先，原始配置仅供核对。更换电脑复用车端配置。个人私钥只在本机生成，推理令牌由车端申请。
+6. 实验报告在 report/report.pdf，任务书在 docs/course，六关进度在 docs/progress.md，源程序在 code，整理后的实测记录在 data，演示片在 media，原始试验包在 .local/组内原件/实测与源码。
+
+仓库已包含 access 下七个加密文件对应的还原结果，无需解锁文件。个人 SSH 私钥和推理令牌仍不随仓库分发。

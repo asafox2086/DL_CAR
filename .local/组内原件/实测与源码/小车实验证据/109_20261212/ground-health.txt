@@ -1,0 +1,30 @@
+【说明】本检查不发速度、不使能机械臂，不修改ROS域或底盘保护。
+【通过】turtlebot4.service：active
+【检测】采集实时消息，逐项通过就立即输出。
+【收到连续新数据】雷达 /scan
+【收到连续新数据】里程计 /odom
+【收到连续新数据】停靠 /dock_status
+【收到连续新数据】车轮 /wheel_status
+【收到连续新数据】危险状态 /hazard_detection
+【收到连续新数据】电量 /battery_state
+【通过】雷达数据：新消息 98 条，有效回波 562
+【通过】里程计数据：新消息 260 条，速度 0.0
+【通过】电量数据：新消息 3 条，电量 96.0%
+【通过】停靠数据：新消息 13 条，在座=False
+【通过】车轮数据：新消息 406 条
+【通过】危险状态数据：新消息 52 条，事件数=1
+【环境】{"ROS_DISTRO": "humble", "ROS_DOMAIN_ID": "96", "RMW_IMPLEMENTATION": "rmw_cyclonedds_cpp", "ROS_DISCOVERY_SERVER": null, "FASTRTPS_DEFAULT_PROFILES_FILE": null}
+【实际节点】[('joy_linux_node', '/'), ('launch_ros_1279', '/'), ('turtlebot4_diagnostics', '/'), ('whu_cleanup_vision_client', '/'), ('turtlebot4_node', '/'), ('rplidar_composition', '/'), ('oakd_container', '/'), ('oakd', '/'), ('teleop_twist_joy_node', '/'), ('newcomer_health_3971', '/'), ('analyzers', '/'), ('slam_toolbox', '/'), ('transform_listener_impl_aaaaeda8d450', '/'), ('mobility', '/_internal'), ('kinematics_engine', '/_internal'), ('composite_hazard', '/_internal'), ('stasis', '/_internal'), ('motion_control', '/'), ('mobility_monitor', '/'), ('ui_mgr', '/'), ('robot_state', '/'), ('static_transform', '/'), ('system_health', '/'), ('left_wheel_drop_stf', '/'), ('right_wheel_drop_stf', '/'), ('whu_cleanup_manager', '/'), ('whu_cleanup_tf_receiver', '/'), ('robot_state_publisher', '/')]
+【通过】雷达时钟：0.151
+【通过】里程计时钟：0.091
+【通过】相机图像：/oakd/rgb/preview/image_raw，新帧 100 条
+【通过】TF odom → base_link：已连接
+【通过】TF base_link → rplidar_link：已连接
+【通过】软件包 turtlebot4_navigation：/opt/ros/humble
+【通过】软件包 slam_toolbox：/opt/ros/humble
+【通过】软件包 nav2_map_server：/opt/ros/humble
+【通过】车载网页依赖：OpenCV 和 NumPy
+【行驶判定】已离座；移动还需键盘控制器再次检查危险、余量和电量。
+【串口清单】usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0, usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+【未执行】机械臂总线检测；确认型号与独立电源后加 --arm。仅USB出现不代表机械臂可用。
+【报告】/home/ubuntu/tb4_start/reports/20261212_015935.json

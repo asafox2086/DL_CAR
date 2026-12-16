@@ -1,0 +1,42 @@
+Format: Bloom subset of https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: irobot_create_description
+
+Files: See file headers in repository for details
+test_actual_ArmHome_input (test_capture.Checks.test_actual_ArmHome_input) ... ok
+test_drift (test_capture.Checks.test_drift) ... ok
+test_empty (test_capture.Checks.test_empty) ... ok
+test_failing_voltage (test_capture.Checks.test_failing_voltage) ... ok
+test_gap (test_capture.Checks.test_gap) ... ok
+test_multi (test_capture.Checks.test_multi) ... ok
+test_passive (test_capture.Checks.test_passive) ... ok
+test_real_config (test_capture.Checks.test_real_config) ... ok
+test_signed (test_capture.Checks.test_signed) ... ok
+test_status (test_capture.Checks.test_status) ... ok
+test_torque_changes (test_capture.Checks.test_torque_changes) ... ok
+test_valid_observation (test_capture.Checks.test_valid_observation) ... ok
+test_duplicate (test_joint_fit.Tests.test_duplicate) ... ok
+test_extrapolation (test_joint_fit.Tests.test_extrapolation) ... ok
+test_holdout (test_joint_fit.Tests.test_holdout) ... ok
+test_identity (test_joint_fit.Tests.test_identity) ... ok
+test_negative_counts (test_joint_fit.Tests.test_negative_counts) ... ok
+test_projection (test_joint_fit.Tests.test_projection) ... ok
+test_shift (test_joint_fit.Tests.test_shift) ... ok
+test_template (test_joint_fit.Tests.test_template) ... ok
+test_unit (test_joint_fit.Tests.test_unit) ... ok
+test_unknown_reference (test_joint_fit.Tests.test_unknown_reference) ... ok
+test_bad_gripper_cases (geometry_tests.GeometryTests.test_bad_gripper_cases) ... ok
+test_cycle (geometry_tests.GeometryTests.test_cycle) ... ok
+test_finger_kinematics (geometry_tests.GeometryTests.test_finger_kinematics) ... ok
+test_missing_finger_mesh (geometry_tests.GeometryTests.test_missing_finger_mesh) ... ok
+test_signed_raw_counts (geometry_tests.GeometryTests.test_signed_raw_counts) ... ok
+test_topology_and_counts (geometry_tests.GeometryTests.test_topology_and_counts) ... ok
+test_invalid_points (geometry_fit_tests.TestFit.test_invalid_points) ... ok
+test_no_scaling_or_reflection (geometry_fit_tests.TestFit.test_no_scaling_or_reflection) ... ok
+test_planar (geometry_fit_tests.TestFit.test_planar) ... ok
+test_rigid_fit (geometry_fit_tests.TestFit.test_rigid_fit) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.407s
+
+OK
+PASS 14

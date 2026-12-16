@@ -1,0 +1,10 @@
+2026-12-12T07:37:53.203585+00:00 stationary only
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 612, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": -9.915920592452685e-05, "angular": -0.001112004043534398}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": true}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 63.999998569488525, "voltage": 15.302000045776367}}
+{"text": "检测结果：仍在充电座上，请先手动离座", "values": {"scan": {"valid_returns": 602, "frame": "rplidar_link"}, "odom": {"linear": -2.539785100615627e-06, "angular": -2.906984263972845e-05}, "wheels": {"enabled": true}, "hazards": {"count": 0, "types": [], "events": []}, "dock": {"docked": true}, "battery": {"percent": 63.999998569488525, "voltage": 15.302000045776367}}, "ready": false}
+stationary check stopped 底盘前置检查未通过
+no velocity publisher True

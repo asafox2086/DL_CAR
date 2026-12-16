@@ -1,0 +1,484 @@
+{
+  "scope": "offline_model_only",
+  "frame": "base_link",
+  "q": {
+    "omx_joint1": 0.0,
+    "omx_joint2": 0.0,
+    "omx_joint3": 0.0,
+    "omx_joint4": 0.0,
+    "omx_gripper": 0.0
+  },
+  "boxes": [
+    {
+      "name": "virtual_near",
+      "center_m": [
+        0.27,
+        -0.04,
+        0.31
+      ],
+      "size_m": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    {
+      "name": "virtual_far",
+      "center_m": [
+        1.27,
+        -0.04,
+        0.31
+      ],
+      "size_m": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    }
+  ],
+  "pair_count": 63,
+  "contacts": [
+    {
+      "arm": "omx_gripper_link",
+      "target": "virtual_near",
+      "contact": true,
+      "surface_distance_mm": 0.0
+    }
+  ],
+  "closest_by_target": {
+    "base_link": {
+      "arm": "omx_link1",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 28.8
+    },
+    "bump_front_center": {
+      "arm": "omx_link1",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 85.58482
+    },
+    "left_wheel": {
+      "arm": "omx_link1",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 158.15334
+    },
+    "right_wheel": {
+      "arm": "omx_link1",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 47.67053
+    },
+    "front_caster_link": {
+      "arm": "omx_link1",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 134.10196
+    },
+    "rplidar_link": {
+      "arm": "omx_link2",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 6.0
+    },
+    "oakd_link": {
+      "arm": "omx_link2",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 29.31061
+    },
+    "virtual_near": {
+      "arm": "omx_gripper_link",
+      "target": "virtual_near",
+      "contact": true,
+      "surface_distance_mm": 0.0
+    },
+    "virtual_far": {
+      "arm": "omx_gripper_link",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 939.3
+    }
+  },
+  "pairs": [
+    {
+      "arm": "omx_link1",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 28.8
+    },
+    {
+      "arm": "omx_link1",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 85.58482
+    },
+    {
+      "arm": "omx_link1",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 158.15334
+    },
+    {
+      "arm": "omx_link1",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 47.67053
+    },
+    {
+      "arm": "omx_link1",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 134.10196
+    },
+    {
+      "arm": "omx_link1",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 10.25
+    },
+    {
+      "arm": "omx_link1",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 29.88484
+    },
+    {
+      "arm": "omx_link1",
+      "target": "virtual_near",
+      "contact": false,
+      "surface_distance_mm": 267.65673
+    },
+    {
+      "arm": "omx_link1",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 1231.72242
+    },
+    {
+      "arm": "omx_link2",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 64.8
+    },
+    {
+      "arm": "omx_link2",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 97.87881
+    },
+    {
+      "arm": "omx_link2",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 165.83636
+    },
+    {
+      "arm": "omx_link2",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 75.24836
+    },
+    {
+      "arm": "omx_link2",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 156.81476
+    },
+    {
+      "arm": "omx_link2",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 6.0
+    },
+    {
+      "arm": "omx_link2",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 29.31061
+    },
+    {
+      "arm": "omx_link2",
+      "target": "virtual_near",
+      "contact": false,
+      "surface_distance_mm": 233.25852
+    },
+    {
+      "arm": "omx_link2",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 1215.01681
+    },
+    {
+      "arm": "omx_link3",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 85.31066
+    },
+    {
+      "arm": "omx_link3",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 110.34912
+    },
+    {
+      "arm": "omx_link3",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 170.27396
+    },
+    {
+      "arm": "omx_link3",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 93.2045
+    },
+    {
+      "arm": "omx_link3",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 176.17556
+    },
+    {
+      "arm": "omx_link3",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 14.09797
+    },
+    {
+      "arm": "omx_link3",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 32.83356
+    },
+    {
+      "arm": "omx_link3",
+      "target": "virtual_near",
+      "contact": false,
+      "surface_distance_mm": 186.65
+    },
+    {
+      "arm": "omx_link3",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 1186.65
+    },
+    {
+      "arm": "omx_link4",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 209.90256
+    },
+    {
+      "arm": "omx_link4",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 204.81827
+    },
+    {
+      "arm": "omx_link4",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 263.46544
+    },
+    {
+      "arm": "omx_link4",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 220.97216
+    },
+    {
+      "arm": "omx_link4",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 271.4871
+    },
+    {
+      "arm": "omx_link4",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 142.01496
+    },
+    {
+      "arm": "omx_link4",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 119.6373
+    },
+    {
+      "arm": "omx_link4",
+      "target": "virtual_near",
+      "contact": false,
+      "surface_distance_mm": 62.67212
+    },
+    {
+      "arm": "omx_link4",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 1062.67212
+    },
+    {
+      "arm": "omx_link5",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 213.33669
+    },
+    {
+      "arm": "omx_link5",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 208.30272
+    },
+    {
+      "arm": "omx_link5",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 300.05963
+    },
+    {
+      "arm": "omx_link5",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 263.40949
+    },
+    {
+      "arm": "omx_link5",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 273.62259
+    },
+    {
+      "arm": "omx_link5",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 183.49685
+    },
+    {
+      "arm": "omx_link5",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 212.21515
+    },
+    {
+      "arm": "omx_link5",
+      "target": "virtual_near",
+      "contact": false,
+      "surface_distance_mm": 17.6
+    },
+    {
+      "arm": "omx_link5",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 1017.6
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 215.8537
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 209.89146
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 324.45745
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 308.92518
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 281.73928
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 231.19894
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 277.16757
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "virtual_near",
+      "contact": true,
+      "surface_distance_mm": 0.0
+    },
+    {
+      "arm": "omx_gripper_link",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 939.3
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "base_link",
+      "contact": false,
+      "surface_distance_mm": 220.31084
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "bump_front_center",
+      "contact": false,
+      "surface_distance_mm": 214.22147
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "left_wheel",
+      "contact": false,
+      "surface_distance_mm": 357.23769
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "right_wheel",
+      "contact": false,
+      "surface_distance_mm": 300.75436
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "front_caster_link",
+      "contact": false,
+      "surface_distance_mm": 292.03219
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "rplidar_link",
+      "contact": false,
+      "surface_distance_mm": 237.21838
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "oakd_link",
+      "contact": false,
+      "surface_distance_mm": 280.05334
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "virtual_near",
+      "contact": false,
+      "surface_distance_mm": 9.31451
+    },
+    {
+      "arm": "omx_gripper_link_sub",
+      "target": "virtual_far",
+      "contact": false,
+      "surface_distance_mm": 939.66255
+    }
+  ]
+}

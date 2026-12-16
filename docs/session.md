@@ -22,6 +22,6 @@
 
 1. 抓放录像按 `AtlasTrial` 目录整份保留，侧拍另记起始时间。核对 `complete.json`、`frames.csv` 和 `rgb` 图片数。试验过程中保留 `state`、`locate`、`progress` 和终点读数。
 2. 地面联合任务导出 `MissionReport` 与 `MissionExport`。将报告中的 `status`、`last_phase` 与实拍对齐，记录接近、夹起、运输、投放、恢复巡航的时刻。
-3. 交接时随表附上台面或地面工位全景，标明瓶子、支撑和线缆位置。密码、解锁文件、令牌和私钥分别按组内授权管理。
+3. 交接时随表附上台面或地面工位全景，标明瓶子、支撑和线缆位置。交班表不写密码、解锁文件、令牌和私钥；`.local` 资料只保留在组内私有仓库，个人 SSH 私钥由每台电脑在本机生成。
 
 [返回交接指南](README.md) · [任务进度](progress.md) · [报告](../report/report.pdf)

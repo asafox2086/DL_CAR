@@ -1,0 +1,34 @@
+{
+  "frames": 22,
+  "bottle": 5,
+  "paired": 5,
+  "sampled": 247,
+  "min_valid_points": 28,
+  "valid_min_med_max": [
+    15,
+    235,
+    244
+  ],
+  "cluster_frames": 3,
+  "saved": 4,
+  "confirmed": {
+    "x": 0.48594026190734874,
+    "y": -0.055236469908159086,
+    "z": 0.10226711212465789,
+    "stamp_ns": 1797058050545121365,
+    "bbox": [
+      350,
+      254,
+      411,
+      424
+    ],
+    "valid_points": 231,
+    "pair_ms": 0.1,
+    "method": "aligned_depth",
+    "frames": 3,
+    "spread_mm": 4.2,
+    "frame": "base_link",
+    "units": "m",
+    "point_type": "bottle_surface"
+  }
+}

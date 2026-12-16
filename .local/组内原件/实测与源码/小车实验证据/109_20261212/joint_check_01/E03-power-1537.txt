@@ -1,0 +1,9 @@
+2026-12-12T07:37:47.118521+00:00
+identity confirmed usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0 USB present True
+online [11, 12, 13, 14, 15]
+n 50 under10.8 0 under11 0 min 12.3 max 12.4
+11 V min/median/max 12.4 12.4 12.4 torque [0] err [0] last {'V': 12.4, 'torque': 0, 'err': 0, 'temp': 37, 'pos': 2317, 'cur': 0}
+12 V min/median/max 12.3 12.4 12.4 torque [0] err [0] last {'V': 12.4, 'torque': 0, 'err': 0, 'temp': 36, 'pos': 2102, 'cur': 0}
+13 V min/median/max 12.3 12.3 12.3 torque [0] err [0] last {'V': 12.3, 'torque': 0, 'err': 0, 'temp': 33, 'pos': 2334, 'cur': 0}
+14 V min/median/max 12.3 12.3 12.3 torque [0] err [0] last {'V': 12.3, 'torque': 0, 'err': 0, 'temp': 32, 'pos': 2400, 'cur': 0}
+15 V min/median/max 12.3 12.3 12.3 torque [0] err [0] last {'V': 12.3, 'torque': 0, 'err': 0, 'temp': 33, 'pos': 4051, 'cur': 0}

@@ -1,0 +1,1 @@
+{"period_s": 15, "odom": 300, "cmd_vel": 0, "nonzero": [], "cmd_sources": ["teleop_twist_joy_node", "whu_cleanup_manager", "whu_cleanup_manager"], "max_gap_s": 0.05992284800231573, "max_abs_linear": 5.176986298911952e-07, "max_abs_angular": 1.4909229321347084e-05, "max_age_s": 0.051718356308715796, "stale": 0}

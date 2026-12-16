@@ -1,0 +1,8 @@
+{"text": "底盘保护设置", "settings": {"safety_override": "none", "wheels_stop_threshold_sec": 0.5}}
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 569, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 1, "types": [0], "events": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 97.00000286102295, "voltage": 16.18899917602539}}
+{"text": "检测结果：手动控制前置条件通过（后退限位，仍可前进或转向）", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "wheels": {"enabled": true}, "scan": {"valid_returns": 569, "frame": "rplidar_link"}, "hazards": {"count": 1, "types": [0], "events": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}, "dock": {"docked": false}, "battery": {"percent": 97.00000286102295, "voltage": 16.18899917602539}}, "ready": true}

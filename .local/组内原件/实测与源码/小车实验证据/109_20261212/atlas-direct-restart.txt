@@ -1,0 +1,5 @@
+ESTAB 0      0      192.168.1.109:35620 10.254.30.107:2222        
+LISTEN 0      128        127.0.0.1:8765      0.0.0.0:*          
+【检测】订阅 /atlas/yolo/detections。请先启动已部署的 Atlas 推理和 ROS 桥。
+【通过】收到 10 帧识别，最近一帧检测数量：0
+{"backend": "AscendCL", "model": "YOLOv5s-COCO", "bottles": [], "latency_ms_median": 23.1, "round_trip_ms_median": 180.4, "frame_age_ms_median": 327.8}

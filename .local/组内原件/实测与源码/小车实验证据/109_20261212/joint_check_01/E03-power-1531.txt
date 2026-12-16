@@ -1,0 +1,19 @@
+北京时间 2026-12-12 15:31，用户表示供电接到电池后，底盘和机械臂只读复核。
+以下时间戳为 UTC。先用 E03-nearby-readonly.py，再用 E03-power-trend.py。
+第一轮读取完 48 组数据。第二轮第一个统计窗口内触发保护，未形成有效的连续分段趋势。
+程序停止采样，未写舵机，不代表自动卸力。没有测量充电电流，也不能用舵机电压推算电池剩余容量。
+
+utc 2026-12-12T07:31:00.111968+00:00 recorded_route False
+min_volt 10.8 under_11V 39 samples 48 stationary True
+11 pos_range 1473 1474 goal 1475 current_peak 5 min_V 10.9 temp 37 verified_band [3235, 3304] gap_degrees 154.86
+12 pos_range 2228 2229 goal 2217 current_peak 74 min_V 10.9 temp 37 verified_band [2293, 2350] gap_degrees 5.71
+13 pos_range 1087 1087 goal 1082 current_peak 42 min_V 10.8 temp 34 verified_band [1874, 1942] gap_degrees 69.17
+14 pos_range 2519 2519 goal 2517 current_peak 7 min_V 10.8 temp 34 verified_band [2903, 2974] gap_degrees 33.75
+15 pos_range 4051 4052 goal 4051 current_peak 0 min_V 10.9 temp 32 verified_band [-244, -171] multi_turn n/a
+
+utc 2026-12-12T07:31:49.224343+00:00 recorded_route False
+Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+  File "/home/ubuntu/tb4_start/arm_keyboard.py", line 106, in sample
+    raise RuntimeError(f'舵机 {i} 保护停机：{m}')
+RuntimeError: 舵机 13 保护停机：{'torque': 1, 'error': 0, 'goal': 1082, 'pos': 1087, 'current_ticks': -41, 'voltage': 10.7, 'temp': 35}

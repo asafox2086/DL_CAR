@@ -18,7 +18,7 @@
 
 ## 新组员从这里开始
 
-**密码登录**　拿到组内完整 ZIP 的成员解压后双击 [Login.cmd](Login.cmd)。使用[组内接入包](access/)时，先按[第一节](docs/README.md)还原课程资料，然后运行 `.\tools\team.ps1 -Action Login`。后续用 `Enroll` 登记本机公钥，`Check` 检查部署。
+**直接开始**　本仓库是第 3 组私有仓库，已包含设备配置 `.local/team.json`、本机控制工具 `.local/turtlebot` 和私密课程原件 `.local/组内原件`，不需要再另行索取完整 ZIP 或解锁文件。接入实验室网络后，在仓库根目录双击 [Login.cmd](Login.cmd)，按提示输入小车课堂口令和验证信息。登录后按[交接指南](docs/README.md)用 `.\tools\team.ps1 -Action Enroll` 登记本机公钥，再用 `-Action Check` 检查部署。
 
 **[交接指南](docs/README.md)** 提供新电脑配置、实车连接、识别与示教流程、录像导出和中断接续。按 [任务书与操作手册](docs/course/) 查验收要求，按 [随车说明和识别指南](docs/kit/) 查具体模块。
 
@@ -35,7 +35,7 @@
 
 [按手册和报告页码查源码](code/)　·　[车端与机械臂](code/turtlebot/)　·　[采集和仿真](code/experiments/)　·　[复现四段录像](code/media/)
 
-要跟一遍空瓶抓放，可依次查看 [Atlas 推理桥](code/turtlebot/robot/atlas_bridge.py)、[三维定位](code/turtlebot/robot/bottle_localize.py)、[示教记录](code/turtlebot/fixtures/teaching/bottle_pick_profile.json)、[抓放程序](code/turtlebot/robot/bottle_pick.py)和[逐帧结果](data/trial/)。仓库根目录运行 `python code/verify.py`，可在电脑上复核报告数据、程序摘要和示教记录。车载检测使用本组 Atlas 服务上的 YOLOv5s-COCO，后端为 AscendCL。公开仓库使用示例设备参数，组内配置放在各自电脑的 `.local/`。
+要跟一遍空瓶抓放，可依次查看 [Atlas 推理桥](code/turtlebot/robot/atlas_bridge.py)、[三维定位](code/turtlebot/robot/bottle_localize.py)、[示教记录](code/turtlebot/fixtures/teaching/bottle_pick_profile.json)、[抓放程序](code/turtlebot/robot/bottle_pick.py)和[逐帧结果](data/trial/)。仓库根目录运行 `python code/verify.py`，可在电脑上复核报告数据、程序摘要和示教记录。车载检测使用本组 Atlas 服务上的 YOLOv5s-COCO，后端为 AscendCL。本组私有仓库已包含实际设备配置和 `.local/turtlebot`；个人 SSH 私钥由每台电脑自行生成，不进入仓库。
 
 ## 先看识别
 

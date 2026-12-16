@@ -1,0 +1,7 @@
+2026-12-12T06:40:35+00:00
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0", "motors": {"11": {"torque": 0, "error": 0, "goal": 3039, "pos": 3039, "current_ticks": 0, "voltage": 11.2, "temp": 33}, "12": {"torque": 0, "error": 0, "goal": 2758, "pos": 2758, "current_ticks": 0, "voltage": 11.2, "temp": 31}, "13": {"torque": 0, "error": 0, "goal": 1142, "pos": 1142, "current_ticks": 0, "voltage": 11.1, "temp": 29}, "14": {"torque": 0, "error": 0, "goal": 3452, "pos": 3452, "current_ticks": 0, "voltage": 11.1, "temp": 28}, "15": {"torque": 0, "error": 0, "goal": 4073, "pos": 4073, "current_ticks": 0, "voltage": 11.1, "temp": 29}}}
+【通过】本车配置已加载 {}
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0", "motors": {"11": {"torque": 0, "error": 0, "goal": 3041, "pos": 3041, "current_ticks": 0, "voltage": 11.2, "temp": 33}, "12": {"torque": 0, "error": 0, "goal": 2757, "pos": 2757, "current_ticks": 0, "voltage": 11.2, "temp": 31}, "13": {"torque": 0, "error": 0, "goal": 1142, "pos": 1142, "current_ticks": 0, "voltage": 11.1, "temp": 29}, "14": {"torque": 0, "error": 0, "goal": 3452, "pos": 3452, "current_ticks": 0, "voltage": 11.1, "temp": 28}, "15": {"torque": 0, "error": 0, "goal": 4073, "pos": 4073, "current_ticks": 0, "voltage": 11.1, "temp": 29}}}
+【归位规划】按当前关节位置搜索返回路径，不要求匹配旧路线 {"start": [3041, 2758, 1143, 3452, 4073], "home": [3266, 2322, 1907, 2936, -211]}
+【停止】 {"reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}
+【停止】 {"reason": "本车没有 bottle_pick_profile.json。请现场示教并验收本车路径。"}

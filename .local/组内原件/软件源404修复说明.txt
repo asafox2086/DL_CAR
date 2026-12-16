@@ -1,0 +1,17 @@
+﻿2026-11-24 软件源修复说明
+
+本次404原因：旧ROS签名密钥过期，索引更新失败后仍使用2024年的缓存，下载的旧安装包已不存在。
+2026-11-24：192.168.1.106 已修复 ROS 软件源，已安装工具包依赖并完成车端准备。Ubuntu 自动更新计时器已恢复。
+
+其他新车遇到相同错误，在电脑PowerShell进入本文件所在文件夹后执行：
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\修复ROS安装源.ps1" -RobotAddress 小车当前IP
+修复成功后再执行：
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\部署到小车.ps1" -RobotAddress 小车当前IP -Install
+把“小车当前IP”替换为实际地址，不要照搬旧车IP。
+
+出现 Waiting for cache lock 时，另一个进程正在使用安装程序。连续超时，请 SSH 登录小车后运行下面两条命令，查看持锁进程和系统更新状态，将输出发给维护人员。
+sudo lslocks -o PID,COMMAND,MODE,PATH
+systemctl status apt-daily.service apt-daily-upgrade.service --no-pager
+不要删除锁文件。等软件包安装完成后，通常只需运行 bash ~/tb4_start/run.sh doctor。
+新安装器在索引更新失败时会停止，避免继续使用过期索引。
+本修复保留Ubuntu软件源，使用官方ros2-apt-source签名与ROS稳定源，不关闭签名验证。

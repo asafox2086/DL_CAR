@@ -1,0 +1,6 @@
+Sat Dec 12 08:00:48 UTC 2026
+e4:5f:01:cf:19:d6
+a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5  arm_config.json
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0", "motors": {"11": {"torque": 1, "error": 0, "goal": 2982, "pos": 2981, "current_ticks": 2, "voltage": 12.4, "temp": 38}, "12": {"torque": 1, "error": 0, "goal": 2063, "pos": 2064, "current_ticks": 0, "voltage": 12.3, "temp": 35}, "13": {"torque": 1, "error": 0, "goal": 2297, "pos": 2297, "current_ticks": 0, "voltage": 12.3, "temp": 33}, "14": {"torque": 1, "error": 0, "goal": 2646, "pos": 2646, "current_ticks": 0, "voltage": 12.3, "temp": 33}, "15": {"torque": 1, "error": 0, "goal": 4050, "pos": 4050, "current_ticks": 0, "voltage": 12.3, "temp": 34}}}
+【归位规划】按当前关节位置搜索返回路径，不要求匹配旧路线 {"start": [2980, 2064, 2297, 2646, 4050], "home": [3266, 2322, 1907, 2936, -211]}
+【停止】 {"reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}

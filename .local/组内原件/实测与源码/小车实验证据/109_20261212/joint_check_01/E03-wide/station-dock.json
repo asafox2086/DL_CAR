@@ -1,0 +1,1 @@
+{"time": "2026-12-12T09:15:46.508216+00:00", "service": "active", "events": [[1, "bump_front_center"]], "docked": true, "battery": {"percent": 13.0, "volts": 14.16}, "odom_still": true, "age_s": {"events": 0.08, "docked": 0.58, "battery": 0.56}, "rgb": 0, "image_topics": {"/color/preview/image": 0, "/stereo/depth": 0}, "scan": 1}

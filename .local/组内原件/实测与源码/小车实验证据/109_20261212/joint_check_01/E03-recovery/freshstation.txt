@@ -1,0 +1,4 @@
+2026-12-12T09:01:28+00:00
+active
+【起点】实测与登记范围 {"axes": [{"id": 11, "actual": 2983, "home": 3266, "limits": [3235, 3304], "in_range": false, "reference": "joint"}, {"id": 12, "actual": 2065, "home": 2322, "limits": [2293, 2350], "in_range": false, "reference": "joint"}, {"id": 13, "actual": 2282, "home": 1907, "limits": [1874, 1942], "in_range": false, "reference": "joint"}, {"id": 14, "actual": 2648, "home": 2936, "limits": [2903, 2974], "in_range": false, "reference": "joint"}, {"id": 15, "actual": 4030, "home": -211, "limits": [-244, -171], "in_range": false, "reference": "signed_gripper"}]}
+【路径观测】 {"file": "arm_trace_20261212T090133031216Z.json", "count": 10, "changes": 0, "review": ["outside_recorded_home", "snapshot", "stationary"]}

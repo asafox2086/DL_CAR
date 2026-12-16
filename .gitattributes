@@ -14,6 +14,9 @@
 *.stl binary
 *.onnx binary
 *.pt binary
+*.docx binary
+*.zip binary
+*.deb binary
 /access/*.bin binary
 /tools/*.py text eol=lf
 /Login.cmd text eol=crlf

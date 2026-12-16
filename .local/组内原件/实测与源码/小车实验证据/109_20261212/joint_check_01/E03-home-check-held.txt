@@ -1,0 +1,8 @@
+2026-12-12T07:22:24+00:00
+Result=success
+ActiveState=inactive
+UnitFileState=
+【状态】没有开机归位记录
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0", "motors": {"11": {"torque": 1, "error": 0, "goal": 1475, "pos": 1474, "current_ticks": 0, "voltage": 11.0, "temp": 36}, "12": {"torque": 1, "error": 0, "goal": 2217, "pos": 2226, "current_ticks": -60, "voltage": 11.0, "temp": 37}, "13": {"torque": 1, "error": 0, "goal": 1082, "pos": 1086, "current_ticks": -27, "voltage": 11.0, "temp": 35}, "14": {"torque": 1, "error": 0, "goal": 2517, "pos": 2519, "current_ticks": -6, "voltage": 10.9, "temp": 34}, "15": {"torque": 1, "error": 0, "goal": 4051, "pos": 4051, "current_ticks": 0, "voltage": 10.9, "temp": 33}}}
+【归位规划】按当前关节位置搜索返回路径，不要求匹配旧路线 {"start": [1474, 2226, 1085, 2519, 4051], "home": [3266, 2322, 1907, 2936, -211]}
+【停止】 {"reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}

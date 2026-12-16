@@ -1,0 +1,36 @@
+{
+  "usage": "observation_only",
+  "source": "192.168.1.109 previous read before operator feedback",
+  "operator_observation": "瓶口已进入两指之间",
+  "sample_order": "joint measurement then three-frame bottle localization",
+  "joint_ticks": {
+    "11": 2304,
+    "13": 1984,
+    "14": 2089,
+    "15": 5213,
+    "12": 2205
+  },
+  "jaw_open_ref": 5250,
+  "jaw_closed_ref": 6321,
+  "measured_bottle": {
+    "frames": 3,
+    "x": 0.3209402702519989,
+    "y": 0.028963017224422113,
+    "method": "aligned_depth",
+    "pair_ms": 0.1,
+    "valid_points": 43,
+    "stamp_ns": "1797310049096700739",
+    "units": "m",
+    "point_type": "bottle_surface",
+    "spread_mm": 0.8,
+    "frame": "base_link",
+    "bbox": [
+      238,
+      206,
+      335,
+      477
+    ],
+    "z": 0.1125107919468511
+  },
+  "in_window": true
+}

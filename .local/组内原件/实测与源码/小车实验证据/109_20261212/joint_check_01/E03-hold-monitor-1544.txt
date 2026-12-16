@@ -1,0 +1,7 @@
+utc 2026-12-12T07:44:38.543553+00:00 recorded_route False
+min_volt 12.2 under_11V 0 samples 48 stationary True
+11 pos_range 2980 2981 goal 2982 current_peak 12 min_V 12.2 temp 38 verified_band [3235, 3304] gap_degrees 22.32
+12 pos_range 2064 2065 goal 2063 current_peak 2 min_V 12.3 temp 36 verified_band [2293, 2350] gap_degrees 20.13
+13 pos_range 2296 2297 goal 2297 current_peak 0 min_V 12.3 temp 33 verified_band [1874, 1942] gap_degrees 31.11
+14 pos_range 2645 2645 goal 2645 current_peak 1 min_V 12.3 temp 32 verified_band [2903, 2974] gap_degrees 22.68
+15 pos_range 4050 4050 goal 4050 current_peak 0 min_V 12.3 temp 34 verified_band [-244, -171] multi_turn n/a

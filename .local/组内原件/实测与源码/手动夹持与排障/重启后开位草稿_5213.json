@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "binding": {
+    "mac": "e4:5f:01:cf:19:d6",
+    "serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+    "modes": {
+      "11": 4,
+      "12": 4,
+      "13": 4,
+      "14": 4,
+      "15": 0
+    },
+    "offsets": {
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0
+    }
+  },
+  "boot_id": "cda90fd0-8331-4605-b5b5-513f772e97c3",
+  "jaw_open": 5213
+}

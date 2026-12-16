@@ -1,0 +1,14 @@
+12 月 12 日 15 时 28 分（北京时间） 归位前只读复核
+以下角度为上次已记录姿态与各轴登记区间的编码器差值，非可行轨迹。15 号夹爪的多圈位置不参与换算。
+11 号  位置 1474  区间 [3235,3304]  距最近边界 154.78°
+12 号  位置 2226  区间 [2293,2350]  距最近边界 5.89°
+13 号  位置 1085  区间 [1874,1942]  距最近边界 69.35°
+14 号  位置 2519  区间 [2903,2974]  距最近边界 33.75°
+本次未发运动指令。静止观测期间 14 号出现 10.7 V，触发 10.8 V 软件保护，观测提前终止。未解除保持。
+
+utc 2026-12-12T07:28:00.680935+00:00 recorded_route False
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+  File "/home/ubuntu/tb4_start/arm_keyboard.py", line 106, in sample
+    raise RuntimeError(f'舵机 {i} 保护停机：{m}')
+RuntimeError: 舵机 14 保护停机：{'torque': 1, 'error': 0, 'goal': 2517, 'pos': 2519, 'current_ticks': -6, 'voltage': 10.7, 'temp': 34}

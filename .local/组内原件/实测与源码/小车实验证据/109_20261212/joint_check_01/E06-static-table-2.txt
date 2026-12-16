@@ -1,0 +1,13 @@
+2026-12-12T07:53:01.519479+00:00 stationary only
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 504, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": -1.1702211111241922e-07}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 56.00000023841858, "voltage": 14.581999778747559}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 1.0931434246685967e-07}, "wheels": {"enabled": true}, "scan": {"valid_returns": 501, "frame": "rplidar_link"}, "dock": {"docked": false}, "hazards": {"count": 0, "types": [], "events": []}, "battery": {"percent": 56.00000023841858, "voltage": 14.581999778747559}}, "ready": true}
+depth {"x": 0.33194024784065246, "y": -0.009682399225205321, "z": 0.1163154277961973, "stamp_ns": 1797061988743684360, "bbox": [298, 264, 383, 463], "valid_points": 199, "pair_ms": 0.1, "method": "aligned_depth", "frames": 3, "spread_mm": 4.0, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+target_in_mission_window False
+matches {"1797061989078493447": 0, "1797061989203377627": 0, "1797061989339973941": 0, "1797061989463760748": 0, "1797061989600361710": 3, "1797061989719652654": 3, "1797061989873958664": 0, "1797061989994312649": 0, "1797061990119940246": 3, "1797061990249876874": 0, "1797061990373212595": 3, "1797061990510050980": 3, "1797061990630947105": 0, "1797061990770067420": 0, "1797061990904513912": 0, "1797061991025682978": 0}
+stationary check stopped 停车后未在三帧雷达扫描中复核目标瓶身
+no velocity publisher True

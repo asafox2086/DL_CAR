@@ -1,0 +1,3 @@
+2026-12-12T08:57:34.877394+00:00
+route entry with motor writes disabled
+gate 停靠与现场状态校验失败 dock

@@ -1,0 +1,10 @@
+2026-12-12T06:41:41+00:00
+【检测】订阅 /atlas/yolo/detections。请先启动已部署的 Atlas 推理和 ROS 桥。
+【通过】收到 10 帧识别，最近一帧检测数量：1
+{"backend": "AscendCL", "model": "YOLOv5s-COCO", "bottles": [{"class_id": 39, "label": "bottle", "confidence": 0.8613, "bbox": [340, 256, 402, 416]}], "latency_ms_median": 23.2, "round_trip_ms_median": 183.8, "frame_age_ms_median": 1226.7}
+【检测】等待 Atlas 瓶子识别、配对深度及相机到底盘的坐标。
+【进度】瓶身有效深度点不足
+【进度】瓶身有效深度点不足
+【进度】瓶身有效深度点不足
+【进度】瓶身有效深度点不足
+【待处理】缺少三帧一致的定位。瓶身有效深度点不足

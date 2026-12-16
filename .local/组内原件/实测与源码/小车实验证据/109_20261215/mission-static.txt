@@ -1,0 +1,10 @@
+【保存】等待实时 /map 消息。请保持 SLAM 运行。
+【完成】已保存 358×206 地图：/home/ubuntu/tb4_start/maps/20261215_094718
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 524, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 89.99999761581421, "voltage": 15.868000030517578}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "wheels": {"enabled": true}, "scan": {"valid_returns": 521, "frame": "rplidar_link"}, "dock": {"docked": false}, "hazards": {"count": 0, "types": [], "events": []}, "battery": {"percent": 89.99999761581421, "voltage": 15.868000030517578}}, "ready": true}
+【停止】 {"reason": "[Errno 2] No such file or directory: '/home/ubuntu/tb4_start/bottle_pick_profile.json'"}

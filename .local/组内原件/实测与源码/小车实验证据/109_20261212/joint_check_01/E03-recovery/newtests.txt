@@ -1,0 +1,25 @@
+test_all_keys (test_jog_safety.Wide.test_all_keys) ... ok
+test_disconnect (test_jog_safety.Wide.test_disconnect) ... ok
+test_do_not_repeat_stall (test_jog_safety.Wide.test_do_not_repeat_stall) ... ok
+test_intermittent_load (test_jog_safety.Wide.test_intermittent_load) ... ok
+test_observer (test_jog_safety.Wide.test_observer) ... ok
+test_quit (test_jog_safety.Wide.test_quit) ... ok
+test_stale_input_keeps_still (test_jog_safety.Wide.test_stale_input_keeps_still) ... ok
+test_display (test_arm_angle_review.Tests.test_display) ... ok
+test_jaw (test_arm_angle_review.Tests.test_jaw) ... ok
+test_measured_15 (test_arm_angle_review.Tests.test_measured_15) ... ok
+test_not_path_length (test_arm_angle_review.Tests.test_not_path_length) ... ok
+test_output (test_arm_angle_review.Tests.test_output) ... ok
+test_over (test_arm_angle_review.Tests.test_over) ... ok
+test_phase_errors (test_arm_angle_review.Tests.test_phase_errors) ... ok
+test_positive (test_arm_angle_review.Tests.test_positive) ... ok
+test_power_jump_time (test_arm_angle_review.Tests.test_power_jump_time) ... ok
+test_reject_unknown (test_arm_angle_review.Tests.test_reject_unknown) ... ok
+test_reverse (test_arm_angle_review.Tests.test_reverse) ... ok
+test_small_return_trips (test_arm_angle_review.Tests.test_small_return_trips) ... ok
+test_under (test_arm_angle_review.Tests.test_under) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.051s
+
+OK

@@ -1,0 +1,20 @@
+{
+  "job": "20261212T093218204302Z",
+  "pid": 9130,
+  "utc": "2026-12-12T09:32:21.772466+00:00",
+  "state": "waiting_docked",
+  "values": {
+    "still": true,
+    "hazards": 1,
+    "lidar_points": 531,
+    "dock": true,
+    "battery_pct": 22
+  },
+  "age_s": {
+    "still": 0.023,
+    "hazards": 0.017,
+    "lidar_points": 0.013,
+    "dock": 0.268,
+    "battery_pct": 0
+  }
+}

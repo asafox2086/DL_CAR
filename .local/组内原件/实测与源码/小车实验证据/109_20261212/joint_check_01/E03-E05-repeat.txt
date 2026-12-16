@@ -1,0 +1,23 @@
+2026-12-12T06:48:17+00:00
+【停止】 {"reason": "error creating node: rcl node's rmw handle is invalid, at ./src/rcl/node.c:415"}
+1797058102.978737 [96]    python3: wlan0: does not match an available interface
+[ERROR] [1797058102.978961538] [rmw_cyclonedds_cpp]: rmw_create_node: failed to create domain, error Error
+
+>>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'error not set, at ./src/rcl/node.c:263'
+
+with this new error message:
+
+  'rcl node's rmw handle is invalid, at ./src/rcl/node.c:415'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[ERROR] [1797058102.979143609] [rcl]: Failed to fini publisher for node: 1
+【检测】等待 Atlas 瓶子识别、配对深度及相机到底盘的坐标。
+【进度】Atlas 识别服务未就绪
+【进度】Atlas 识别服务未就绪
+【进度】Atlas 识别服务未就绪
+【进度】Atlas 识别服务未就绪
+【待处理】缺少三帧一致的定位。Atlas 识别服务未就绪

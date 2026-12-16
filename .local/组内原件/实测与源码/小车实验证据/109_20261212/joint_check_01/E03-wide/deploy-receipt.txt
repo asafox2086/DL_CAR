@@ -1,0 +1,2 @@
+verified staged files and ROS imports ['arm_control.py', 'arm_route_capture.py', 'bottle_pick.py', 'group3_ready.py', 'run.sh']
+active 41 6646c98ebd3ac414fd2bc90fe99b3a2d7c7bfe13f0b54df2dd0b9269abbae255 original_calibration a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5 backup /home/ubuntu/tb4_start/backups/group3_1212_1723
