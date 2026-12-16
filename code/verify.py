@@ -87,8 +87,8 @@ def check_arm():
 
 
 def offline_checks():
-    for program in (ROOT / "report/verify.py", CODE / "atlas-labs/verify.py"):
-        subprocess.run([sys.executable, "-B", str(program)], cwd=program.parent, check=True)
+    program = ROOT / "report/verify.py"
+    subprocess.run([sys.executable, "-B", str(program)], cwd=program.parent, check=True)
     replay = CODE / "experiments/offline/E06-replay.py"
     output = subprocess.check_output([sys.executable, "-B", str(replay)], cwd=replay.parent)
     check(json.loads(output), read(DATA / "robot/E06-replay-result.json"), "grasp replay")

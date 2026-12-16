@@ -13,3 +13,9 @@ __pycache__/
 *.key
 *.pem
 id_ed25519*
+
+# Private team setup and per-session recordings
+/.local/
+team.json
+/code/turtlebot/AtlasTrial/
+/code/turtlebot/mission_evidence/

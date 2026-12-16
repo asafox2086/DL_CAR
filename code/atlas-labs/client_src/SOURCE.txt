@@ -1,7 +1,0 @@
-本目录保留课程 AIRemote CANN 9.1 工程中四个远程实验使用的 Python 客户端源码。
-来源：课程 AIRemote CANN 9.1 工程的 src/inferemote（AIRemote 3.0.0）。
-保留文件：__init__.py、tcp_remote.py、protocol.py，源码未作修改。
-许可见 LICENSE-AIRemote.txt。
-
-本地客户端使用 TcpRemote 发送请求，用 AIR-v4 编解码拆出返回数据。
-模型、CANN 和 AscendCL 运行在 Atlas 开发板上。

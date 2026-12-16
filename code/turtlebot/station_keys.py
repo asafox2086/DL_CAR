@@ -29,7 +29,7 @@ SETUP=('cd ~/tb4_start && grep -Fxq 02:00:00:00:00:03 /sys/class/net/wlan0/addre
        'source /opt/ros/humble/setup.bash && source /etc/turtlebot4/setup.bash && '
        'export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 && ')
 def command(mode):
-    return SSH+['-T',HOST,SETUP+'python3 -B -u station_link.py '+mode]
+    return SSH+['-T',HOST,SETUP+'python3 -B -u station_teach.py '+mode]
 
 class Stage:
     def __init__(self):

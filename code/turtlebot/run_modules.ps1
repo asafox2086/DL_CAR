@@ -105,8 +105,7 @@ if($RecordVideo){
 }
 if($Module -eq 'MissionExport'){
     if($RobotAddress -ne '192.0.2.109'){throw '此入口仅适用于第 3 组。'}
-    $pythonExe=Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
-    if(!(Test-Path -LiteralPath $pythonExe)){$pythonExe=(Get-Command python.exe -CommandType Application | Select-Object -First 1).Source}
+    $pythonExe=(Get-Command python.exe -CommandType Application | Select-Object -First 1).Source
     & $pythonExe (Join-Path $PSScriptRoot 'mission_export.py') --fetch latest
     if($LASTEXITCODE -ne 0){throw '请核对本轮报告和录像状态。'}
     exit 0
@@ -206,8 +205,6 @@ if($Module -in @('Arm','ArmWide','ArmTeach','ArmRouteRecord','ArmReturnGuide')){
     Write-Host '请离座并停车，夹爪保持空载。清空机械臂上下和四周，移开手，再退出其他控制窗口。'
     if((Read-Host '确认后输入 GO') -cne 'GO'){throw '已取消'}
     $keyPython=Get-Command python.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
-    $localPython=Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
-    if((!$keyPython -or $keyPython -like '*\Microsoft\WindowsApps\python.exe') -and (Test-Path -LiteralPath $localPython)){$keyPython=$localPython}
     if(!$keyPython){throw '请先按手册安装 Python'}
     $armOptions=@()
     if($Module -eq 'ArmRouteRecord'){$armOptions+= '--record-route'}
@@ -259,8 +256,7 @@ if($Module -eq 'Slam'){Write-Host '本操作启动建图。需要移动时在另
 $moduleExitCode=$LASTEXITCODE
 if($atlasRecordSince -and $moduleExitCode -ne 255){
     try {
-        $recPython=Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
-        if(!(Test-Path -LiteralPath $recPython)){$recPython=(Get-Command python.exe -CommandType Application | Select-Object -First 1).Source}
+        $recPython=(Get-Command python.exe -CommandType Application | Select-Object -First 1).Source
         Write-Host '【Atlas 录像】正在取回本次记录并生成 MP4。'
         & $recPython -B (Join-Path $PSScriptRoot 'atlas_trial_export.py') --since $atlasRecordSince
         if($LASTEXITCODE -ne 0){Write-Warning '本次录像导出未完成，可稍后单独运行 atlas_trial_export.py。'}

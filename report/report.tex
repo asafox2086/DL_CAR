@@ -109,7 +109,7 @@ ROS 2 节点通过话题发布消息。检查程序在采样窗口内分别统�
 
 \pagehead{5}{手册第 21 章第 2、3 节\quad E05}{Atlas 部署验证与相机实时识别}
 \sub{从模型服务到车载话题}
-本组在 Atlas 200I DK A2 上验证两条检测链路。课程服务以 ONNX Runtime CPU 执行 YOLO26n。实车抓放使用 AscendCL 执行 YOLOv5s-COCO。小车经 SSH 连接本组开发板，将推理接口映射到车端本地端口 8765。服务健康检查返回 \code{ready} 后，先提交一张车载原图，再接入连续相机帧。
+本组用 Atlas 200I DK A2 处理来自小车相机的画面。板端服务通过 AscendCL 运行 YOLOv5s-COCO。小车经 SSH 连接本组开发板，将推理接口映射到车端本地端口 8765。服务健康检查返回 \code{ready} 后，先提交一张车载原图，再接入连续相机帧。
 \par
 \code{AtlasStart} 启动 \code{atlas_bridge.py}。程序将新到的彩色图像编码为 JPEG，发送给模型服务，把类别、置信度、像素框、源时间戳和耗时写入 \code{/atlas/yolo/detections}。\code{AtlasCheck} 订阅该话题，检查返回帧数和 \code{bottles} 列表。
 \wide{recognition.pdf}
@@ -118,14 +118,14 @@ ROS 2 节点通过话题发布消息。检查程序在采样窗口内分别统�
 左图请求返回 HTTP 200，模型给出类别编号 39、标签 \code{bottle}、置信度 0.6454，框为 $[246,257,292,375]$。用右下角减去左上角，得到目标宽 46、高 118 像素。右图瓶身占据更大的像素区域，框为 $[254,261,335,474]$，置信度 0.8441。两次拍摄的距离和背景均有变化。
 \par\noindent\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
 链路与样本 & 返回帧数 & 推理中位数 & 往返中位数\\\midrule
-课程 YOLO26n，服务检查 & 10 & 379.60 ms & 530.2 ms\\
+YOLOv5s，三维定位复测 & 10 & 23.10 ms & 181.7 ms\\
 YOLOv5s，直连检查 & 10 & 23.00 ms & 174.9 ms\\
 YOLOv5s，桌面识别录像 & 45 & 23.13 ms & 184.7 ms\\\bottomrule
 \end{tabularx}\par
-桌面录像的 45 个源帧均含瓶子。板端推理耗时只覆盖模型执行，车端往返耗时还包括传输和服务处理。表中模型、后端和现场画面同时变化，适合比较各次运行的实际响应。
+桌面录像的 45 个源帧均含瓶子。板端推理耗时只覆盖模型执行，车端往返耗时还包括传输和服务处理。三次采样的板端推理中位数相差 0.13 ms，车端往返中位数相差 9.8 ms。
 \par
 另做三轮桌面采集，每轮分别有 14、14、42 帧检出瓶子，置信度中位数为 0.8520、0.7212 和 0.8750。其中分别有 13、12、28 帧匹配到深度图。第三轮的置信度中位数最高，配对比例却最低，说明识别得分和深度同步需要分开检查。
-\src{E05-A\quad \code{data/recognition/} 中的 \code{photo-response.txt}、\code{cpu-10.txt}、\code{live-10.txt}、\code{live-45.json} 和 \code{E05_table_run1} 至 \code{E05_table_run3}。录像为 \code{media/videos/bottle-live.mp4}。}
+\src{E05-A\quad \code{data/recognition/} 中的 \code{photo-response.txt}、\code{atlas-bottle-recheck.txt}、\code{live-10.txt}、\code{live-45.json} 和 \code{E05_table_run1} 至 \code{E05_table_run3}。录像为 \code{media/videos/bottle-live.mp4}。}
 
 \pagehead{6}{手册第 21 章第 4、7 节\quad E05}{近距深度配对与瓶身三维定位}
 \sub{近距模式与时间同步}
@@ -260,7 +260,7 @@ YOLOv5s，桌面识别录像 & 45 & 23.13 ms & 184.7 ms\\\bottomrule
 分别按电机刻度增大和减小两个闭爪方向生成信号，每个方向测试 9 种情况。稳定接触的两组均被接受。过早接触、空爪到终点、瞬时电流变化、仍在运动、电流反向、打滑、电流消失及目标变化共 16 组被拒绝。18 组输出均符合预期。结合第 8 页的实测可以看出，夹持判断需要同时考察接触位置、电流方向与持续时间。
 \src{离线仿真与回放记录位于 \code{data/robot/} 下的 \code{simulation.json}、\code{transit_comparison.json}、\code{home_simulation.json} 及 \code{E06-replay-result.json}。几何模型采用名义安装位置和 2048 刻度零点，现场线缆、桌面与安装偏差会影响实际间隙。}
 
-\pagehead{12}{附录 C\quad 手册第 23 章与课程实验}{现场排查与实验总结}
+\pagehead{12}{附录 C\quad 手册第 23 章与小车交接}{现场排查与实验总结}
 \begingroup\renewcommand{\arraystretch}{1.14}\setlength{\parskip}{3pt}\small
 \par\noindent\begin{tabularx}{\linewidth}{@{}p{31mm}X@{}}\toprule
 现象 & 定位依据、处理与复测结果\\\midrule
@@ -274,15 +274,15 @@ YOLOv5s，桌面识别录像 & 45 & 23.13 ms & 184.7 ms\\\bottomrule
 \sub{实验总结}
 对于透明瓶，识别框回答图像中目标所在区域，深度给出可见表面的空间位置，示教路径决定夹爪接近方式。三类信息需要分别核实，再用实机动作验证配合效果。本组在固定工位完成了从识别、定位到夹取、抬升与原位放回的验证。
 \par
-\sub{Atlas 板端四项实验}
+\sub{换电脑复现实验}
 \par\noindent\begin{tabularx}{\linewidth}{@{}p{28mm}X@{}}\toprule
-任务 & 输入、对照条件与结果\\\midrule
-垃圾图像分类 & 纸板样本的首选类别为纸板，概率 54.36\%。玻璃瓶样本的首选类别为纸张。分类实验输出整图类别，车载检测还需输出目标位置。\\
-扩散模型生成 & 种子 42 下将 DDIM 从 32 步减为 8 步，嘴部平均像素差为 2.43 个色阶。保持 32 步并更换种子，差值为 31.80 个色阶。\\
-财经文本分类 & 在同一句式中将 \textit{higher revenue} 改为 \textit{lower revenue}，模型给出的利好概率从 94.06\% 降至 0.44\%。\\
-YOLO26n 检测 & 在 32 张验证图上将 SPPF 输出激活从 SiLU 换为 ReLU，召回率由 33.78\% 升至 40.41\%，精确率由 47.75\% 降至 42.16\%。\\\bottomrule
+环节 & 组员接手时的核对依据\\\midrule
+车辆身份 & 按组内登记表核对小车的 SSH 主机指纹、无线网卡和机械臂转接板。每位组员登记自己的公钥，沿用车上的标定和示教记录。\\
+相机与识别 & 近距彩色图与深度图配对后，在独立窗口保持 \code{AtlasStart} 近距识别。用 \code{AtlasCheck} 查看连续检测，用 \code{Bottle3D} 读取瓶身位置。\\
+工位与路径 & 比较开爪高位、实物和本车验收记录。核对六步路径与桌面承重后，按现场终端提示分段完成试夹、放回与撤回。\\
+本轮留档 & 将录像、帧表、检测记录和侧拍按本轮时间归档。交班时写明瓶子是否独立放稳、夹爪位置、最后完成的步骤及当前供电状态。\\\bottomrule
 \end{tabularx}\par
-\src{E03 / E06\quad \code{data/robot/simulation.json}、\code{teaching.json} 和 \code{lift.txt}。板端四项实验详见 \code{atlas-labs/report.pdf} 及该目录的 \code{figures/}。}
+\src{交接材料\quad \href{https://github.com/asafox2086/DL_CAR/tree/main/docs}{\code{docs/}} 含任务书、操作手册、接入说明、现场排查与交班模板。\quad E03 / E06 数据见 \code{data/robot/}。}
 
 \endgroup\pagehead{13}{附录 D\quad 任务书第七节}{实验材料索引与个人贡献记录}
 \sub{按操作手册复核实验}

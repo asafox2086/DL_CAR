@@ -14,3 +14,5 @@
 *.stl binary
 *.onnx binary
 *.pt binary
+/access/*.bin binary
+/tools/*.py text eol=lf

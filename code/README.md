@@ -1,6 +1,6 @@
 # 从实验结果查源码
 
-[机器人报告](../report/report.pdf)按手册编排，[Atlas 板端报告](../atlas-labs/report.pdf)按四项课程实验编排。下表给出每项结果对应的程序入口。机器人识别使用 YOLOv5s-COCO 和 AscendCL，课程目标检测使用 YOLO26n。
+[机器人报告](../report/report.pdf)按手册编排。车端使用 OAK-D 相机、Atlas 的 YOLOv5s-COCO 检测服务和 AscendCL 后端。新电脑按[组员交接指南](../docs/README.md)准备，下面按实验结果列出源文件。
 
 | 看哪一项 | 从哪里读代码 | 记录与复核 |
 | --- | --- | --- |
@@ -11,12 +11,11 @@
 | 六步示教与抓放，第 7–8 页 | [示教键控](turtlebot/station_keys.py) · [工位记录](turtlebot/robot/station_teach.py) · [抓放和回撤逻辑](turtlebot/robot/bottle_pick.py) | [示教过程](turtlebot/fixtures/teaching/) · [抓取反馈](../data/robot/lift.txt) · [现场录像](../media/videos/grasp-side.mp4) |
 | 识别对照和抓放全程，第 8–10 页 | [采集与对照](experiments/capture/) · [试夹录像采集](turtlebot/robot/atlas_trial_record.py) · [复现四段标注视频](media/) | [逐帧记录](../data/trial/) · [录像](../media/videos/) |
 | 几何建模、路径比较与夹持回放，第 11 页 | [URDF、碰撞网格与仿真](experiments/simulation/) · [夹持判据回放](experiments/offline/E06-replay.py) | [复算方法](experiments/) · [原始结果](../data/robot/) |
-| Atlas 四项课程实验 | [共用客户端](atlas-labs/client.py) · [训练、导出、低照度和车流实验](atlas-labs/yolo26_lab/) | [板端输出与训练日志](atlas-labs/records/) · [模型](atlas-labs/models/) · [复现说明](atlas-labs/) |
-| 报告图表 | [绘图](../report/plot.py) · [数据核验](../report/verify.py) | [机器人 LaTeX](../report/report.tex) · [Atlas LaTeX](../atlas-labs/Atlas板端实验报告.tex) |
+| 报告图表 | [绘图](../report/plot.py) · [数据核验](../report/verify.py) | [机器人 LaTeX](../report/report.tex) |
 
 ## 在电脑上复核
 
-在仓库根目录用 Python 3.12 运行下列命令。第一条用标准库核对两个报告的数据、车端文件摘要、轨迹、模型和照片，并回放夹持判据。第二条使用模拟设备运行车端单元测试。
+在仓库根目录用 Python 3.12 运行下列命令。第一条用标准库核对机器人报告数据、车端文件摘要、轨迹和照片，并回放夹持判据。第二条使用模拟设备运行车端单元测试。
 
 ~~~sh
 python code/verify.py
