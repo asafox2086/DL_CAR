@@ -1,0 +1,34 @@
+{
+  "scope": "visual reference only",
+  "camera_local_time": "2026:12:15 10:22:46",
+  "photo_sha256": "114b2e1e8dc0bcc04f08ca77cb1cee02cad67a5f78c09aa04e8a4e849e074f74",
+  "source_photo": "ab0228e0775dc1e182d9c58f624572c7.jpg",
+  "remarks": "两块防滑垫目视接近，缺少比例尺，实际间隙及接触状态待测。",
+  "review": "near_closed",
+  "before_source": "check-102040.json",
+  "before": {
+    "torque": 1,
+    "error": 0,
+    "goal": 4007,
+    "pos": 4007,
+    "current_ticks": 0,
+    "voltage": 12.3,
+    "temp": 32
+  },
+  "after_source": "jaw_photo-102320.txt",
+  "after": {
+    "torque": 1,
+    "error": 0,
+    "goal": 4007,
+    "pos": 4007,
+    "current_ticks": 0,
+    "voltage": 12.3,
+    "temp": 33
+  },
+  "after_repeated_range": [
+    4007,
+    4008
+  ],
+  "width_mm": null,
+  "opening_direction": null
+}

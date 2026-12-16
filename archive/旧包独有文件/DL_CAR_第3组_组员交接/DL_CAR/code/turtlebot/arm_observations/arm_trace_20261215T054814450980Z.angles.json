@@ -1,0 +1,47 @@
+{
+  "source": "arm_trace_20261215T054814450980Z.json",
+  "sha256": "34231ff714ffaf41ea93640072d7155556532aa878bbb5085880f3866bb53d99",
+  "metric": "max absolute settled displacement since start",
+  "axes": [
+    {
+      "axis": 11,
+      "start": 2306,
+      "settled": 2311,
+      "sample_index": 76,
+      "delta_ticks": 5,
+      "degrees": 0.4395,
+      "at_least_15": false,
+      "at_least_30": false
+    },
+    {
+      "axis": 12,
+      "start": 2207,
+      "settled": 2235,
+      "sample_index": 99,
+      "delta_ticks": 28,
+      "degrees": 2.4609,
+      "at_least_15": false,
+      "at_least_30": false
+    },
+    {
+      "axis": 13,
+      "start": 1986,
+      "settled": 2023,
+      "sample_index": 197,
+      "delta_ticks": 37,
+      "degrees": 3.252,
+      "at_least_15": false,
+      "at_least_30": false
+    },
+    {
+      "axis": 14,
+      "start": 2089,
+      "settled": 1642,
+      "sample_index": 364,
+      "delta_ticks": -447,
+      "degrees": -39.2871,
+      "at_least_15": true,
+      "at_least_30": true
+    }
+  ]
+}

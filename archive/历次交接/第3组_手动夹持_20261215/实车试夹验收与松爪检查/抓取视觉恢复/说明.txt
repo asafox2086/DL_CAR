@@ -1,0 +1,13 @@
+﻿第 3 组 BottlePick 断流恢复  2026-12-15
+
+实车入口为新车从零上手包目录下的 run_modules.ps1。离座停稳后运行
+.\run_modules.ps1 -Module BottlePick -RobotAddress 192.168.1.109
+只检查时用 BottlePickCheck。Atlas 近距识别桥需在线。
+
+本机预检先执行车端 bottle-pick-prepare。连续 6 秒彩色图、深度图都失去更新，才调用一次 OAK-D 停止与启动服务。重建 ROS 订阅，按当前时刻重新收集三帧。只缺单路图像、Atlas 断开、瓶子偏位等情况各自报错。预检成功才出现 GO。进入动作流程后会复测位置，动作中断后由现场人员核对姿态和瓶子，程序不自动重放。
+
+记录
+车端部署前备份位于 ~/tb4_start/backups/vision_jQM61HYs/ 的 .before 文件。
+车端 SHA256.json 包含 43 项，已核验。这里的 robot 是更改文件存档，完整运行目录为小车 ~/tb4_start。
+本机原版目录为本次改动前的备份。test_preflight.ps1 只模拟控制台和远端命令，在独立 PowerShell 中运行。
+示教路径文件摘要 d5bdcbf1860b71bd13e3321a95502f46926669c467fa884cccde48448da271b0

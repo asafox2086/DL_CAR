@@ -1,0 +1,21 @@
+﻿第 3 组 · HP 电脑接入
+
+两个电脑各自解压这个包，按顺序操作。仅供老师授权的本组成员使用。全程只涉及小车 SSH 登录，底盘和机械臂不会收到动作指令。
+
+1. HP 电脑双击 1_HP_create.cmd。密钥保存在当前 Windows 用户的 .ssh 目录。若设置了密钥口令，需要在 HP 的 PowerShell 中用 ssh-add "$env:USERPROFILE\.ssh\id_ed25519_tb4_start" 加载到已启动的 OpenSSH Authentication Agent。记录窗口中的 SHA256 指纹，只将生成的 HP_group3.pub 发给原电脑的授权人。无 .pub 后缀的文件是私钥，保留在本机。
+2. 原电脑把收到的 HP_group3.pub 放到 2_Owner_register.cmd 旁边，双击 2_Owner_register.cmd。用另一种方式向 HP 使用者核对指纹，确认获得授权后输入 ADD。只登记该公钥，保留原有账号密钥。需在小车在线、机械臂 USB 转接板接入时运行。
+3. HP 电脑双击 3_HP_verify.cmd。程序会把原电脑已登记的小车主机公钥加入 HP 用户的 known_hosts，遇到指纹冲突会停止。看到 GROUP3_SSH_OK 后才表示本机已通过密钥登录。
+4. 在大交接包的“实验代码”目录执行只读检查
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Group3Check -RobotAddress 192.168.1.109
+
+若只做本车关节检查，可先跳过 Atlas。需要视觉推理时由本车连接 Atlas，组员在自己控制的终端输入课堂口令，保持窗口打开。该操作会把车载图像发送到本组 Atlas 板卡。
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module AtlasStart -RobotAddress 192.168.1.109 -AtlasAddress 10.254.30.107 -NearView
+
+小车为 ubuntu@192.168.1.109，主机指纹 SHA256:wa7G4Smu8CUMorApXqBux+7kCy9PLUh29+DDVCFVGIc
+Atlas 为 lab_c1g03@10.254.30.107，推理隧道端口 2222。Atlas 课堂口令由组内授权人单独提供，避免写进 Gemini 对话、代码或压缩包。
+小车公钥授权只适用于小车。若课程结束，由授权人按指纹撤销 HP 的公钥。
+
+Gemini 第 1 问可填
+HP 电脑将自行生成专用 Ed25519 密钥，由原电脑登记 HP 公钥。小车连接使用 $env:USERPROFILE\.ssh\id_ed25519_tb4_start，用户 ubuntu，地址 192.168.1.109。Atlas 使用交接包内 AtlasStart，由小车直连第 3 组板卡，课堂口令由组员在终端输入。等 HP 出现 GROUP3_SSH_OK 后再做 Group3Check。
+
+第 2～4 问按当前现场实际状态回答。交接时小车在桌上，底盘保持静止。夹爪读数 3983，防滑垫几乎合拢，照片无法准确判断离盖间隙。历史瓶身表面点位于 base_link 前方 32.39 厘米，右偏 0.47 厘米。历史照片和读数不代表此刻现场。

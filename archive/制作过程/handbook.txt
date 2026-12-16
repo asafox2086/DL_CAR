@@ -1,0 +1,643 @@
+0 TurtleBot 4 新手手册
+1 本手册面向第一次接触小车的人。拿到的是已写入官方Ubuntu 22.04与ROS 2 Humble镜像的小车；尚未连接Wi-Fi，也没有安装项目。请从第一章开始。
+2 先认识三个位置
+3 “电脑PowerShell”是你自己电脑的终端，提示符通常以PS开头；“小车SSH终端”是在同一个窗口登录小车后出现的ubuntu@主机名；“浏览器”用来查看相机、雷达和地图。
+4 所有代码框前都会写明在哪里运行。只复制代码，不复制解释文字或输出结果。命令执行后没有返回提示符，通常表示程序仍在运行；需要停止时按住Ctrl再按C一次。
+5 本手册中的 192.168.185.3 是官方有线初始地址。后面的无线命令按本车 192.168.1.106 填好。其他车辆以第八章查到的无线地址为准。
+6 一 准备实物和交付文件
+7 1 把需要的东西放在桌面上
+8 准备Windows 10或11电脑、TurtleBot 4小车、充电座及其电源、可用网线。电脑没有网线接口时准备USB转RJ45网口；电脑与小车附近应能接入同一个网。
+9 带机械臂时另准备其额定电源、USB转接板和三芯舵机线。底盘的电池和机械臂电池分别检查，不要把“底盘电量充足”当作机械臂也有电。
+10 把本手册和“新车从零上手包”放在同一文件夹。打开工具包，应能看到robot文件夹、部署到小车.ps1、建立本机密钥.ps1和键盘控制.py。如果只有Word，请先找交付人员要完整工具包。
+11 
+12 
+13 二 给小车上电并判断是否启动
+14 1 先接充电座
+15 将充电座电源接好，再把小车放到充电触点对齐的位置。确认底盘开始充电。等待约两分钟，让树莓派系统和机器人服务启动。
+16 观察树莓派本身的电源灯与活动灯。有屏幕的型号可观察屏幕是否显示系统或地址。只有底盘充电灯亮、树莓派不亮时，先检查树莓派供电线和电源适配板连接。
+17 2 初次连接选哪条路
+18 推荐网线直连，按第四至七章操作。它不依赖已知Wi-Fi地址。
+19 若看到了官方初始热点Turtlebot4，也可以走本章末尾的备用方法（我们一般还是按照网线直连）。
+20 官方初始热点密码为Turtlebot4，注意大小写；它通常是5GHz热点，部分电脑看不到。连接热点后在电脑PowerShell运行下列命令，再跳到第七章配置家里或教室的Wi-Fi。热点不出现时不要一直等，改用网线。
+21 ssh ubuntu@10.42.0.1
+22 三 打开电脑终端并确认SSH工具
+23 1 打开PowerShell
+24 方法一：在键盘按Win键，直接输入PowerShell，点击“Windows PowerShell”或“终端”。方法二：右键点击屏幕左下角开始按钮，选择“终端”或“Windows PowerShell”。第一次普通打开即可，不必用管理员身份。
+25 看到PS C:\Users\你的用户名>一类文字，就打开正确了。在这个窗口输入下面两行，每行输入完按一次Enter。
+26 ssh -V
+27 scp
+28 第一行应出现OpenSSH版本；第二行通常显示用法说明。显示usage不是失败，表示文件传输命令可用。
+29 
+30 2 如果显示找不到ssh
+31 Windows 11：打开开始→设置→系统→可选功能，搜索OpenSSH客户端。部分版本在“设置→应用→可选功能”。若找不到，直接在设置搜索框输入“可选功能”。
+32 点击查看功能或添加功能，搜索 OpenSSH 客户端，勾选后点击下一步→添加。安装完成后关闭原 PowerShell，再重新打开并按第 1 节检查。
+33 若这是学校受管理电脑、按钮灰色或提示管理员权限，联系电脑管理员完成安装；不要关闭防火墙或修改组策略来代替安装。
+34 四 找到电脑上连接小车的网卡
+35 1 先插网线
+36 网线一端接树莓派的RJ45网口，另一端接电脑网口或USB网卡。不是接充电座，也不要插到只有电源的转接板上。若网口有指示灯，通常应能看到灯亮或闪烁。
+37 2 打开网络连接窗口
+38 在键盘上同时按Win和R。出现小运行窗口后，输入下面的文字，点击确定或按Enter。
+39 ncpa.cpl
+40 
+41 应打开“网络连接”窗口，里面会列出Wi-Fi、以太网，以及可能存在的VPN、虚拟机网卡。接下来只修改连接小车的“以太网”，不要修改正在联网的Wi-Fi。
+42 五 手动设置电脑的有线IPv4地址
+43 1 进入IPv4属性
+44 在上一章确认的“以太网”图标上右键→属性。弹出权限提示时点击是。在项目列表中找到“Internet协议版本4（TCP/IPv4）”，单击选中，再点下方属性。不要取消它前面的勾，也不要选IPv6。
+45 
+46 
+47 2 填写这四项
+48 先拍照记录原来的设置，方便恢复。选择“使用下面的IP地址”，依次填写：IP地址192.168.185.2；子网掩码255.255.255.0；默认网关留空；DNS地址留空。不要把电脑IP填成192.168.185.3，那是小车的有线地址。
+49 
+50 如果DNS区域必须选项，保持自动获取DNS，或留空；这条网线不负责互联网解析。点击确定关闭IPv4窗口，再点击确定或关闭退出网卡属性。
+51 这些数字只填写在刚才确认的有线网卡IPv4属性中，不填写到Wi-Fi网卡。
+52 3 核对是否保存成功
+53 回到电脑PowerShell运行：
+54 ipconfig
+55 在对应的以太网段落找到IPv4地址192.168.185.2和子网掩码255.255.255.0。Wi-Fi的地址仍应保持原样。
+56 如果看到169.254开头，说明这张有线网卡没有正确保存静态地址；返回前面的IPv4窗口重新核对。如果Wi-Fi断网，先检查是否误改了Wi-Fi而不是以太网。
+57 
+58 六 第一次通过网线登录小车
+59 1 先测试是否能到达
+60 在电脑PowerShell执行：
+61 ping 192.168.185.3
+62 若出现“来自192.168.185.3的回复”，说明网线地址可达。出现请求超时或目标主机无法访问，则先按本章第3节排查，不进入后续软件安装。
+63 
+64 2 打开SSH登录
+65 ssh ubuntu@192.168.185.3
+66 首次出现Are you sure you want to continue connecting时，确认网线直连的是你这辆小车，再输入yes回车。随后输入登录密码。官方默认账号是ubuntu，默认密码turtlebot4；若交付时改过，使用交付密码。
+67 输入密码时屏幕不显示星号、光标也不一定移动，这是正常的。输完按Enter。若要求首次改密码，按提示先输入旧密码，再输入两次新密码，并记录好。
+68 看到 Ubuntu 欢迎信息和 ubuntu@某个主机名:~$，说明已经登录小车。需要返回电脑 PowerShell 时，在小车终端输入下面一行。
+69 exit
+70 
+71 3 有线登录失败时
+72 请求超时：核对小车已启动、网卡IPv4、网线和USB网卡。能ping但22端口不通：在电脑运行下一行；等系统启动完成后再试。Permission denied：网络已通，检查账号、键盘大小写和交付密码，不重刷镜像。
+73 Test-NetConnection 192.168.185.3 -Port 22
+74 如果TcpTestSucceeded仍为False，同时树莓派活动灯异常，交付人员需要检查系统启动和SSH服务；不要为了试错删除整份known_hosts或关闭身份校验。
+75 七 在小车上配置Wi-Fi
+76 1 准备网络信息
+77 先让电脑通过Wi-Fi连到准备给小车用的路由器或热点。记下准确的Wi-Fi名称和密码，区分大小写。校园网页认证网、访客隔离网和企业认证网可能不能直接使用，第一次优先普通个人路由器或手机热点。
+78 网线暂时保持连接。在已经登录的小车SSH终端输入：
+79 turtlebot4-setup
+80 2 操作设置菜单
+81 出现黑底菜单后，用键盘上下方向键移动高亮，Enter进入，Esc返回。选Wi-Fi Setup→Enter（键盘回车）。在Wi-Fi菜单将Wi-Fi Mode改为Client，这是让车加入已有Wi-Fi，不是让它继续发热点。
+82 依次选择SSID并输入你的网络名称，选择Password输入密码；DHCP保持True，让路由器自动分配地址。不要给新人随意填写静态无线IP。选择Save保存，再返回主菜单。
+83 
+84 
+85 3 应用配置
+86 在主菜单选择Apply Settings，按Enter确认。网络服务会重新应用设置，SSH可能暂时断开；不要立刻断电，也不要反复按保存。等待约一至两分钟。如果程序提示需要重启，先正常退出菜单，再按提示重启。
+87 
+88 八 查出无线IP并验证无线连接
+89 1 从有线SSH查询
+90 如果刚才的 SSH 已断开，在电脑 PowerShell 重新运行以下命令登录有线地址。
+91 （可以稍微等一会再登陆，有时候可能立马登陆就登陆不了）
+92 ssh ubuntu@192.168.185.3
+93 
+94 登录后，在小车 SSH 终端运行下行查询无线地址。
+95 ip -br addr show wlan0
+96 例如出现wlan0 UP 192.168.1.106/24，其中192.168.1.106才是小车的无线地址；/24不是IP的一部分。若只有DOWN、没有IPv4数字，先回第七章核对SSID、密码和路由器。
+97 
+98 
+99 2 新开一个电脑 PowerShell 窗口
+100 保留有线SSH窗口不要关闭。另开一个PowerShell，使用刚查询到的地址；下面用192.168.1.106举例。
+101 ping 192.168.1.106
+102 ssh ubuntu@192.168.1.106
+103 无线登录成功后拔掉网线，在刚才的无线 SSH 窗口分别执行下面两行。能看到主机名及 wlan0 的地址，说明无线连接仍然正常。
+104 hostname
+105 ip -br addr
+106 电脑和小车应接入可互通的网络。连不上时，先查两边是否用了不同的 Wi-Fi 或访客隔离。
+107 可选用法。在同一个电脑 PowerShell 窗口，可以先给地址变量赋值，再用 $RobotAddress 代替地址。新开窗口需重新赋值。后续章节都写了实际 IP，可直接复制使用。
+108 换车提醒　本手册的 192.168.1.106、192.168.1.108 都是曾用的示例。除非与你刚查到的地址相同，否则复制一整行后先替换 IP。登录、部署、登记公钥和键盘操作必须指向同一台车。
+109 $RobotAddress = '192.168.1.106'
+110 
+111 九 恢复电脑网卡并记录设备信息
+112 1 恢复有线网卡
+113 如果今后还要拿这个电脑网口上网，再按Win+R→ncpa.cpl，右键对应以太网→属性→IPv4→属性，恢复成原设置。原来是自动分配时，恢复“自动获得IP地址”和“自动获得DNS服务器地址”。不要动Wi-Fi。
+114 2 保存本车身份
+115 在无线SSH终端运行下列命令，把结果复制进你自己保存的交接记录。不同小车的MAC不同，ROS域也可能不同。
+116 hostname
+117 ip -br addr
+118 cat /sys/class/net/wlan0/address
+119 source /etc/turtlebot4/setup.bash
+120 printf 'ROS=%s DOMAIN=%s\n' "$ROS_DISTRO" "${ROS_DOMAIN_ID:-0}"
+121 建议由路由器管理员给这台MAC设置DHCP地址保留。重启后连不上时先查地址，而不是立刻改ROS参数或重新配网。
+122 
+123 十 把操作工具部署到裸镜像小车
+124 1 不依赖旧车工作区
+125 本章会创建新的~/tb4_start目录，不要求小车预先存在旧工程、管理网页、Python脚本或SSH私钥。必须先完成无线SSH登录，并保证小车可通过路由器上网。
+126 在电脑资源管理器打开“新车从零上手包”。点击上方地址栏，输入 powershell 并回车。新窗口已在工具包目录。执行下行，应能看到 robot 文件夹和部署到小车.ps1。
+127 Get-ChildItem
+128 
+129 2 执行首次部署 在电脑 PowerShell
+130 在工具包 PowerShell 直接执行下面一行。Word 自动换行时，请把整段命令复制到同一个窗口执行。其他车辆把无线 IP 换成第八章查到的地址。
+131 powershell -NoProfile -ExecutionPolicy Bypass -File ".\部署到小车.ps1" -RobotAddress 192.168.1.106 -Install
+132 脚本通过 SSH 上传工具并安装基础软件包。按提示输入登录密码，遇到 sudo 提示时再次输入同一账号的密码（多次输入）。安装时保持小车联网和供电。看到“部署完成”后进入第十一章。执行策略设置仅作用于这次启动的 PowerShell 进程。
+133 已装好依赖且完成部署时，直接 SSH 登录，在小车终端运行只读自检。
+134 bash ~/tb4_start/run.sh doctor
+135 3 首次部署报错怎么处理
+136 ROS 下载报 404 或 EXPKEYSIG 时，在工具包 PowerShell 运行下面的命令。看到“源修复完成”后，重跑首次部署。
+137 powershell -NoProfile -ExecutionPolicy Bypass -File ".\修复ROS安装源.ps1" -RobotAddress 192.168.1.106
+138 出现 Waiting for cache lock 时，等小车后台更新结束再重试。若连续超时，按工具包中的《软件源404修复说明.txt》收集状态并交给维护人员。不要删锁文件。
+139 如果 SSH 超时，回第八章核对小车 IP。如果找不到软件包，先确认使用的是 TurtleBot4 官方 Humble 镜像，且小车可以访问互联网。
+140 十一 第一次运行一键检查
+141 1 重新登录以刷新串口权限
+142 如果部署提示已添加 dialout 组，先退出当前小车 SSH，再从电脑 PowerShell 重新登录。组权限会在重新登录后生效。
+143 exit
+144 ssh ubuntu@192.168.1.106
+145 在小车SSH运行：
+146 bash ~/tb4_start/run.sh doctor --repair
+147 --repair只尝试启动出厂已启用但未运行的相关服务，以及请求兼容固件周期发布危险状态；不改网络、不关闭安全保护、不反复重启健康服务。
+148 
+149 2 正确输出怎么看
+150 先看到“不发速度、不使能机械臂”的说明。随后每收到连续新消息，会输出“收到连续新数据 雷达”等字样。采集约20秒后输出每个项目的通过或待处理、建议处理方式和JSON报告路径。
+151 雷达要有有效回波；里程计要连续更新；电量要能读到有效数值；还会检查停靠、车轮、危险状态、相机以及odom→base_link和雷达到底盘的TF。
+152 只看到节点名、USB设备名、服务active或话题名称都不算验收通过。相机在充电座上可能休眠；可先完成其余静态检查，离座后再测相机。
+153 3 哪些输出并不是程序出错
+154 “仍在充电座，禁止行驶”表示检查正确识别了停靠状态；不是要求绕过保护。报告显示机械臂未测，是因为默认不访问舵机总线；有机械臂时按第十六章加--arm。
+155 如果有待处理项，程序可能返回非零退出码，但仍保存报告。先按紧随其后的处理建议解决，不把“没有报错窗口”当作全通过。
+156 十二 逐项核对ROS与底盘连接
+157 1 只在一键检查没通过时展开本章
+158 本章及第十三章的命令均在小车 SSH 终端执行。每次新开 SSH 窗口都先加载下面两行出厂环境，再核对各项值。ROS 域以本车出厂配置为准。
+159 source /opt/ros/humble/setup.bash
+160 source /etc/turtlebot4/setup.bash
+161 echo "$ROS_DISTRO"
+162 echo "${ROS_DOMAIN_ID:-0}"
+163 echo "$RMW_IMPLEMENTATION"
+164 echo "$ROS_DISCOVERY_SERVER"
+165 ROS应显示humble。其他值应与本车出厂配置、Create3配置相互匹配；出现空值时结合出厂发现方式判断，不凭空补旧车数字。
+166 
+167 2 检查树莓派到Create3的USB网络
+168 ip -br addr show usb0
+169 ping -c 3 192.168.186.2
+170 systemctl is-active turtlebot4.service
+171 usb0通常应有192.168.186.3/24；Create3接口通常为192.168.186.2。Ping成功只说明网络可达，下一节还要验证真实ROS消息。
+172 
+173 3 找到缺失的是哪一层
+174 ros2 node list
+175 ros2 topic list
+176 ros2 topic echo /odom --once --field twist
+177 ros2 topic echo /scan --once --field header
+178 全部Create3话题缺失、雷达却正常：先查USB底盘网络和DDS。只有雷达缺失：检查雷达USB、驱动与电机。只有相机缺失：检查是否在充电座休眠和OAK-D连接。不要因为某一项缺失就重启整套系统。
+179 若命令持续无输出，按Ctrl+C一次返回；如果节点带命名空间，先记录真实名称并交管理员调整适配，不能仅把内部命名空间删除。
+180 
+181 
+182 十三 处理时钟与坐标变换
+183 1 为什么不能跳过
+184 手动控制偶尔能动，不代表SLAM就能用。传感器时间落后、TF断流，会导致地图条纹、漂移或大量丢消息。先通过本章再开始正式建图。
+185 date -Is
+186 timedatectl status
+187 ros2 run tf2_ros tf2_echo odom base_link
+188 TF应能持续显示数据而非一直等待。按Ctrl+C退出，再检查雷达坐标；如果雷达frame名称不是rplidar_link，使用一键报告里显示的实际frame。
+189 ros2 run tf2_ros tf2_echo base_link rplidar_link
+190 
+191 2 时钟异常怎么处理
+192 如果树莓派年份明显错误，先确认互联网可达，再由管理员检查系统时间同步服务。Create3也有自己的时间与NTP配置；只把树莓派date改对不等于底盘同步完成。
+193 timedatectl timesync-status
+194 systemctl status systemd-timesyncd --no-pager
+195 服务不存在时不要盲目安装第二套时间服务，先查看是否使用chrony或其他配置。报告中雷达、里程计时钟差应接近零，不能用放宽时间阈值掩盖持续延迟。
+196 只有确认没有悬空机械臂、所有任务已停止，才可在管理员诊断后重启底盘应用。重启后等启动完成，重新运行doctor，而不是继续沿用重启前的缓存。
+197 十四 建立本机SSH密钥（可以跳过）
+198 键盘前置条件　只做检查或网页浏览可以跳过本章。准备使用底盘或机械臂键盘时，先完成公钥登记，并通过第二十三章第 2 节的非交互登录验证。能用小车密码手动登录还不够。
+199 1 为什么键盘工具需要这一步
+200 人工ssh可以反复输入密码；连续键盘控制程序不应把密码写进脚本。这里创建只属于你这台电脑的密钥。不要复制别人电脑里的私钥，也不要把私钥放进工具包发送。
+201 在电脑的工具包 PowerShell 窗口执行。换车时填写第八章查到的无线 IP。
+202 powershell -NoProfile -ExecutionPolicy Bypass -File ".\建立本机密钥.ps1" -RobotAddress 192.168.1.106
+203 第一次可能询问密钥口令。若设置口令，后续需要用ssh-agent加载后再用键盘工具；若留空，必须妥善保护本机账户。公钥登记时仍可能要求输入一次小车密码。
+204 
+205 2 设置了密钥口令时先加载密钥
+206 若刚才给私钥设置了口令，右键开始→终端管理员或Windows PowerShell管理员，允许权限后执行下两行；这是本机服务，不是小车命令。
+207 Set-Service -Name ssh-agent -StartupType Manual
+208 Start-Service ssh-agent
+209 再回到普通电脑PowerShell，执行下面一行，输入私钥口令。每次服务未运行时需要重新启动；不把口令写进脚本。
+210 ssh-add "$env:USERPROFILE\.ssh\id_ed25519_tb4_start"
+211 3 验证免密连接
+212 ssh -i "$env:USERPROFILE\.ssh\id_ed25519_tb4_start" ubuntu@192.168.1.106
+213 看到小车终端后，可按第六章退出。若仍询问小车账号密码或提示身份错误，先完成密钥登记。若询问的是私钥口令，按上一节加载 ssh-agent。
+214 4 电脑没有Python时
+215 在电脑 PowerShell 执行下面第一行。若找不到 py，再试第二行。两行都无版本时，打开 python.org 的 Windows 下载页安装 64 位 Python，勾选 Add Python.exe to PATH。安装成功后重开 PowerShell，再运行版本检查。
+216 py --version
+217 python --version
+218 十五 用键盘驾驶底盘
+219 1 先在小车上做最后一次检查
+220 机械臂完全收在车身内，收好拖地线缆，清空周围至少50厘米，确认只有这一套控制。底盘电量建议40%以上。把小车移离充电座、手移开后，在SSH执行：
+221 bash ~/tb4_start/run.sh keyboard-check
+222 应看到六类真实数据和“手动控制前置条件通过”。在座、危险事件未消失、数据过期、余量不足或车轮未使能时，都先处理原因，不关闭底盘保护。
+223 
+224 若遇到危险状态没有连续更新：
+225 1. 先确认缺的是哪一路数据
+226 保持小车静止。在已登录小车的 SSH 窗口依次执行：
+227 
+228 bash ~/tb4_start/run.sh doctor --repair
+229 bash ~/tb4_start/run.sh keyboard-check --wait 24
+230 
+231 如果雷达、里程计、车轮和电量都有新消息，只有「危险状态数据」显示 新消息 0 条，并且键盘检查提示 `hazards尚未收到连续的新消息`，继续第 2 步。如果里程计也缺失或仍报告时钟偏差，先按第十二、十三章检查底盘通信和校时。
+232 
+233 2. 在 Create 3 底盘上保存发布周期
+234 
+235 在电脑上另开一个 PowerShell 窗口。以下用故障车 `192.168.1.108` 举例，其他小车填第八章查到的实际无线 IP。
+236 
+237 powershell
+238 ssh -N -L 127.0.0.1:18080:192.168.186.2:80 ubuntu@192.168.1.108
+239 
+240 按提示输入小车的 SSH 密码。登录后窗口停在空白处是正常的，保持它打开。在浏览器打开 [Create 3 底盘配置页](http://127.0.0.1:18080/ros-config)，找到 Application ROS 2 Parameters File。
+241 
+242 如果已有 `robot_state` 段，就在它的 `ros__parameters` 下修改或补上这两项。如果没有，就在文件末尾加上整段。保留其他参数。
+243 
+244 yaml
+245 robot_state:
+246 ros__parameters:
+247 publish_hazard_msgs: true
+248 hazards_pub_fixed_period_ms: 250
+249 
+250 点击参数框下方的保存按钮，再点击 Restart Application。打开 [底盘原始日志](http://127.0.0.1:18080/logs-raw)，查看本次重启后的最新记录。看到 `Creating fixed period hazards publisher with period 250 ms` 和 `Ready to go!` 后继续。108 实测从点击重启到启动完成约两分钟。[Create 3 应用配置说明](https://iroboteducation.github.io/create3_docs/webserver/application/)
+251 
+252 3. 确认键盘程序收到了数据
+253 回到原来登录小车的 SSH 窗口，执行：
+254 
+255 bash ~/tb4_start/run.sh keyboard-check --wait 24
+256 
+257 看到 「危险状态：已收到持续更新的真实数据」 且最后为 `"ready": true`，就可以继续本章的键盘控制。收到消息后的 `count: 0` 表示当前没有危险事件。自检里的「新消息 0 条」表示没有收到状态，仍需排查。
+258 2 在电脑启动控制
+259 在电脑工具包PowerShell窗口运行，保持此窗口获得焦点：
+260 py ".\键盘控制.py" --host 192.168.1.106 --arm-stowed
+261 看到“键盘就绪”再按键。W前进，S后退，A左转，D右转，空格停车，Q停车并退出。窗口不在前台时，按键可能输入到别的软件。
+262 3 新手第一次的实际动作
+263 先短按W，不长按，观察是否只移动几厘米；松开应停止。确认前进和停止正确，再短按S、A、D分别验证。需要急停先按空格；程序失去键盘消息或SSH中断时也应触发超时停车。
+264 本工具对静态障碍做基础余量判断，默认低速；并非自动导航或全面防撞系统。按键不动时看终端报出的原因，而不是连续加速或强制解除限制。
+265 
+266 十六 检查机械臂但先不让它动
+267 1 确认是否真的装有机械臂
+268 TurtleBot4基础镜像不会自动包含你加装机械臂的控制程序。没有机械臂就跳过本章。有机械臂时确认独立电源和USB转接板；不要因为USB灯亮就认定五个舵机都正常。
+269 在SSH执行：
+270 bash ~/tb4_start/run.sh doctor --arm
+271 默认按OpenMANIPULATOR-X常见ID11至15、波特率1Mbps只读询问，不使能扭矩、不改ID、不写关节目标。如果实际机械臂ID不同，先让交付人员提供正确总线配置，不能用“没返回”直接断言电机损坏。
+272 
+273 2 看返回结果
+274 每个舵机应有独立返回，通信result与error应为0。找不到FTDI：查USB数据线。FTDI存在但全部舵机无回应：查机械臂电源、开关、供电板到舵机的总线。只有某个ID缺失：查级联接头和该电机配置。
+275 串口被占用时先停已有控制器；不允许两个驱动同时读写。软件过载保护和硬件故障不能靠反复上电强行清除。
+276 3 为什么这一章不直接自动归位
+277 新车的安装位置、零位、关节限位、夹爪尺寸都可能不同。裸镜像不含这些参数；在参数未知时自动套用旧车姿势，可能撞相机或车壳。先完成下一章的驱动适配与空臂验收，才允许动作。（尽量都按照这个样子摆放，如图）
+278 
+279 十七 机械臂键盘点动
+280 新版键控　已有配置的车先运行 ArmCheck，通过后直接用 ArmWide，无需先归位或重跑示教。日常操作以第二十三章第 5 节为准。以下示教与归位说明供维护参考。
+281 本补充用于新版通用机械臂工具。依次完成下面的首次配置、归位和键控。下文以当前实验车 192.168.1.108 举例，其他小车用第八章查到的地址。原章节的照片和操作记录继续保留。
+282 一 更新电脑工具包和车端程序
+283 在电脑打开新版“新车从零上手包”，从资源管理器地址栏输入 powershell 回车。输入下行，把通用程序上传到当前小车。已经装过基础依赖时直接运行。
+284 powershell -NoProfile -ExecutionPolicy Bypass -File ".\部署到小车.ps1" -RobotAddress 192.168.1.108
+285 如果换了一台小车，执行下面一行登记本机 SSH 公钥，按提示输入该车密码。看到 SSH_KEY_OK 后继续。
+286 powershell -NoProfile -ExecutionPolicy Bypass -File ".\建立本机密钥.ps1" -RobotAddress 192.168.1.108
+287 二 每台新车首次保存自己的初始位
+288 底盘静止，夹爪空载，机械臂独立供电，清空臂、夹爪、车壳、雷达和线缆之间的活动空间。新包支持五个 XM430 舵机、ID 11–15、1 Mbps、底座至腕部位置模式及夹爪电流位置模式。工具读取本车串口、ROS 域和编码器，参数留在该车上。型号或装配不同的机械臂需先适配。
+289 108 已完成下述实车适配，可以直接进入第三步。其他新车首次使用时，从收拢起点运行路径示教。按提示输入 GO，先用 3 或 4 中让肩部上抬的方向短按试动，再逐步调整肘部与腕部，直到空爪离开车壳、关节两向都有余量。发现碰擦、反向不动或电流提示时立即松键。
+290 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmTeach -RobotAddress 192.168.1.108
+291 示教窗口中 1/2 控制底座，3/4 肩，5/6 肘，7/8 腕，9/0 夹爪。按住小步移动，松开或空格停止。到达适合后续操作的初始位后按 Q，程序会逐轴双向点动并返回，成功后打印“路径已保存”。这一步会让机械臂实际运动，须全程观察。
+292 如果机械臂已经摆在适合操作的初始位，只需要登记附近键控范围，可运行下行。它只生成当前初始位附近的归位范围；从收拢位展开的路径使用上一条 ArmTeach 记录。
+293 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmSetup -RobotAddress 192.168.1.108
+294 配置保存在车端 ~/tb4_start/arm_config.json，包含本车初始位、实测路径、驱动模式及范围。更新软件时保留此文件。换车时在新车重新配置。关节跟随失败时先处理供电、碰擦或机械限位，成功后再保存配置。
+295 三 安装开机归位并立即测试
+296 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmHomeInstall -RobotAddress 192.168.1.108
+297 按提示输入该车 sudo 密码。看到“开机归位已安装”后执行下行，机械臂会沿本车已记录路径恢复初始位。
+298 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmHome -RobotAddress 192.168.1.108
+299 看到“归位完成”后可进入键控。开机服务最多等待机械臂电源和底盘静止数据 180 秒，再执行本车路径。超时后接好电源，可手动运行 ArmHome。开机前保持空爪和活动区域净空，断电会下垂的机械臂应妥善固定。
+300 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmHomeStatus -RobotAddress 192.168.1.108
+301 正常应看到 UnitFileState=enabled、Result=success 和归位记录 outcome=ready。姿态落在本车已记录的初始位或路径检查点附近时可恢复。断电后姿态超出已记录范围，终端会提示原因，现场人员须托稳并恢复到登记起点附近。
+302 四 用键盘操作机械臂
+303 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmWide -RobotAddress 192.168.1.108
+304 输入 GO 后，程序先归位。看到“就绪”再按键，1/2 底座、3/4 肩、5/6 肘、7/8 腕、9/0 夹爪。按住移动，松开停止，可直接换键；空格停止，Q 退出并保留位置保持。窗口须在前台。每台车的可用范围取自本车实测结果。当前 108 验收的是初始位附近的小范围，各轴总行程约 4–5 度；更大范围还需继续逐段验收。
+305 五 108 本次实车复测结果
+306 108 完成分段抬肩、肘腕调整、五轴双向点动、1–0 十个按键与 Q 退出。随后实际收回到记录的收拢起点，再启动开机归位服务，自动展开并返回初始位，服务 Result=success。软件服务启动流程已实测，完整断电再开机仍需现场复验。
+307 出现“此轨迹绑定已验收的小车”说明车端还在使用旧脚本，按第一步重新上传新版。出现缺少 arm_config.json，按第二步在本车记录初始位。出现“未完成目标”或电机保护提示，先停止输入，查看实际姿态与供电。
+308 1 更新工具包并确认本车
+309 前十六章已完成时，在新版工具包目录打开 PowerShell，执行下行上传车端工具。已有依赖的车可直接部署。新刷镜像先完成第十章。
+310 powershell -NoProfile -ExecutionPolicy Bypass -File ".\部署到小车.ps1" -RobotAddress 192.168.1.106
+311 部署完成后，确认机械臂独立供电，FTDI 数据线已接入树莓派。保持底盘静止，退出底盘键盘和其他机械臂程序。夹爪应为空，关节和夹爪都应离开车壳、雷达、线缆和地面。手移出活动范围。断电后臂会下垂，需要断电或改姿态时先托稳小臂。
+312 
+313 2 先读五个舵机
+314 在工具包 PowerShell 执行下面一行。若 Word 自动换行，选中整段命令后一起复制。
+315 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmCheck -RobotAddress '192.168.1.106'
+316 看到【检测】后，逐项核对舵机 11、12、13、14、15 都有反馈，error 为 0，电压为实际测量值，pos 为当时编码器读数。torque 为 0 表示当前无位置保持。这个检查只读，不会使能。出现串口占用，先停原先的机械臂控制程序，勿同时使用两个驱动。
+317 
+318 3 启动操作
+319 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmWide -RobotAddress '192.168.1.106'
+320 使用前按第十四章完成 SSH 密钥登记，如有私钥口令先加载 ssh-agent。现场确认后输入 GO。窗口保持在前台，看到【就绪】再按键。脚本核对底盘静止和本车的已验收范围后保持当前姿态。
+321 
+322 4 按键和实际反馈
+323 按住一个键可持续移动该关节，到达验收边界时自动停。松开或按空格会停止，移动中也可换键。直接在前台窗口按键，无需回车。正负方向以本车编码器为准，实际往哪边转请在空爪状态下观察。
+324 1、2：底座编码器正向、反向，先按 1 再按 2 回到附近。
+325 3、4：肩部编码器正向、反向。观察靠近底座的第二个舵机。
+326 5、6：肘部编码器正向、反向。观察两段臂之间的关节。
+327 7、8：腕部编码器正向、反向。观察夹爪前面的腕关节。
+328 9、0：夹爪编码器正向、反向。首次测试保持空爪，两键各按一次。
+329 空格：停止当前点动，保持当前位置。Q：退出操作窗口并保留位置保持。Q 之后机械臂可能仍带保持力，不要直接拔电观察是否停住。
+330 看终端显示的舵机编号、实际位置和行程边界，按键后要能看到关节实际移动。换键时上一关节应先停。读到【限位】时可按反方向离开边界。
+331 
+332 
+333 5 限位和故障
+334 【限位】表示达到本车已验收边界。可按对应反方向退出边界。禁止把这一提示当成要加速度或扩大行程的理由。
+335 【停止】含未跟随、供电或故障说明时，松开按键并停止操作。先查看机械碰擦、供电和电机读数。臂在保持时不要手掰。需要断电或移位时用稳固支撑托住小臂。
+336 连续键控使用本车 arm_wide_profile.json。缺少此文件、姿态越界或车辆身份变化时，交给维护人员逐轴验收后生成本车配置。
+337 6 从收拢位自动展开
+338 以下展开路径只适用于本次标定的 192.168.1.106 小车。确认底盘静止、夹爪空载、肩肘腕上方及两侧有空间，支撑只托在下方且不会卡住上抬，手已移开。换车或移动机械臂安装座后，交给交付人员重新标定。
+339 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmUnfoldCheck -RobotAddress '192.168.1.106'
+340 看到“检查通过”和各段目标后，用菜单 9 或下列命令展开。看到提示后输入 GO，现场观察。程序先逐段抬肩，再翻肘和腕。看到“动作完成”后，机械臂仍通电保持。
+341 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmUnfold -RobotAddress '192.168.1.106'
+342 屏幕出现起点不匹配、跟随超差或供电异常时，保留当前姿态和错误输出。各车的键盘点动与展开使用不同的姿态范围。展开后仍需用 ArmCheck 确认当前是否已在键盘点动范围内。
+343 十八 打开本车网页
+344 1 启动网页
+345 电脑和小车接入同一无线网络。在工具包 PowerShell 运行。首次使用前要先能 SSH 登录，并完成第十章的部署。
+346 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Web -RobotAddress '192.168.1.106'
+347 
+348 看到【网页就绪】后，复制终端显示的地址到浏览器。每台车的网页在它自己的 IP 上，例如 http://192.168.1.106:8090/。保留启动窗口。Ctrl+C 结束网页。如同一地址上已运行，浏览器直接访问已有实例即可。
+349 
+350 2 确认每块区域
+351 电量栏显示底盘电池百分比和电压。停靠栏独立显示在座或离座。电量一直不更新时回小车运行 doctor，检查底盘通信。
+352 相机图像来自当前车，离座后应看到更新。停在座上时相机与雷达可能由出厂逻辑停用。相机显示图像不代表深度流或抓取已验收。
+353 雷达显示实时扫描点。坐标连接时车头向上，最近值表示雷达所在高度的最近回波。没有新帧时页面会标明，不能用先前画面判断是否可以行驶。
+354 地图显示实时 SLAM 地图。有可用定位时显示车的方向和位置。未运行建图时可显示最后一次保存的地图，标签会写明来源。
+355 网页仅用于监看，不在网页上下发底盘或机械臂动作。默认只向启动该 SSH 会话的电脑开放。换一台电脑时，在新电脑重新启动该车网页。
+356 十九 一键开始建图
+357 1 开始前先确认
+358 机械臂收回到车身轮廓内，线缆收好，确认周围安全后离座。先在小车 SSH 运行键盘检查。等雷达、里程计和静态坐标均可用。打开本车网页查看新扫描。
+359 bash ~/tb4_start/run.sh keyboard-check --wait 24
+360 2 另开电脑 PowerShell 启动 SLAM
+361 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Slam -RobotAddress '192.168.1.106'
+362 这里启动建图程序。看到 async_slam_toolbox 节点启动后仍要等网页出现实时地图。保持网页和 SLAM 两个窗口。没有地图时先查实时雷达与里程计，再看 SLAM 日志中有没有丢弃扫描或坐标连接错误。
+363 建图方式　Slam 接收雷达和里程计数据并更新地图。需要手动建图时另开键盘窗口。需要自主补图时使用第二十一章的 ExploreCheck 和 Explore。
+364 3 键盘低速完成覆盖
+365 另开一个 PowerShell，用第十五章的底盘键盘指令，沿待测区域低速行驶。先扫边界，再扫能安全通过的内部通道。转弯时观察网页中的车身位置和墙面，绕回起步区检查墙线有没有明显错层。
+366 出现停车、雷达中断或位置跳动，先松键或空格停车，记录网页和终端状态。不要在旧图上凭肉眼猜定位。出现在雷达扫描高度以下的薄物体，可能不会出现在二维地图。
+367 
+368 如图，右边是在电脑工具包打开powershell，然后启动键盘操作，然后键盘操作小车移动，可以看到左边的网页上实时地图上小车的位置也在移动，地图持续更新。
+369 二十 保存地图 下载到电脑
+370 1 先停车 保留建图窗口
+371 停止底盘移动，网页确认有正在更新的地图，SLAM 窗口保持打开。另开电脑 PowerShell，执行保存模块。
+372 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module SaveMap -RobotAddress '192.168.1.106'
+373 看到【完成】后，查看打印的目录。每个版本按年月日和时分秒保存在车端 maps 下，包含 map.yaml 和 map.pgm。只有文件生成成功才更新“最后保存地图”指针。多次保存用于版本归档。
+374 
+375 2 下载最后保存版本
+376 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module DownloadMap -RobotAddress 192.168.1.106
+377 检查电脑桌面“小车\地图存档\小车IP\年月日_时分秒”中同时存在 map.yaml 和 map.pgm。下载后才关掉本轮 SLAM；保留网页时仍能看最后接收到的地图，重启网页后可以看最后保存地图。地图文件可用于专门部署的定位流程，网页预览本身不会启动定位。
+378 3 怎样确认地图完成
+379 用网页对照实地，从墙、门、固定箱体几个位置起步，检查障碍轮廓、路径覆盖和回到起点后的重合。原地得到的少量地图只能证明链路有效，不能当作全场地图。
+380 二十一 自主补图 Atlas 识别与机械臂抓放
+381 1 小范围自主探索并保存
+382 先按第十八、十九章启动网页和 SLAM，等网页出现实时地图和车的位置。小车离座，机械臂断电收拢，收好线缆，退出键盘驾驶。以车为中心 1.4 米内须能安全通行，操作时在旁观察。另开工具包 PowerShell，先运行下面的只读检查。
+383 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ExploreCheck -RobotAddress 192.168.1.106
+384 看到【方案】和【检查完成】后，再运行下一行。确认现场净空时输入 GO。程序分段低速前进，必要时先转向，每段停车后重新选方向。
+385 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Explore -RobotAddress 192.168.1.106
+386 看到【完成】已保存后，按第二十章下载地图。提前结束时在探索窗口按 Ctrl+C，确认底盘停住，保留 SLAM 窗口并手动保存。本功能适合开阔地面的近程补扫。狭窄通道、全场覆盖和框选补图须另行验收。
+387 2 首次部署 Atlas YOLO
+388 
+389 本章使用 Atlas 地址 10.254.30.105。电脑需能 SSH 登录 Atlas，小车也必须能访问该地址的 8765 端口。换板时核对新板的实际地址，再更换所有 Atlas 地址。
+390 先按第十章部署车端工具。从电脑 PowerShell 首次登录 Atlas 时核对主机指纹。看到 HwHiAiUser 的提示符后，按第六章退出，再回到工具包 PowerShell。
+391 ssh HwHiAiUser@10.254.30.105
+392 SSH 出现 password 提示时，输入这块 Atlas 的当前登录密码，输入字符不会显示。
+393 Atlas 新板预检
+394 确认能登录 Atlas 后退出 SSH，回电脑工具包目录执行下面的检查。示例地址是 10.254.30.105，换板时填它实际的 IPv4。检查会上传小工具，读取板卡状态并逐项报告。
+395 powershell -NoProfile -ExecutionPolicy Bypass -File ".\PrepareAtlas.ps1" -AtlasAddress 10.254.30.105
+396 结果怎么读
+397 npu-smi 表格中应看到 310B 系列和 Health 为 OK。Python 一行会给出版本和解释器路径。acl、cv2、numpy 都应显示【通过】，依次对应 CANN 推理接口、OpenCV 和 NumPy。
+398 模型一行应显示 yolov5s_bs1.om 存在且有字节数。标签一行应显示 COCO 80 类含 bottle。最后看到【环境检查通过】再执行本节原有的 DeployAtlas。文件存在后，还要看部署返回 ready 和后续实时识别结果。
+399 需要在板上逐项核对时
+400 以下命令在 Atlas 自己的终端里逐条输入，提示符通常是 HwHiAiUser。带 -Install 的命令仍在电脑 PowerShell 中执行。
+401 npu-smi info
+402 python3 --version
+403 python3 -c "import acl, cv2, numpy; print(cv2.__version__, numpy.__version__)"
+404 ls -lh ~/samples/notebooks/01-yolov5/{yolov5s_bs1.om,coco_names.txt}
+405 Atlas 缺项时一键补装
+406 Ubuntu 镜像有 sudo 且能联网时，在电脑 PowerShell 运行下面一条。脚本用系统软件源补齐 Python 3、OpenCV、NumPy、curl 和 flock。缺少系统案例时，从华为下载并校验 YOLOv5s 样例，仅放入需要的 OM 和标签两个文件。
+407 powershell -NoProfile -ExecutionPolicy Bypass -File ".\PrepareAtlas.ps1" -AtlasAddress 10.254.30.105 -Install
+408 只有模型源站访问不了
+409 如果板卡已有依赖，可先在能联网的电脑下载华为原始 ZIP，放进工具包目录。用以下命令上传并安装，板卡会校验下载文件。
+410 下载华为 Atlas 200I DK A2 YOLOv5s 样例 ZIP
+411 powershell -NoProfile -ExecutionPolicy Bypass -File ".\PrepareAtlas.ps1" -AtlasAddress 10.254.30.105 -Install -VendorZip ".\yolo_acl_sample.zip"
+412 如果是 NPU 或 acl 没通过
+413 脚本会尝试加载已有的 CANN 环境。仍报 acl、libascendcl 或 npu-smi 错误时，先核对板型、官方镜像和 CANN 与 Python 版本。需要补驱动或重制卡时，先备份数据并按华为的板型步骤操作，然后回到本节重新检查。
+414 华为 Atlas 200I DK A2 制卡工具与下载说明
+415 部署仍提示 OM 输入输出或数据类型不符时，原来的模型虽然同名，也需要核对版本。请先把旧模型和标签分别改名备份，再运行 -Install。成功后接着做 AtlasStart、AtlasCheck，确认网页看到新相机帧且瓶子被识别。
+416 接着部署 Atlas 服务
+417 交付人员须确认 Atlas 上有系统样例 yolov5s_bs1.om，Python 可导入 acl、cv2、numpy。随后在电脑的工具包 PowerShell 执行部署。
+418 powershell -NoProfile -ExecutionPolicy Bypass -File ".\DeployAtlas.ps1" -RobotAddress 192.168.1.106 -AtlasAddress 10.254.30.105
+419 如 Atlas 用单独的私钥登录，在上一行末尾加上 -AtlasIdentityFile 和该私钥路径。部署成功会显示 AscendCL、YOLOv5s-COCO 和“部署完成”。Atlas 重启后可重跑此命令。连接被拒绝时查看 Atlas 登录、板载模型和 8765 端口，部署脚本会显示失败在哪一步。
+420 3 从小车相机实时识别
+421 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module AtlasStart -RobotAddress 192.168.1.106 -AtlasAddress 10.254.30.105
+422 在工具包 PowerShell 执行 AtlasStart 并保留窗口。它会把本车新收到的相机帧送给指定 Atlas。另开一个工具包 PowerShell 窗口执行下面的 AtlasCheck。
+423 看到“通过”且 bottles 列表中有 bottle，才算识别到瓶子。bbox 为像素框，latency_ms_median 为推理耗时，round_trip_ms_median 为小车到 Atlas 的往返时间。车载网页也会显示识别数量。
+424 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module AtlasCheck -RobotAddress 192.168.1.106
+425 若识别数量为零，检查画面里是否有完整、清楚的目标。若提示 Atlas 请求失败，先确认 Atlas 地址和 DeployAtlas 输出，重新启动识别桥。COCO 模型可识别常见瓶子，纸团和塑料袋需单独选择或训练模型。
+426 4 开启近距深度并检查抓取条件
+427 把小车停在平地，退出底盘键控。在 PowerShell 执行以下命令，或在菜单选 10。切换相机期间网页相机会短时中断。看到 RGB、深度图、两路内参和“通过”后继续。重启车载服务后若恢复到仅彩色模式，再运行一次。
+428 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module RgbdNear -RobotAddress 192.168.1.106
+429 确认识别框内有目标本身的有效深度。标签或瓶底超出深度视野时，可使用有有效深度的可夹取部位，必要时调整相机或摆放。禁止用纸箱和地面的深度代替瓶子。新车首次抓取须校准相机到机械臂的变换、夹爪开度和安全路径。
+430 保持 AtlasStart 窗口运行。下面这条只检查瓶子的空间位置，输出 x 为车前方向、y 为车左方向，单位是米。透明瓶可能没有足够的瓶身深度，定位结果还须与实物位置核对。
+431 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleLocate -RobotAddress 192.168.1.106
+432 5 自动靠近瓶子
+433 保持 AtlasStart 运行，确认有实时深度。小车离座，机械臂固定收拢。把一个直立瓶子放到车前、能被相机完整拍到的位置，清空前方及两侧，退出其他控制窗口。运行后按提示输入 GO。
+434 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleApproach -RobotAddress 192.168.1.106
+435 程序分段前进，依靠 Atlas 和雷达确认同一个瓶子。在近处优先停车检查深度。看到“完成最后靠近”后，确认底盘停稳。若显示目标回波不足、深度未通过或通道被挡，小车会停车。初次使用可先在宽敞平地试一次。
+436 6 机械臂抓放验收
+437 固定底盘后由 Atlas 报出瓶子，再单独检查瓶身深度。先让空爪走高位路径，进入相机后小步校正左右。夹爪张开后对到瓶身，下降到可以从两侧夹持的位置。以有限电流合拢，保持夹紧，再抬升到瓶底离地。
+438 确认瓶底离地且夹持稳定后，沿路径回到原放置高度，再张开夹爪。看到瓶子独立站稳、与两指分离才算完成。若电机报告已合拢但瓶底未离地，先停住并重新检查是否夹到了两侧。若回到放置高度后松不开，先确认瓶底着地，由交付人员按实际夹爪位置重新发张开指令。
+439 定点抓放记录使用了现场对齐。远处自动定位、接近、夹起和持瓶前行 1 米要在同一台车上从头到尾验收。瓶身深度不足、夹持不稳或路线被挡时先停车，不能沿用旧车的关节值继续运行。
+440 7 新版瓶身三维识别与定点抓取
+441 先完成第 2 至 4 节并保留 AtlasStart 窗口。本节命令在电脑交付包目录运行。以下以 192.168.1.106 为示例，使用 108 时把每条命令的地址替换成 192.168.1.108。保持底盘静止，SLAM 可关闭。
+442 确认深度定位
+443 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Bottle3D -RobotAddress 192.168.1.106
+444 看到【通过】且 point_type 为 bottle_surface、method 为 aligned_depth，表示三帧瓶身表面深度一致。frame 为 base_link，x 向车头、y 向左、z 向上，单位米。spread_mm 是三帧散布量。它表示重复性，不代表相机到夹爪的定位误差。
+445 仅看到 YOLO 框、瓶底在画面外或深度不稳时，检查画面内只有一个瓶子并保留清楚的瓶身。Bottle3D 不用地面和雷达估计来补成抓取坐标。
+446 先检查 再执行
+447 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottlePickCheck -RobotAddress 192.168.1.106
+448 看到【抓取检查通过】才进入下一步。有三维位置但提示缺少 bottle_pick_profile.json 时，先做第 8 节本车示教。定位和抓取检查都只读、不使能。
+449 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottlePick -RobotAddress 192.168.1.106
+450 已有本车验收配置时，保持底盘停稳、空爪高位、臂和瓶子周围净空。输入 GO 后沿记录路径下探，只闭爪一次。程序连续检查位置和电流，确认夹持反馈后抬回高位。看到【回到示教高位】后，从侧面确认瓶底离地和夹持稳定，方可判定实物抓起。
+451 程序停在高位并保留夹持。需放下时，由现场人员沿已确认的路径把瓶底放稳再张爪。检测失败时保留现场状态与输出，先检查干涉、供电和瓶身位置。
+452 108 已实车通过 Bottle3D，定位瓶身约在车体前方 0.48 米。此位置和历史另一台车的轨迹不能当作 108 的示教数据。夹起仍须完成下方的本车校验。
+453 8 本车首次抓取示教与验收
+454 由熟悉设备的现场人员执行一次。同款机械臂共用程序，各车记录各自的开闭位置、瓶身定位和进爪路径。本节记录命令只读舵机；每次记录前先退出 ArmWide，保持舵机带位置保持。
+455 1 记录空爪开位和闭位
+456 保持无障碍，使用 ArmWide 将空爪缓慢打开至可包住瓶身的开位。退出后执行第一条。再用 ArmWide 把空爪缓慢合到空爪闭位，退出后执行第二条。遇到卡阻或过流先检查。
+457 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleTeach -RobotAddress 192.168.1.106 -BottleStage jaw-open
+458 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleTeach -RobotAddress 192.168.1.106 -BottleStage jaw-closed
+459 2 记录高位和进爪短步
+460 恢复记录的开位，将夹爪移到瓶身上方的高位，瓶身应有稳定深度。退出 ArmWide 并记录高位。然后按已观察确认的净空路线，每次只移动一个关节，移动 6–64 编码器刻度，退出 ArmWide 后记录一次 step，直至两指位于瓶身两侧。整个过程保持开位。
+461 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleTeach -RobotAddress 192.168.1.106 -BottleStage hover
+462 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleTeach -RobotAddress 192.168.1.106 -BottleStage step
+463 3 实物验收后保存
+464 由现场人员验证同一路径能进爪、夹持并回抬，检查瓶底离地且无擦碰或滑落。放稳瓶子并让空爪回到记录的高位，与示教时使用同一瓶身位置。现场验收通过后执行下行并输入 VERIFIED。随后运行第 7 节的 BottlePickCheck。
+465 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleTeach -RobotAddress 192.168.1.106 -BottleStage seal
+466 标定保存在小车 ~/tb4_start/bottle_pick_profile.json，正常更新程序时保留。换车、换夹爪或改安装后重新验收。参考包的数值只供分析。
+467 9 首次抓取引导与本车试夹
+468 先完成 ArmSetup、AtlasStart、RgbdNear 和 Bottle3D。底盘保持静止，夹爪空载，退出其他机械臂窗口。由现场人员观察全程。本节可在一个窗口完成点动、记录和首次试夹。
+469 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module BottleGuide -RobotAddress 192.168.1.106
+470 打开引导并记录
+471 输入 GO 后，state 读取关节，locate 检查车头近处的瓶身深度。瓶身被画面裁掉时先调整视野，看到【近距瓶身深度通过】再操作。j 12 24 为肩关节正向点动 24 个编码器刻度。11–15 对应腰、肩、肘、腕、夹爪。手移开后操作，每步观察，q 退出并保持。
+472 用 jaw-open 和 jaw-closed 记录空爪开闭位置。开回同一位置，把爪移到接近瓶身的高位，输入 hover。当瓶身在抓取范围内，每点动一个关节后输入 step，直至夹爪两指能包住瓶身。沿原路退回开爪高位。
+473 首次试夹和保存
+474 输入 trial。程序验证三维位置与起点，按记录进入抓取低位。确认瓶身处于两指之间、手已移开，再输入 CLAMP。三维复核通过后闭爪一次，检查位置与电流，然后抬回高位。实际看到离地且夹稳，输入 LIFTED 保存本车示教。
+475 中途停止时先查看终端原因和瓶子状态。见到舵机通信失败、跟随不足或瓶身被遮挡时，先恢复通信或重新找可见路径。验收后可用 BottlePickCheck 和 BottlePick 复用定点路径。换车须重新示教，交付包无需随车改源代码。
+476 10 自主巡航 建图与瓶子投放准备
+477 本任务在实时 SLAM 地图中巡航。识别瓶子后停车对准，机械臂下探夹起并收拢，底盘带瓶到投放区，停稳后张爪投放，再恢复巡航。以下命令在电脑的新车从零上手包目录执行，地址用 192.168.1.106 举例。
+478 1 部署新版交付包
+479 先完成前面的联网、SSH 和工具包部署。已有旧版且依赖齐全时，关闭旧控制窗口，用下行更新程序。看到【通过】工具包文件完整和原设备身份一致后继续。
+480 powershell -NoProfile -ExecutionPolicy Bypass -File ".\部署到小车.ps1" -RobotAddress 192.168.1.106
+481 2 打开建图、网页和识别
+482 在三个 PowerShell 窗口分别运行下面三行并保持打开。AtlasStart 提示时输入手册内核对过的 Atlas 地址。首次建图时按既有 Explore 流程先扫出起点附近的空地，结束 Explore 后保留 Slam 窗口。
+483 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Slam -RobotAddress 192.168.1.106
+484 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Web -RobotAddress 192.168.1.106
+485 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module AtlasStart -RobotAddress 192.168.1.106
+486 按前节完成 RgbdNear、AtlasCheck 和 Bottle3D。打开车载网页，看到实时地图、相机和雷达都更新后再选区。机械臂标定用 BottleGuide，本车要先实际夹起过一次并记录。
+487 11 设置巡航区和示教任务路径
+488 1 在当前地图标记区域
+489 车停稳后，在网页地图上点击巡航范围的两个对角，复制出现的四个数字。再点击投放区的两个对角，另存这组数字。两个区域的边至少 0.8 米，投放区在巡航范围内，留出车辆停车和伸臂的空地。
+490 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module MissionZones -RobotAddress 192.168.1.106
+491 按顺序粘贴两组数字并各按回车。看到【已保存本次建图会话区域】才完成。重新启动 Slam 或更换地图会话时，要重新选区。巡航运行期间保留该建图窗口，地图会继续更新。
+492 2 记录收拢、展开和投放位置
+493 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module MissionTeach -RobotAddress 192.168.1.106
+494 输入 GO。机械臂上电且带保持力。底盘停稳，空爪在 BottleGuide 记录的开位。摆在可随车行驶的收拢姿态后输入 start。用 j 加关节编号和有正负的刻度点动，观察无擦碰后输入 step。每次只动一个关节，逐步到 BottleGuide 的开爪高位。
+495 在高位测量夹持中心向地面的投影相对底盘坐标原点的前向和左向距离，单位米，右侧左向值为负。输入 save 加这两个实测值。该高位也用于投放，布置空的接收区并保证高度适合瓶子。确认回程净空后输入 FOLD，程序按原路收拢空爪。
+496 每台车各自记录起点、路径和投放位置。同款设备共用程序。重新示教 BottleGuide 或更改任务路径后要重做下一节首次验收。
+497 12 预检 首轮验收和一键运行
+498 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module MissionCheck -RobotAddress 192.168.1.106
+499 看到【任务前置检查通过】表示已检查当前地图、投放停车点、底盘、机械臂收拢位置及 Atlas 和深度数据。它不发送速度、不写舵机。把一只直立的轻质空瓶放在已扫出空地的范围内，留出靠近、夹取和持瓶行驶余量。
+500 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module MissionTrial -RobotAddress 192.168.1.106
+501 输入 GO 后会自动巡航并继续更新地图。按屏幕提示依次核对。REACH 确认停稳且伸臂范围清空，CLAMP 确认瓶身位于两指之间，LIFTED 确认瓶底离地，CARRY 确认带瓶收拢不擦碰，RELEASE 确认落点在投放区，DELIVERED 确认瓶子确实进入投放区。
+502 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module MissionRun -RobotAddress 192.168.1.106
+503 出现【本车验收已记录】之后，日常按上面一条运行命令输入 GO。投放后空爪收拢，程序排除投放区内的瓶子并继续巡航。单次最多投放三瓶。结束时检查动作与地图保存结果。按 Ctrl+C 可停止；若仍夹瓶，先确认机械臂和瓶子被稳妥支撑再处理。
+504 若提示没有唯一、有效的瓶身深度，先检查近瓶的遮挡或裁切以及画面中的其他瓶子。若无法规划投放，检查投放区是否够大且有已知空地。换车首轮必须在现场验收。队友样车的视频或记录不能代替本车的真实抓取和落点检查。
+505 13 新设备联调 验收和故障定位
+506 1 核对设备和端口
+507 首次联调先记下小车和 Atlas 的当前 IPv4、Atlas 板型、系统版本及日期。示例小车地址为 192.168.1.106，Atlas 地址为 10.254.30.105。换设备时，逐条替换为现场查到的地址。机械臂首次配置后运行 ArmCheck，确认读到 11 至 15 号五个舵机且无故障码，再按本章示教。
+508 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmCheck -RobotAddress 192.168.1.106
+509 从电脑先检查车载网页和 Atlas 的 SSH。两条命令在工具包 PowerShell 中分别运行。网页端口要在 Web 模块已启动后测试。看到 TcpTestSucceeded 为 True 表示相应端口可达。
+510 Test-NetConnection 192.168.1.106 -Port 8090
+511 Test-NetConnection 10.254.30.105 -Port 22
+512 在电脑执行下一条，由小车直接访问 Atlas。看到 status 为 ready、backend 为 AscendCL、model 为 YOLOv5s-COCO 后，再执行 AtlasCheck 和 Bottle3D，确认瓶子的实时识别及有效深度。
+513 ssh ubuntu@192.168.1.106 "curl --noproxy '*' -fsS --max-time 5 http://10.254.30.105:8765/health"
+514 若从车上访问超时，先核对 Atlas 地址和小车到板卡的网络。若提示拒绝连接，回本章第 2 节执行 PrepareAtlas 和 DeployAtlas，再到 Atlas 终端执行下列命令。npu-smi 中 Health 应为 OK。日志出现模型加载或 acl 导入错误时，按第 2 节补齐对应依赖和样例。
+515 npu-smi info
+516 tail -n 40 ~/tb4_atlas/detector.log
+517 队友复现包的网页用 8765、推理用 8766。本交付包的网页入口是小车的 8090，推理入口是 Atlas 的 8765。第 2 节的部署脚本使用 yolov5s_bs1.om 和 CANN 的 Python 接口，请按本交付包的配置填写地址和端口。
+518 2 逐项确认抓取与恢复巡航
+519 用一个直立的轻质空瓶执行 MissionTrial。现场逐项确认车已停稳对准、只发出一次夹合指令、瓶底完全离地、持瓶收拢和行驶中无滑落、到投放区停车后瓶子落稳、两指离开瓶子且空臂收拢。每一步确认后再输入对应口令。
+520 本车首轮通过后，可另用两个瓶子执行 MissionRun，核对第一瓶释放后能恢复巡航，重新锁定投放区之外的第二瓶。第一次任务的投放结果和第二次目标的识别结果都要记录。更换建图会话后重新选区，更换机械臂或调整安装后重新示教和验收。
+521 队友复现包 v3 随附 2026 年 11 月 27 日的开发样机记录。该次记录包含一次闭爪、持瓶收拢、投放及空臂折回。本车的成功记录由现场 MissionTrial 生成。
+522 3 下载报告并定位中断位置
+523 更新车端程序后，每次 MissionTrial 和 MissionRun 会生成一个报告。运行结束或停车检查后，在电脑的工具包目录执行下列命令，也可以在启动菜单选 33。下载结果保存在桌面“小车 → 任务报告 → 本车地址”。
+524 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module MissionReport -RobotAddress 192.168.1.106
+525 先看 status、last_phase 和 reason，分别是报告状态、最近阶段和停止原因。stopped 或 interrupted 表示中途停止，running 表示报告尚无结束记录。finished 时仍要查看 release_cycles 和 map_saved。投放动作次数为 0 时，本轮未完成投放。
+526 报告中的 close_command_ack 表示该次闭爪目标已写入，grip_feedback 表示读到了稳定夹持反馈。监督验收时，delivery_observer_confirmed 表示现场已确认瓶子落稳。若只看到 bottle_locked，就检查 Bottle3D 与靠近路线。若已有夹持反馈但未完成后续动作，先支撑机械臂和瓶子，再排查停止原因。若已确认投放而保存地图失败，在建图窗口仍运行时执行 SaveMap。
+527 二十二 附
+528 1 一键菜单
+529 双击交付包里的“启动小车模块.cmd”打开菜单，也可在 PowerShell 执行下行。菜单含本车网页、机械臂、建图与保存、Atlas 和深度检查。输入实际 IP 后按提示操作。
+530 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1"
+531 开始机器操作前先看离座、里程计、雷达与危险状态。结束时先停底盘，Q 退出键盘控制，确认机械臂姿态稳定再处理电源。保存地图后 Ctrl+C 结束 SLAM，最后再关网页。
+532 2 常见故障
+533 找不到脚本：在资源管理器打开新版交付包，从地址栏输入 powershell，在该目录执行。若车端提示未知模块，先用新版部署脚本更新车端。
+534 网页打不开：确认终端有【网页就绪】，网页地址与 SSH 登录的是同一台车。电脑和小车须能互通。端口已使用时关闭旧网页进程或直接打开当前实例。
+535 雷达有设备名但没数据：检查是否在座、雷达是否在转和线缆是否牢固。doctor 或 keyboard-check 报 scan 无数据时先停车，等真实扫描恢复再开车。
+536 机械臂只显示【检测】却没有【就绪】：检查支撑与是否触碰车壳，核对标定、USB 和原控制节点。禁止用断电解除悬空关节的保持。
+537 
+538 二十三 常见故障与恢复
+539 先看终端里第一条“停止”“待处理”或具体错误。最后一段红色报错往往只说明命令结束。停止动作后按本章对应小节排查，修复后只重跑当前步骤。
+540 复制命令前先看终端提示符。以 PS 开头的是电脑 PowerShell。ubuntu@ 开头的是小车 SSH。本章以 192.168.1.106 为例。操作 108 时，所有相关命令和网页地址统一换成 192.168.1.108。
+541 1 网络连接与选错车辆
+542 IP 超时或连上了另一台车
+543 现象  Connection timed out、目标主机不可达、网页显示另一台车的数据。
+544 处理  在已确认的有线 SSH 或小车本机查 wlan0 的实际地址。重启后地址可能变化。电脑与小车要在可互通的网络，核对访客隔离。电脑再测试下面的 22 端口；能 ping 只说明 ICMP 可达。
+545 通过标志  TcpTestSucceeded 为 True，且 SSH 登入后显示的 wlan0 地址和本车记录一致。
+546 小车 SSH。
+547 ip -br addr show wlan0
+548 电脑 PowerShell。
+549 Test-NetConnection 192.168.1.106 -Port 22
+550 找不到 turtlebot4 或提示缺少 RobotAddress
+551 现象  输入 Read-Host 后提示行显示一个 IP，但回车后变量为空，或把小车密码填到了地址里。
+552 处理  Read-Host 显示的文字只是提示。直接复制整条命令，将 RobotAddress 或 --host 后面的地址改成已核对的 IPv4。出现 ubuntu@地址的 password 提示时才输入小车密码。
+553 通过标志  错误信息里的主机是正确的数字地址，命令进入 SSH 或部署步骤。
+554 首次提示 SSH 指纹需要核对。若已知主机指纹突然变化，先通过直连或设备记录确认是目标车且确实重刷过镜像，再更新该条记录。
+555 2 公钥登录与脚本解析
+556 公钥已上传但键盘报 Permission denied
+557 现象  手动 SSH 能输入密码登录，键盘模块却会直接退出。
+558 处理  先给当前小车登记本机公钥。提示 ubuntu@地址的 password 时输入小车账号密码。提示 passphrase 时输入创建电脑私钥时设置的口令。带口令的密钥先按第十四章添加到 ssh-agent，再运行下行验证。
+559 通过标志  打印 SSH_KEY_OK 且全程没有要求输入密码或口令。
+560 ssh -o BatchMode=yes -o IdentitiesOnly=yes -i "$env:USERPROFILE\.ssh\id_ed25519_tb4_start" ubuntu@192.168.1.106 "echo SSH_KEY_OK"
+561 忘记了私钥口令
+562 现象  ssh-add 持续报告 Bad passphrase，或验证时无法解锁私钥。
+563 处理  在电脑工具包目录运行下行修复。按提示输入这台小车的 Ubuntu 登录密码。脚本先验证新密钥，再备份和替换旧密钥。新密钥不设口令，其他小车需各登记一次新公钥。
+564 通过标志  看到“修复完成”，然后重新执行上面的非交互登录验证。不要把 .ssh 文件夹发给别人。
+565 powershell -NoProfile -ExecutionPolicy Bypass -File ".\忘记密钥口令_修复.ps1" -RobotAddress 192.168.1.106
+566 PowerShell 出现 ParserError 或命令在错误的终端执行
+567 现象  中文乱码并出现 UnexpectedToken 或缺少右大括号。也可能是在 PS 提示符下输入 sudo dmesg 后被 Windows 拒绝。
+568 处理  解析错误时从完整新版包重新解压原脚本，整行复制命令，避免把 Word 的折行拆开执行。维护脚本时，含中文的 .ps1 在 Windows PowerShell 5.1 下保存为带 BOM 的 UTF-8。sudo、bash 和 ros2 命令在小车 SSH 中执行。
+569 通过标志  PowerShell 不再出现解析错误，小车命令在 ubuntu@ 提示符中返回 Linux 输出。
+570 3 首次部署和软件源
+571 ROS 下载报 404 或 EXPKEYSIG
+572 现象  安装在 ros2-testing 路径下尝试下载旧版本 .deb，或报告软件源签名失败。
+573 处理  先确认小车能联网，使用工具包的 ROS 源修复脚本更新索引。修复成功后重跑带 -Install 的部署。如果脚本提示 testing 源由包管理器管理，保留输出给维护人员处理。
+574 通过标志  先看到源修复完成，再看到部署完成。只看到上传 100% 表示文件已传输。
+575 powershell -NoProfile -ExecutionPolicy Bypass -File ".\修复ROS安装源.ps1" -RobotAddress 192.168.1.106
+576 powershell -NoProfile -ExecutionPolicy Bypass -File ".\部署到小车.ps1" -RobotAddress 192.168.1.106 -Install
+577 系统更新占用安装锁
+578 现象  Waiting for cache lock 或 Unable to acquire the dpkg frontend lock，持锁进程通常为 unattended-upgr。
+579 处理  保持小车联网和供电，在小车 SSH 执行下行。若自动更新还在执行，等待日志更新和任务退出。服务为 active 只表示进程存在，仍以重试安装时是否继续报锁为准。不要删除锁文件或强行杀掉安装进程。
+580 通过标志  重试后能进入下载或配置软件包，最终显示部署完成。
+581 systemctl status apt-daily.service apt-daily-upgrade.service unattended-upgrades.service --no-pager
+582 安装完成后再跑一键检查。若报告缺少 Humble 或 TurtleBot4 出厂环境，先核对镜像版本。
+583 bash ~/tb4_start/run.sh doctor --repair
+584 4 底盘数据与键盘驾驶
+585 只有危险状态没有新消息
+586 现象  雷达、里程计、车轮、电量都更新，hazards 却报 0 条。
+587 处理  先保持车静止，在小车 SSH 运行下行。如果仍只有这个话题缺失，按第十五章核对 Create 3 的周期发布设置。若里程计和底盘其它话题也缺失，优先查第十二章的底盘 USB 网络、DDS 配置和 ROS 域。
+588 通过标志  危险状态持续收到数据。count 为 0 表示当前无危险事件，最终检查结果为 ready: true。
+589 bash ~/tb4_start/run.sh keyboard-check --wait 24
+590 motion_control 服务未连接或时钟差很大
+591 现象  等待 motion_control 或报告底盘时间与树莓派不一致。
+592 处理  先确认实际连接的 IP，按第十二章检查 /motion_control 节点和参数服务，再按第十三章检查两端校时。雷达有数据只证明雷达这一条链路可用。建图前必须确认两端时钟和坐标链路。
+593 通过标志  motion_control 参数可读，雷达与里程计时间相近，键盘检查通过。
+594 按 S 报 BACKUP_LIMIT
+595 现象  已收到一个名为 BACKUP_LIMIT 的实际事件。电量显示 89.99999 等接近整数的数值属于显示精度。
+596 处理  松开 S。新版区分后退限制与其他危险。若只剩 BACKUP_LIMIT，且前方明确净空，低速短按 W 再试后退。出现碰撞、悬崖或车轮下落等其他事件，先排除实物原因。
+597 通过标志  危险事件清除后再按 S。若持续受限，检查实际净空和底盘日志。
+598 scan 缺失时先检查是否在座、雷达电机和 USB 接头。USB 列表有设备，仅说明接入被识别。必须等一键检查显示有连续扫描和有效回波，才进行驾驶。
+599 5 机械臂键控和归位
+600 已配置的车先做 ArmCheck。看到五个舵机都有数据、error 为 0，且“本车配置已加载”后，从电脑 PowerShell 直接运行 ArmWide。空爪、离座、底盘停稳，清空臂和线缆周围再输入 GO。
+601 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmCheck -RobotAddress 192.168.1.106
+602 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmWide -RobotAddress 192.168.1.106
+603 看到“人工连续键控（固定分步）”再操作。1/2 底座，3/4 肩，5/6 肘，7/8 腕，9/0 夹爪。按住走，松键或空格停，Q 退出并保持当前姿态。
+604 已有配置、绑定旧车或提示找不到配置文件
+605 现象  ArmTeach 提示“本车已有配置”，或照旧记录找不到 arm_wide_profile.json。
+606 处理  已有配置时退出 ArmTeach，直接用 ArmWide。当前配置文件为 ~/tb4_start/arm_config.json。缺失时由现场人员按第十七章做本车首次配置。出现绑定旧车时先核对版本和实际 IP，再部署完整新版。
+607 通过标志  ArmCheck 能加载本车配置。新用户不用为每次操作重新示教。
+608 出现 Errno 11、串口占用或归位起点不匹配
+609 现象  无法进入键控，可能还没打印五个舵机的状态就退出。开机归位还可能报当前姿态不在已记录起点。
+610 处理  先退出旧键控，用 ArmHomeStatus 查看开机服务，等待归位结束并保留锁文件。归位失败时，可单独运行 ArmCheck 和 ArmWide。若键控也拒绝，记录第一条停止原因再排查。任意姿态归位仍待本车碰撞模型和实车验收。
+611 通过标志  只保留一个控制入口，ArmWide 显示“就绪”。归位结果单独确认。
+612 powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module ArmHomeStatus -RobotAddress 192.168.1.106
+613 6 机械臂跟随不足和过流
+614 显示“该步停止”或“跟随不足”
+615 现象  关节目标变化，但实际停在原值附近。新版显示 id、start、position、target、delta 和峰值电流。
+616 处理  先松键，核对终端的电机 ID。看该关节和夹爪是否顶到车壳、雷达、地面或线缆。空载并有可见余量时用短按验证方向。程序要求先松键才接受下一次动作。持续卡住就检查安装和供电。
+617 通过标志  短按时实际位置和指令方向一致，松键能停。通过后再逐渐延长按住时间。
+618 显示“舵机 14 保护停机”
+619 现象  108 曾在按 8 时出现 goal 790、pos 823、current_ticks -178。电流幅值 178 超过腕部软件阈值 130，故障码仍为 0。
+620 处理  停止继续向该方向推，先核对腕部和走线。运行上一节的 ArmCheck 读故障码、电压和保持状态。错误再次出现时提交整段日志和当时姿态。断电可能让臂下垂，处理电源前先托稳小臂。
+621 通过标志  检查后能在确认净空的方向短按移动，且没有过流或机械擦碰。
+622 串口存在但没有收到舵机数据
+623 现象  只列出 FTDI，或者只看到某几个电机。
+624 处理  检查独立臂电、电源开关和总线连接。11–15 都不见时先查电源和总线入口，单个缺失时查该舵机的接线和编号。需要看 USB 接入记录时，在小车 SSH 中运行下行，观察后按 Ctrl+C 结束。
+625 通过标志  五个舵机都有实时位置、电压和故障码反馈。
+626 sudo dmesg -w
+627 终端显示的舵机行程来自配置寄存器，只能说明指令数值是否在编码器范围。整臂转动时仍须留意零件和线缆的实际间隙。
+628 7 网页 建图与 Atlas
+629 网页打不开或画面不更新
+630 现象  连接超时、拒绝连接，或网页只显示旧地图。
+631 处理  用实际小车地址启动 Web，等待“网页就绪”，保持终端窗口打开。从电脑测试 8090 端口。网页可打开时核对实时相机和雷达是否有新数据。车在座时先查看传感器是否休眠。
+632 通过标志  网页能打开，画面和数据随实车状态更新。
+633 Test-NetConnection 192.168.1.106 -Port 8090
+634 SLAM 持续出现 queue is full 或地图保存失败
+635 现象  节点已启动，但仍持续丢弃扫描。SaveMap 后也可能提示没有有效的最新地图。
+636 处理  小车 SSH 先跑 doctor，确认 scan、odom 和 TF 都持续更新。检查雷达帧名、时钟和坐标链路。SLAM 没有实时地图前先不要移动补图。实时地图正常后保持 Slam 窗口，再用 SaveMap 和 DownloadMap。
+637 通过标志  网页出现并更新实时地图。归档版本目录同时有 map.yaml 和 map.pgm。
+638 Atlas 无识别或识别到了却无法靠近
+639 现象  连接 8765 被拒绝、AtlasCheck 没有有效帧，或只见瓶子检测框，靠近阶段停止。
+640 处理  先确认 Atlas 自己的 IP 和推理服务，接着保持 AtlasStart 窗口，跑 AtlasCheck。通过后用 BottleLocate 查看是否有新鲜且可靠的瓶子定位。RGB 识别正常时仍要确认深度与障碍数据。
+641 通过标志  AtlasCheck 收到多条新识别帧，有需要时还应显示 bottle。真实深度和路线通过检查后，再进入靠近或抓取。
+642 提交故障时请保留出错命令、目标小车 IP、从开始到第一条停止原因的终端输出，以及 doctor 最后显示的 JSON 报告路径。机械臂问题再补舵机编号和实际姿态。

@@ -1,0 +1,9 @@
+{
+  "robot_address": "192.0.2.109",
+  "wlan_mac": "02:00:00:00:00:03",
+  "arm_serial": "usb-FTDI_FT232R_USB_UART_GROUP003-if00-port0",
+  "robot_ed25519": "ssh-ed25519 REPLACE_WITH_VERIFIED_ROBOT_PUBLIC_KEY",
+  "atlas_address": "198.51.100.107",
+  "atlas_user": "atlas_user",
+  "atlas_ed25519": "ssh-ed25519 REPLACE_WITH_VERIFIED_HOST_PUBLIC_KEY"
+}

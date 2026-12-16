@@ -1,0 +1,1041 @@
+{
+  "kind": "group3_home_observations_v1",
+  "usage": "observation_only",
+  "motion_authorized": false,
+  "config_sha256": "a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5",
+  "mac": "e4:5f:01:cf:19:d6",
+  "serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+  "trace_count": 3,
+  "duplicate_count": 0,
+  "file_boundaries": [
+    {
+      "left_sha256": "e2c10576932a53a1e9565e10592305ec748a2ef3bd0f9dbaa4dc685e1f9fb32b",
+      "right_sha256": "47329f7242222a1dc58d57d677feaa372b3248876b9a5d9a6db26f0c86e45432",
+      "power_relation": "unknown",
+      "estimated_gap_s": 2744.2649,
+      "continuity_proven": false,
+      "reason": "between_recordings"
+    },
+    {
+      "left_sha256": "47329f7242222a1dc58d57d677feaa372b3248876b9a5d9a6db26f0c86e45432",
+      "right_sha256": "f9b1704b4e746ce30cc01e7f4d156a4dbcbbe3e45e8390b532d5c8d1bf742f4f",
+      "power_relation": "unknown",
+      "estimated_gap_s": 304.9915,
+      "continuity_proven": false,
+      "reason": "between_recordings"
+    }
+  ],
+  "traces": [
+    {
+      "filename": "arm_trace_20261212T081547784570Z.json",
+      "sha256": "e2c10576932a53a1e9565e10592305ec748a2ef3bd0f9dbaa4dc685e1f9fb32b",
+      "finished_utc": "2026-12-12T08:15:47.784570+00:00",
+      "hash_status": "archive_match",
+      "power_session_id": null,
+      "sample_count": 10,
+      "duration_s": 1.1311,
+      "min_voltage": 12.3,
+      "peak_abs_current_ticks": [
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_review": [
+        "outside_recorded_home",
+        "snapshot",
+        "stationary"
+      ],
+      "issues": [],
+      "origin_stable": true,
+      "end_stable": true,
+      "distance_start": [
+        {
+          "axis": 11,
+          "measured_ticks": 2981,
+          "registered_ticks": 3266,
+          "raw_difference_ticks": 285,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            3235,
+            3304
+          ],
+          "distance_to_interval_ticks": 254,
+          "distance_deg": 25.0488,
+          "reference": "joint"
+        },
+        {
+          "axis": 12,
+          "measured_ticks": 2064,
+          "registered_ticks": 2322,
+          "raw_difference_ticks": 258,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2293,
+            2350
+          ],
+          "distance_to_interval_ticks": 229,
+          "distance_deg": 22.6758,
+          "reference": "joint"
+        },
+        {
+          "axis": 13,
+          "measured_ticks": 2297,
+          "registered_ticks": 1907,
+          "raw_difference_ticks": 390,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            1874,
+            1942
+          ],
+          "distance_to_interval_ticks": 355,
+          "distance_deg": 34.2773,
+          "reference": "joint"
+        },
+        {
+          "axis": 14,
+          "measured_ticks": 2646,
+          "registered_ticks": 2936,
+          "raw_difference_ticks": 290,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2903,
+            2974
+          ],
+          "distance_to_interval_ticks": 257,
+          "distance_deg": 25.4883,
+          "reference": "joint"
+        },
+        {
+          "axis": 15,
+          "measured_ticks": 4050,
+          "registered_ticks": -211,
+          "raw_difference_ticks": 4261,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            -244,
+            -171
+          ],
+          "distance_to_interval_ticks": null,
+          "distance_deg": null,
+          "reference": "signed_gripper_reference_unverified"
+        }
+      ],
+      "distance_end": [
+        {
+          "axis": 11,
+          "measured_ticks": 2981,
+          "registered_ticks": 3266,
+          "raw_difference_ticks": 285,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            3235,
+            3304
+          ],
+          "distance_to_interval_ticks": 254,
+          "distance_deg": 25.0488,
+          "reference": "joint"
+        },
+        {
+          "axis": 12,
+          "measured_ticks": 2064,
+          "registered_ticks": 2322,
+          "raw_difference_ticks": 258,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2293,
+            2350
+          ],
+          "distance_to_interval_ticks": 229,
+          "distance_deg": 22.6758,
+          "reference": "joint"
+        },
+        {
+          "axis": 13,
+          "measured_ticks": 2297,
+          "registered_ticks": 1907,
+          "raw_difference_ticks": 390,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            1874,
+            1942
+          ],
+          "distance_to_interval_ticks": 355,
+          "distance_deg": 34.2773,
+          "reference": "joint"
+        },
+        {
+          "axis": 14,
+          "measured_ticks": 2646,
+          "registered_ticks": 2936,
+          "raw_difference_ticks": 290,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2903,
+            2974
+          ],
+          "distance_to_interval_ticks": 257,
+          "distance_deg": 25.4883,
+          "reference": "joint"
+        },
+        {
+          "axis": 15,
+          "measured_ticks": 4050,
+          "registered_ticks": -211,
+          "raw_difference_ticks": 4261,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            -244,
+            -171
+          ],
+          "distance_to_interval_ticks": null,
+          "distance_deg": null,
+          "reference": "signed_gripper_reference_unverified"
+        }
+      ],
+      "step_count": 0,
+      "steps_followed": 0,
+      "segments": [
+        {
+          "first_index": 0,
+          "last_index": 9,
+          "count": 10,
+          "duration_s": 1.1311,
+          "kind": "baseline",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "stable_tail": true,
+          "end_error_ticks": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gaps": [],
+      "observed_ranges": [
+        {
+          "first_index": 0,
+          "last_index": 9,
+          "first_segment": 0,
+          "last_segment": 0
+        }
+      ],
+      "unresolved_ranges": []
+    },
+    {
+      "filename": "arm_trace_20261212T090133031216Z.json",
+      "sha256": "47329f7242222a1dc58d57d677feaa372b3248876b9a5d9a6db26f0c86e45432",
+      "finished_utc": "2026-12-12T09:01:33.031216+00:00",
+      "hash_status": "archive_match",
+      "power_session_id": null,
+      "sample_count": 10,
+      "duration_s": 0.9817,
+      "min_voltage": 12.2,
+      "peak_abs_current_ticks": [
+        3,
+        10,
+        25,
+        8,
+        0
+      ],
+      "source_review": [
+        "outside_recorded_home",
+        "snapshot",
+        "stationary"
+      ],
+      "issues": [],
+      "origin_stable": true,
+      "end_stable": true,
+      "distance_start": [
+        {
+          "axis": 11,
+          "measured_ticks": 2983,
+          "registered_ticks": 3266,
+          "raw_difference_ticks": 283,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            3235,
+            3304
+          ],
+          "distance_to_interval_ticks": 252,
+          "distance_deg": 24.873,
+          "reference": "joint"
+        },
+        {
+          "axis": 12,
+          "measured_ticks": 2065,
+          "registered_ticks": 2322,
+          "raw_difference_ticks": 257,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2293,
+            2350
+          ],
+          "distance_to_interval_ticks": 228,
+          "distance_deg": 22.5879,
+          "reference": "joint"
+        },
+        {
+          "axis": 13,
+          "measured_ticks": 2281,
+          "registered_ticks": 1907,
+          "raw_difference_ticks": 374,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            1874,
+            1942
+          ],
+          "distance_to_interval_ticks": 339,
+          "distance_deg": 32.8711,
+          "reference": "joint"
+        },
+        {
+          "axis": 14,
+          "measured_ticks": 2648,
+          "registered_ticks": 2936,
+          "raw_difference_ticks": 288,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2903,
+            2974
+          ],
+          "distance_to_interval_ticks": 255,
+          "distance_deg": 25.3125,
+          "reference": "joint"
+        },
+        {
+          "axis": 15,
+          "measured_ticks": 4030,
+          "registered_ticks": -211,
+          "raw_difference_ticks": 4241,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            -244,
+            -171
+          ],
+          "distance_to_interval_ticks": null,
+          "distance_deg": null,
+          "reference": "signed_gripper_reference_unverified"
+        }
+      ],
+      "distance_end": [
+        {
+          "axis": 11,
+          "measured_ticks": 2983,
+          "registered_ticks": 3266,
+          "raw_difference_ticks": 283,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            3235,
+            3304
+          ],
+          "distance_to_interval_ticks": 252,
+          "distance_deg": 24.873,
+          "reference": "joint"
+        },
+        {
+          "axis": 12,
+          "measured_ticks": 2065,
+          "registered_ticks": 2322,
+          "raw_difference_ticks": 257,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2293,
+            2350
+          ],
+          "distance_to_interval_ticks": 228,
+          "distance_deg": 22.5879,
+          "reference": "joint"
+        },
+        {
+          "axis": 13,
+          "measured_ticks": 2281,
+          "registered_ticks": 1907,
+          "raw_difference_ticks": 374,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            1874,
+            1942
+          ],
+          "distance_to_interval_ticks": 339,
+          "distance_deg": 32.8711,
+          "reference": "joint"
+        },
+        {
+          "axis": 14,
+          "measured_ticks": 2648,
+          "registered_ticks": 2936,
+          "raw_difference_ticks": 288,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2903,
+            2974
+          ],
+          "distance_to_interval_ticks": 255,
+          "distance_deg": 25.3125,
+          "reference": "joint"
+        },
+        {
+          "axis": 15,
+          "measured_ticks": 4030,
+          "registered_ticks": -211,
+          "raw_difference_ticks": 4241,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            -244,
+            -171
+          ],
+          "distance_to_interval_ticks": null,
+          "distance_deg": null,
+          "reference": "signed_gripper_reference_unverified"
+        }
+      ],
+      "step_count": 0,
+      "steps_followed": 0,
+      "segments": [
+        {
+          "first_index": 0,
+          "last_index": 9,
+          "count": 10,
+          "duration_s": 0.9817,
+          "kind": "baseline",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "stable_tail": true,
+          "end_error_ticks": [
+            1,
+            2,
+            3,
+            2,
+            0
+          ]
+        }
+      ],
+      "gaps": [],
+      "observed_ranges": [
+        {
+          "first_index": 0,
+          "last_index": 9,
+          "first_segment": 0,
+          "last_segment": 0
+        }
+      ],
+      "unresolved_ranges": []
+    },
+    {
+      "filename": "arm_trace_20261212T090700729827Z.json",
+      "sha256": "f9b1704b4e746ce30cc01e7f4d156a4dbcbbe3e45e8390b532d5c8d1bf742f4f",
+      "finished_utc": "2026-12-12T09:07:00.729827+00:00",
+      "hash_status": "archive_match",
+      "power_session_id": null,
+      "sample_count": 253,
+      "duration_s": 22.7071,
+      "min_voltage": 12.0,
+      "peak_abs_current_ticks": [
+        0,
+        39,
+        120,
+        5,
+        6
+      ],
+      "source_review": [
+        "outside_recorded_home"
+      ],
+      "issues": [
+        "step_following_unconfirmed"
+      ],
+      "origin_stable": true,
+      "end_stable": true,
+      "distance_start": [
+        {
+          "axis": 11,
+          "measured_ticks": 2981,
+          "registered_ticks": 3266,
+          "raw_difference_ticks": 285,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            3235,
+            3304
+          ],
+          "distance_to_interval_ticks": 254,
+          "distance_deg": 25.0488,
+          "reference": "joint"
+        },
+        {
+          "axis": 12,
+          "measured_ticks": 2065,
+          "registered_ticks": 2322,
+          "raw_difference_ticks": 257,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2293,
+            2350
+          ],
+          "distance_to_interval_ticks": 228,
+          "distance_deg": 22.5879,
+          "reference": "joint"
+        },
+        {
+          "axis": 13,
+          "measured_ticks": 2281,
+          "registered_ticks": 1907,
+          "raw_difference_ticks": 374,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            1874,
+            1942
+          ],
+          "distance_to_interval_ticks": 339,
+          "distance_deg": 32.8711,
+          "reference": "joint"
+        },
+        {
+          "axis": 14,
+          "measured_ticks": 2647,
+          "registered_ticks": 2936,
+          "raw_difference_ticks": 289,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2903,
+            2974
+          ],
+          "distance_to_interval_ticks": 256,
+          "distance_deg": 25.4004,
+          "reference": "joint"
+        },
+        {
+          "axis": 15,
+          "measured_ticks": 4030,
+          "registered_ticks": -211,
+          "raw_difference_ticks": 4241,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            -244,
+            -171
+          ],
+          "distance_to_interval_ticks": null,
+          "distance_deg": null,
+          "reference": "signed_gripper_reference_unverified"
+        }
+      ],
+      "distance_end": [
+        {
+          "axis": 11,
+          "measured_ticks": 2982,
+          "registered_ticks": 3266,
+          "raw_difference_ticks": 284,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            3235,
+            3304
+          ],
+          "distance_to_interval_ticks": 253,
+          "distance_deg": 24.9609,
+          "reference": "joint"
+        },
+        {
+          "axis": 12,
+          "measured_ticks": 2067,
+          "registered_ticks": 2322,
+          "raw_difference_ticks": 255,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2293,
+            2350
+          ],
+          "distance_to_interval_ticks": 226,
+          "distance_deg": 22.4121,
+          "reference": "joint"
+        },
+        {
+          "axis": 13,
+          "measured_ticks": 2100,
+          "registered_ticks": 1907,
+          "raw_difference_ticks": 193,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            1874,
+            1942
+          ],
+          "distance_to_interval_ticks": 158,
+          "distance_deg": 16.9629,
+          "reference": "joint"
+        },
+        {
+          "axis": 14,
+          "measured_ticks": 2647,
+          "registered_ticks": 2936,
+          "raw_difference_ticks": 289,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            2903,
+            2974
+          ],
+          "distance_to_interval_ticks": 256,
+          "distance_deg": 25.4004,
+          "reference": "joint"
+        },
+        {
+          "axis": 15,
+          "measured_ticks": 4030,
+          "registered_ticks": -211,
+          "raw_difference_ticks": 4241,
+          "inside_raw_interval": false,
+          "stable_window": true,
+          "registered_interval": [
+            -244,
+            -171
+          ],
+          "distance_to_interval_ticks": null,
+          "distance_deg": null,
+          "reference": "signed_gripper_reference_unverified"
+        }
+      ],
+      "step_count": 8,
+      "steps_followed": 7,
+      "segments": [
+        {
+          "first_index": 0,
+          "last_index": 21,
+          "count": 22,
+          "duration_s": 2.3725,
+          "kind": "baseline",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "stable_tail": true,
+          "end_error_ticks": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "first_index": 22,
+          "last_index": 26,
+          "count": 5,
+          "duration_s": 0.329,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            2,
+            26,
+            1,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            3,
+            10,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2281,
+          "recorded_goal_ticks": 2245,
+          "final_ticks": 2255,
+          "final_error_ticks": 10,
+          "peak_abs_current_ticks": 79,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 27,
+          "last_index": 31,
+          "count": 5,
+          "duration_s": 0.3439,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            0,
+            1,
+            23,
+            1,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            4,
+            13,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2255,
+          "recorded_goal_ticks": 2219,
+          "final_ticks": 2232,
+          "final_error_ticks": 13,
+          "peak_abs_current_ticks": 102,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 32,
+          "last_index": 36,
+          "count": 5,
+          "duration_s": 0.3298,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            0,
+            0,
+            24,
+            1,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            4,
+            12,
+            2,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2232,
+          "recorded_goal_ticks": 2196,
+          "final_ticks": 2208,
+          "final_error_ticks": 12,
+          "peak_abs_current_ticks": 109,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 37,
+          "last_index": 41,
+          "count": 5,
+          "duration_s": 0.3289,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            1,
+            24,
+            1,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            4,
+            12,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2208,
+          "recorded_goal_ticks": 2172,
+          "final_ticks": 2184,
+          "final_error_ticks": 12,
+          "peak_abs_current_ticks": 110,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 42,
+          "last_index": 46,
+          "count": 5,
+          "duration_s": 0.3288,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            0,
+            0,
+            22,
+            1,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            4,
+            14,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2184,
+          "recorded_goal_ticks": 2148,
+          "final_ticks": 2162,
+          "final_error_ticks": 14,
+          "peak_abs_current_ticks": 111,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 47,
+          "last_index": 51,
+          "count": 5,
+          "duration_s": 0.3339,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            0,
+            0,
+            22,
+            1,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            4,
+            14,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2162,
+          "recorded_goal_ticks": 2126,
+          "final_ticks": 2140,
+          "final_error_ticks": 14,
+          "peak_abs_current_ticks": 120,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 52,
+          "last_index": 56,
+          "count": 5,
+          "duration_s": 0.324,
+          "kind": "step_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            0,
+            23,
+            0,
+            0
+          ],
+          "stable_tail": false,
+          "end_error_ticks": [
+            0,
+            4,
+            13,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2140,
+          "recorded_goal_ticks": 2104,
+          "final_ticks": 2117,
+          "final_error_ticks": 13,
+          "peak_abs_current_ticks": 114,
+          "progress_criterion_seen": true
+        },
+        {
+          "first_index": 57,
+          "last_index": 67,
+          "count": 11,
+          "duration_s": 0.8169,
+          "kind": "step_observed",
+          "issues": [
+            "step_following_unconfirmed"
+          ],
+          "max_drift_ticks": [
+            1,
+            0,
+            21,
+            1,
+            1
+          ],
+          "stable_tail": true,
+          "end_error_ticks": [
+            0,
+            4,
+            15,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2117,
+          "recorded_goal_ticks": 2081,
+          "final_ticks": 2096,
+          "final_error_ticks": 15,
+          "peak_abs_current_ticks": 115,
+          "progress_criterion_seen": false
+        },
+        {
+          "first_index": 68,
+          "last_index": 252,
+          "count": 185,
+          "duration_s": 16.2773,
+          "kind": "hold_observed",
+          "issues": [],
+          "max_drift_ticks": [
+            1,
+            0,
+            5,
+            1,
+            1
+          ],
+          "stable_tail": true,
+          "end_error_ticks": [
+            0,
+            4,
+            4,
+            1,
+            0
+          ],
+          "axis": 13,
+          "before_ticks": 2096,
+          "recorded_goal_ticks": 2096,
+          "final_ticks": 2100,
+          "final_error_ticks": 4,
+          "peak_abs_current_ticks": 100
+        }
+      ],
+      "gaps": [],
+      "observed_ranges": [
+        {
+          "first_index": 0,
+          "last_index": 56,
+          "first_segment": 0,
+          "last_segment": 7
+        },
+        {
+          "first_index": 68,
+          "last_index": 252,
+          "first_segment": 9,
+          "last_segment": 9
+        }
+      ],
+      "unresolved_ranges": [
+        {
+          "first_index": 57,
+          "last_index": 67,
+          "reasons": [
+            "step_following_unconfirmed"
+          ]
+        }
+      ]
+    }
+  ],
+  "latest_distance": [
+    {
+      "axis": 11,
+      "measured_ticks": 2982,
+      "registered_ticks": 3266,
+      "raw_difference_ticks": 284,
+      "inside_raw_interval": false,
+      "stable_window": true,
+      "registered_interval": [
+        3235,
+        3304
+      ],
+      "distance_to_interval_ticks": 253,
+      "distance_deg": 24.9609,
+      "reference": "joint"
+    },
+    {
+      "axis": 12,
+      "measured_ticks": 2067,
+      "registered_ticks": 2322,
+      "raw_difference_ticks": 255,
+      "inside_raw_interval": false,
+      "stable_window": true,
+      "registered_interval": [
+        2293,
+        2350
+      ],
+      "distance_to_interval_ticks": 226,
+      "distance_deg": 22.4121,
+      "reference": "joint"
+    },
+    {
+      "axis": 13,
+      "measured_ticks": 2100,
+      "registered_ticks": 1907,
+      "raw_difference_ticks": 193,
+      "inside_raw_interval": false,
+      "stable_window": true,
+      "registered_interval": [
+        1874,
+        1942
+      ],
+      "distance_to_interval_ticks": 158,
+      "distance_deg": 16.9629,
+      "reference": "joint"
+    },
+    {
+      "axis": 14,
+      "measured_ticks": 2647,
+      "registered_ticks": 2936,
+      "raw_difference_ticks": 289,
+      "inside_raw_interval": false,
+      "stable_window": true,
+      "registered_interval": [
+        2903,
+        2974
+      ],
+      "distance_to_interval_ticks": 256,
+      "distance_deg": 25.4004,
+      "reference": "joint"
+    },
+    {
+      "axis": 15,
+      "measured_ticks": 4030,
+      "registered_ticks": -211,
+      "raw_difference_ticks": 4241,
+      "inside_raw_interval": false,
+      "stable_window": true,
+      "registered_interval": [
+        -244,
+        -171
+      ],
+      "distance_to_interval_ticks": null,
+      "distance_deg": null,
+      "reference": "signed_gripper_reference_unverified"
+    }
+  ],
+  "summary_zh": "共 3 份独立记录，跨文件间隙 2 处。最新 253 帧，8 段点动，7 段符合跟随与单轴判据，采样断点 0 处。按末端五帧中位数，11～14 号距登记位置分别为 24.96°、22.41°、16.96°、25.40°。15 号原始读数 4030，登记值 -211，上电参考待核对。仅供离线复核。"
+}

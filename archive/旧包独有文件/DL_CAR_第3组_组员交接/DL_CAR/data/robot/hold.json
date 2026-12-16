@@ -1,0 +1,69 @@
+{
+  "hold": {
+    "samples": 60,
+    "peak": {
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 5
+    },
+    "min_v": 12.3,
+    "drift": 1,
+    "final": {
+      "11": {
+        "torque": 1,
+        "error": 0,
+        "goal": 2982,
+        "pos": 2982,
+        "current_ticks": 0,
+        "voltage": 12.4,
+        "temp": 36
+      },
+      "12": {
+        "torque": 1,
+        "error": 0,
+        "goal": 2063,
+        "pos": 2063,
+        "current_ticks": 0,
+        "voltage": 12.4,
+        "temp": 35
+      },
+      "13": {
+        "torque": 1,
+        "error": 0,
+        "goal": 2297,
+        "pos": 2297,
+        "current_ticks": 0,
+        "voltage": 12.3,
+        "temp": 33
+      },
+      "14": {
+        "torque": 1,
+        "error": 0,
+        "goal": 2645,
+        "pos": 2644,
+        "current_ticks": 0,
+        "voltage": 12.3,
+        "temp": 33
+      },
+      "15": {
+        "torque": 1,
+        "error": 0,
+        "goal": 4050,
+        "pos": 4050,
+        "current_ticks": 0,
+        "voltage": 12.3,
+        "temp": 33
+      }
+    }
+  },
+  "later": [
+    "min_volt 12.2 under_11V 0 samples 48 stationary True",
+    "11 pos_range 2980 2981 goal 2982 current_peak 12 min_V 12.2 temp 38 verified_band [3235, 3304] gap_degrees 22.32",
+    "12 pos_range 2064 2065 goal 2063 current_peak 2 min_V 12.3 temp 36 verified_band [2293, 2350] gap_degrees 20.13",
+    "13 pos_range 2296 2297 goal 2297 current_peak 0 min_V 12.3 temp 33 verified_band [1874, 1942] gap_degrees 31.11",
+    "14 pos_range 2645 2645 goal 2645 current_peak 1 min_V 12.3 temp 32 verified_band [2903, 2974] gap_degrees 22.68",
+    "15 pos_range 4050 4050 goal 4050 current_peak 0 min_V 12.3 temp 34 verified_band [-244, -171] multi_turn n/a"
+  ]
+}

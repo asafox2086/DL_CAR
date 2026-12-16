@@ -1,0 +1,19 @@
+﻿第 3 组 · HP 自助接入
+
+仅供获准使用第 3 组小车的成员使用。这个小包取代旧版的公钥回传步骤。无需原电脑在线。组员能用小车 ubuntu 密码时即可自行登记。
+
+1. 解压到 HP 电脑本地文件夹，接入能访问第 3 组小车的实验网络。双击 1_HP_Setup.cmd。
+2. 首次创建本机 SSH 密钥时，Enter passphrase 提示设置 HP 本机密钥口令。若设置口令，需在已启动 OpenSSH Authentication Agent 的电脑上用 PowerShell 运行
+   ssh-add "$env:USERPROFILE\.ssh\id_ed25519_tb4_start"
+3. ubuntu@192.168.1.109's password 提示输入小车账号登录密码。输入时屏幕不显示字符。交接包“配套资料/新车从零完整操作手册.docx”第六章第 2 节列出了默认信息。若实验室改过密码，请使用授课方发给本组的有效密码。脚本只通过 OpenSSH 交互提示让你输入。
+4. 看到 GROUP3_SSH_OK 就可以用本机密钥连接。以后双击 2_HP_Check.cmd 只做登录和小车身份检查。密钥留在 HP 用户目录，公开主机指纹为 SHA256:wa7G4Smu8CUMorApXqBux+7kCy9PLUh29+DDVCFVGIc。大包及聊天中无需加入私钥或密码。
+5. 解压第 3 组 Gemini 实验交接包。在“实验代码”目录运行
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module Group3Check -RobotAddress 192.168.1.109
+   桌面工位保持底盘静止。
+
+Atlas 仅在视觉推理需要时启动。在“实验代码”目录另开一个终端运行
+   powershell -NoProfile -ExecutionPolicy Bypass -File ".\run_modules.ps1" -Module AtlasStart -RobotAddress 192.168.1.109 -AtlasAddress 10.254.30.107 -NearView
+由小车直连本组 Atlas 板卡，推理隧道使用 2222 端口。组员在终端输入第 3 组 Atlas 课堂密码，窗口保持打开。身份 lab_c1g03@10.254.30.107。口令向课程组领取。此时车载图像会传给该组板卡。
+
+Gemini 第 1 问可以填
+我在 HP 本机使用第 3 组自助接入包。小车是 ubuntu@192.168.1.109，登录密钥在 $env:USERPROFILE\.ssh\id_ed25519_tb4_start。先等本机输出 GROUP3_SSH_OK，再运行 Group3Check。Atlas 由小车上的 AtlasStart 连接，本组课堂密码由现场人员直接在终端输入。

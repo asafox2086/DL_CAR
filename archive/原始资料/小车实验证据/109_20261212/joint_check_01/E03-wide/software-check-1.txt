@@ -1,0 +1,14 @@
+2026-12-12T09:27:06.851119+00:00
+imports 19 OK
+package slam_toolbox /opt/ros/humble/share/slam_toolbox
+package nav2_map_server /opt/ros/humble/share/nav2_map_server
+package turtlebot4_navigation /opt/ros/humble/share/turtlebot4_navigation
+package depthai_ros_driver /opt/ros/humble/share/depthai_ros_driver
+SLAM launch argument generated 1
+camera configured True
+Atlas group token on robot True
+active configs ['identity.json', 'SHA256.json', 'arm_config.json']
+MoveIt interface False
+station response 底盘仍在座
+RGBD preset True
+end read-only checks

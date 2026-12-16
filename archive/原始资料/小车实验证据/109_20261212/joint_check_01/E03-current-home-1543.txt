@@ -1,0 +1,8 @@
+utc 2026-12-12T07:43:02.224216+00:00 recorded_route False
+{"11": {"torque": 1, "error": 0, "goal": 2982, "pos": 2982, "current_ticks": 0, "voltage": 12.4, "temp": 36}, "12": {"torque": 1, "error": 0, "goal": 2063, "pos": 2064, "current_ticks": 0, "voltage": 12.4, "temp": 35}, "13": {"torque": 1, "error": 0, "goal": 2297, "pos": 2298, "current_ticks": 0, "voltage": 12.3, "temp": 33}, "14": {"torque": 1, "error": 0, "goal": 2645, "pos": 2644, "current_ticks": 0, "voltage": 12.3, "temp": 33}, "15": {"torque": 1, "error": 0, "goal": 4050, "pos": 4050, "current_ticks": 0, "voltage": 12.3, "temp": 33}}
+11 gap degrees 22.24
+12 gap degrees 20.13
+13 gap degrees 31.29
+14 gap degrees 22.76
+saved route: 当前位置不在本车实测归位起点内，请查看本车归位记录
+planning: 尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度

@@ -1,0 +1,168 @@
+仅用于复核。每段测试绑定当时的姿态和现场确认条件，不能作为自动回放路径。
+
+import fcntl,time,datetime,json,signal
+import arm_control as c
+from irobot_create_msgs.msg import DockStatus
+from rclpy.qos import qos_profile_sensor_data
+def check(ok,why):
+ if not ok:raise RuntimeError(why)
+mac=c.identity()
+dev=c.port()
+check(mac=='e4:5f:01:cf:19:d6' and 'AL02B9AW' in dev.name,'identity')
+print(datetime.datetime.now(datetime.timezone.utc).isoformat(),mac,dev,flush=True)
+c.rclpy.init(signal_handler_options=c.SignalHandlerOptions.NO)
+s=c.Station()
+dock=[]
+s.node.create_subscription(DockStatus,'/dock_status',lambda m:dock.append((time.monotonic(),m.is_docked)),qos_profile_sensor_data)
+def guard():
+ s.verify()
+ check(dock and not dock[-1][1] and time.monotonic()-dock[-1][0]<3,'dock')
+def stop(*_):raise KeyboardInterrupt
+for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):signal.signal(sig,stop)
+with (c.ROOT/'keyboard.lock').open('a') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ end=time.monotonic()+5
+ while not dock and time.monotonic()<end:c.rclpy.spin_once(s.node,timeout_sec=.1)
+ s.ready()
+ a=c.Arm(dev)
+ changed=False
+ try:
+  c.load_config(mac,dev,a)
+  check(a.drive_modes[11]==4 and a.operating_modes[11]==3,'mode')
+  saved=a.read(11,108,4),a.read(11,112,4)
+  lo,hi=a.read(11,52,4)+8,a.read(11,48,4)-8
+  d=a.sample()
+  pos={i:m['pos'] for i,m in d.items()}
+  x=pos[11]
+  print('start',json.dumps(d),flush=True)
+  check(all(not m['torque'] for m in d.values()),'axis already enabled')
+  check(all(abs(pos[i]-v)<=8 for i,v in zip(c.IDS,[3041,2758,1142,3452,4073])),'pose changed')
+  check(lo<x-5 and x+22<hi,'range')
+  time.sleep(.25)
+  guard()
+  check(all(abs(m['pos']-pos[i])<=2 and not m['torque'] for i,m in a.sample().items()),'unstable')
+  changed=True
+  a.write(11,108,4,150)
+  a.write(11,112,4,650)
+  a.write(11,116,4,x)
+  a.write(11,64,1,1)
+  def read():
+   guard()
+   state=a.sample()
+   m=state[11]
+   check(m['torque']==1 and abs(m['current_ticks'])<90 and x-5<=m['pos']<=x+20,'joint 11')
+   check(all(not v['torque'] and abs(v['pos']-pos[i])<=5 for i,v in state.items() if i!=11),'other axes')
+   return m
+  time.sleep(.15)
+  check(abs(read()['pos']-x)<=3,'start deviation')
+  for target in (x+15,x):
+   guard()
+   a.write(11,116,4,target)
+   t=time.monotonic()
+   hist=[]
+   while time.monotonic()-t<1.1:
+    m=read()
+    hist.append([round(time.monotonic()-t,3),m['pos'],m['current_ticks'],m['voltage']])
+    time.sleep(.035)
+   print(json.dumps(dict(target=target,actual=m['pos'],samples=hist)),flush=True)
+   check(len(hist)>=4 and abs(m['pos']-target)<=4,'tracking')
+ finally:
+  if changed:
+   a.write(11,64,1,0)
+   check(a.read(11,64,1)==0,'release')
+   a.write(11,108,4,saved[0])
+   a.write(11,112,4,saved[1])
+  time.sleep(.25)
+  final=a.sample()
+  print('end',json.dumps(final),flush=True)
+  a.port.closePort()
+  s.node.destroy_node()
+  c.rclpy.try_shutdown()
+ check(abs(final[11]['pos']-x)<=4,'final error')
+ print('PASS',flush=True)
+
+第二次使用上面的脚本，起点对照值改为 [1596,3225,671,3154,4074]。
+
+反向复测记录
+import fcntl,time,datetime,json,signal
+import arm_control as c
+from irobot_create_msgs.msg import DockStatus
+from rclpy.qos import qos_profile_sensor_data
+def check(ok,why):
+ if not ok:raise RuntimeError(why)
+mac=c.identity()
+dev=c.port()
+check(mac=='e4:5f:01:cf:19:d6' and 'AL02B9AW' in dev.name,'identity')
+print(datetime.datetime.now(datetime.timezone.utc).isoformat(),mac,dev,flush=True)
+c.rclpy.init(signal_handler_options=c.SignalHandlerOptions.NO)
+s=c.Station()
+dock=[]
+s.node.create_subscription(DockStatus,'/dock_status',lambda m:dock.append((time.monotonic(),m.is_docked)),qos_profile_sensor_data)
+def guard():
+ s.verify()
+ check(dock and not dock[-1][1] and time.monotonic()-dock[-1][0]<3,'dock')
+def stop(*_):raise KeyboardInterrupt
+for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):signal.signal(sig,stop)
+with (c.ROOT/'keyboard.lock').open('a') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ end=time.monotonic()+5
+ while not dock and time.monotonic()<end:c.rclpy.spin_once(s.node,timeout_sec=.1)
+ s.ready()
+ a=c.Arm(dev)
+ changed=False
+ try:
+  c.load_config(mac,dev,a)
+  check(a.drive_modes[11]==4 and a.operating_modes[11]==3,'mode')
+  saved=a.read(11,108,4),a.read(11,112,4)
+  lo,hi=a.read(11,52,4)+8,a.read(11,48,4)-8
+  d=a.sample()
+  pos={i:m['pos'] for i,m in d.items()}
+  x=pos[11]
+  print('start',json.dumps(d),flush=True)
+  check(all(not m['torque'] for m in d.values()),'axis already enabled')
+  check(all(abs(pos[i]-v)<=3 for i,v in zip(c.IDS,[1600,3225,672,3154,4074])),'pose changed')
+  check(lo<x-20 and x+5<hi,'range')
+  time.sleep(.25)
+  guard()
+  check(all(abs(m['pos']-pos[i])<=2 and not m['torque'] for i,m in a.sample().items()),'unstable')
+  changed=True
+  a.write(11,108,4,150)
+  a.write(11,112,4,650)
+  a.write(11,116,4,x)
+  a.write(11,64,1,1)
+  def read():
+   guard()
+   state=a.sample()
+   m=state[11]
+   check(m['torque']==1 and abs(m['current_ticks'])<90 and x-20<=m['pos']<=x+5,'joint 11')
+   check(all(not v['torque'] and abs(v['pos']-pos[i])<=5 for i,v in state.items() if i!=11),'other axes')
+   return m
+  time.sleep(.15)
+  check(abs(read()['pos']-x)<=3,'start deviation')
+  for target in (x-15,x):
+   before=read()['pos']
+   guard()
+   a.write(11,116,4,target)
+   t=time.monotonic()
+   hist=[]
+   while time.monotonic()-t<1.6:
+    m=read()
+    hist.append([round(time.monotonic()-t,3),m['pos'],m['current_ticks'],m['voltage']])
+    time.sleep(.035)
+   print(json.dumps(dict(target=target,actual=m['pos'],samples=hist)),flush=True)
+   progress=(m['pos']-before)*(1 if target>before else -1)
+   check(len(hist)>=6 and abs(m['pos']-target)<=12 and progress>=4,'tracking')
+ finally:
+  if changed:
+   a.write(11,64,1,0)
+   check(a.read(11,64,1)==0,'release')
+   a.write(11,108,4,saved[0])
+   a.write(11,112,4,saved[1])
+  time.sleep(.25)
+  final=a.sample()
+  print('end',json.dumps(final),flush=True)
+  a.port.closePort()
+  s.node.destroy_node()
+  c.rclpy.try_shutdown()
+ check(abs(final[11]['pos']-x)<=12,'final error')
+ print('PASS',flush=True)

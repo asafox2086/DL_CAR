@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 32, in <module>
+  File "/home/ubuntu/tb4_start/arm_control.py", line 70, in ready
+    self.verify()
+  File "/home/ubuntu/tb4_start/arm_control.py", line 62, in verify
+    raise RuntimeError('底盘仍在座' if name=='dock' else '底盘触边或其他事件仍在上报')
+RuntimeError: 底盘仍在座

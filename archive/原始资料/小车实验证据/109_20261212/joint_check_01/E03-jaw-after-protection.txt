@@ -1,0 +1,11 @@
+2026-12-12T07:13:41.170325+00:00 usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+11 {'torque': 1, 'hw_error': 0, 'goal': 1475, 'pos': 1476, 'current': 0, 'voltage': 11.0, 'temp': 35}
+12 {'torque': 1, 'hw_error': 0, 'goal': 2217, 'pos': 2222, 'current': -41, 'voltage': 11.0, 'temp': 36}
+13 {'torque': 1, 'hw_error': 0, 'goal': 1082, 'pos': 1084, 'current': -17, 'voltage': 11.0, 'temp': 32}
+14 {'torque': 1, 'hw_error': 0, 'goal': 2517, 'pos': 2519, 'current': -6, 'voltage': 11.0, 'temp': 33}
+15 {'torque': 1, 'hw_error': 0, 'goal': 4051, 'pos': 4051, 'current': 0, 'voltage': 11.0, 'temp': 32}
+[11.0, 11.0, 11.0, 11.0, 11.0]
+[11.0, 11.1, 11.0, 11.0, 11.0]
+[11.0, 11.1, 11.0, 11.0, 11.0]
+[11.0, 11.0, 11.0, 11.0, 11.0]
+[11.0, 10.9, 11.0, 11.0, 11.0]

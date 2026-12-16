@@ -1,0 +1,93 @@
+{
+  "checked_utc": "2026-12-12T08:02:40.461834+00:00",
+  "mac": "e4:5f:01:cf:19:d6",
+  "serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+  "axes": [
+    {
+      "id": 11,
+      "mode": 3,
+      "range": [
+        2980,
+        2981
+      ],
+      "accepted": [
+        3235,
+        3304
+      ],
+      "home": 3266,
+      "inside": false,
+      "torque": 1,
+      "hardware_error": 0
+    },
+    {
+      "id": 12,
+      "mode": 3,
+      "range": [
+        2064,
+        2064
+      ],
+      "accepted": [
+        2293,
+        2350
+      ],
+      "home": 2322,
+      "inside": false,
+      "torque": 1,
+      "hardware_error": 0
+    },
+    {
+      "id": 13,
+      "mode": 3,
+      "range": [
+        2297,
+        2297
+      ],
+      "accepted": [
+        1874,
+        1942
+      ],
+      "home": 1907,
+      "inside": false,
+      "torque": 1,
+      "hardware_error": 0
+    },
+    {
+      "id": 14,
+      "mode": 3,
+      "range": [
+        2646,
+        2646
+      ],
+      "accepted": [
+        2903,
+        2974
+      ],
+      "home": 2936,
+      "inside": false,
+      "torque": 1,
+      "hardware_error": 0
+    },
+    {
+      "id": 15,
+      "mode": 5,
+      "range": [
+        4050,
+        4050
+      ],
+      "accepted": [
+        -244,
+        -171
+      ],
+      "home": -211,
+      "inside": false,
+      "torque": 1,
+      "hardware_error": 0
+    }
+  ],
+  "stationary_range_check": false,
+  "stable_readings": true,
+  "min_supply": 12.0,
+  "recorded_return_path": false,
+  "has_scene_file": false,
+  "caution": "Raw signed counts only. Never use modulo to force a match. Check-only, no motion."
+}

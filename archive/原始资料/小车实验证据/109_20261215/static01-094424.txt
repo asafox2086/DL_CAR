@@ -1,0 +1,14 @@
+2026-12-15T01:44:14.983859+00:00 stationary only
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 518, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 1.262850330898394e-06, "angular": 1.594178866071161e-05}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 92.00000166893005, "voltage": 15.968000411987305}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"scan": {"valid_returns": 525, "frame": "rplidar_link"}, "odom": {"linear": 0.0, "angular": 1.1516515030507435e-07}, "wheels": {"enabled": true}, "hazards": {"count": 0, "types": [], "events": []}, "dock": {"docked": false}, "battery": {"percent": 92.00000166893005, "voltage": 15.968000411987305}}, "ready": true}
+depth {"x": 0.33194024784065246, "y": -0.005142345856820066, "z": 0.13029735790654173, "stamp_ns": 1797299063752936225, "bbox": [284, 190, 376, 479], "valid_points": 90, "pair_ms": 0.0, "method": "aligned_depth", "frames": 3, "spread_mm": 6.0, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+target_in_mission_window False
+stationary_bottle PASS
+matches {"1797299064040976696": 5, "1797299064163716393": 3, "1797299064286659197": 4}
+support_scans 3 distinct_beams 4 bins [2, 3, 4, 5]
+no velocity publisher True

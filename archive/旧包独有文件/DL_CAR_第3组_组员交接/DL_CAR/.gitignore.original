@@ -1,0 +1,21 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.ssh/
+*.token
+*.key
+*.pem
+id_ed25519*
+
+# Private team setup and per-session recordings
+/.local/
+team.json
+/code/turtlebot/AtlasTrial/
+/code/turtlebot/mission_evidence/

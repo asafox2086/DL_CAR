@@ -1,0 +1,141 @@
+{
+  "rgb/preview": {
+    "frame": "oakd_rgb_camera_optical_frame",
+    "width": 640,
+    "height": 480,
+    "model": "rational_polynomial",
+    "k": [
+      502.8919677734375,
+      0.0,
+      327.2657165527344,
+      0.0,
+      502.8919677734375,
+      243.27801513671875,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      502.8919677734375,
+      0.0,
+      327.2657165527344,
+      0.0,
+      0.0,
+      502.8919677734375,
+      243.27801513671875,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "d": [
+      21.43104362487793,
+      -40.38121032714844,
+      0.00025486733647994697,
+      0.0009384602308273315,
+      200.32537841796875,
+      21.4273738861084,
+      -42.677398681640625,
+      204.71908569335938
+    ],
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "stereo": {
+    "frame": "oakd_rgb_camera_optical_frame",
+    "width": 640,
+    "height": 480,
+    "model": "rational_polynomial",
+    "k": [
+      502.8919677734375,
+      0.0,
+      327.2657165527344,
+      0.0,
+      502.8919677734375,
+      243.27801513671875,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      502.8919677734375,
+      0.0,
+      327.2657165527344,
+      0.0,
+      0.0,
+      502.8919677734375,
+      243.27801513671875,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "d": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "params": {
+    "camera.i_calibration_dump": false,
+    "camera.i_external_calibration_path": "",
+    "camera.i_publish_tf_from_calibration": false,
+    "left.i_board_socket_id": 1,
+    "left.i_calibration_file": "",
+    "rgb.i_board_socket_id": 0,
+    "rgb.i_calibration_file": "",
+    "right.i_board_socket_id": 2,
+    "right.i_calibration_file": "",
+    "stereo.i_align_depth": true,
+    "stereo.i_board_socket_id": 0,
+    "stereo.i_calibration_file": "",
+    "stereo.i_left_socket_id": 1,
+    "stereo.i_rectify_edge_fill_color": 0,
+    "stereo.i_right_socket_id": 2
+  },
+  "near": {
+    "camera.i_pipeline_type": "RGBD",
+    "rgb.i_fps": 10.0,
+    "stereo.i_extended_disp": true,
+    "stereo.i_subpixel": false
+  }
+}

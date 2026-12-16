@@ -1,0 +1,30 @@
+time 2026-12-12T08:06:29.845580+00:00
+saved config ['version', 'mac', 'serial', 'modes', 'offsets', 'home', 'limits', 'tests'] home {'11': 3266, '12': 2322, '13': 1907, '14': 2936, '15': -211} route False calibration False
+packages ['turtlebot4_description']
+moveit_msgs False
+arm_config.json* ['tb4_start/arm_config.json']
+*arm_planning_calibration*.json []
+*.srdf ['whu_cleanup_web31/external_ws/src/open_manipulator-humble/open_manipulator_x_moveit_config/config/open_manipulator_x.srdf', 'whu-deploy-DriSSf14/deploy_bundle/external_ws/src/open_manipulator-humble/open_manipulator_x_moveit_config/config/open_manipulator_x.srdf', 'whu-deploy-86NJ0Pd4/deploy_bundle/external_ws/src/open_manipulator-humble/open_manipulator_x_moveit_config/config/open_manipulator_x.srdf', 'whu-deploy-wENwc968/deploy_bundle/external_ws/src/open_manipulator-humble/open_manipulator_x_moveit_config/config/open_manipulator_x.srdf']
+services []
+description topics [('/robot_description', ['std_msgs/msg/String'])]
+nodes ['robot_state', 'robot_state_publisher']
+model turtlebot4 a0ba374edd1a124da1d5654dc9a1fa45bce6e5d6c5dd400d5cd902e4ade4c948
+links 38 joint_names ['wheel_drop_left_joint', 'left_wheel_joint', 'wheel_drop_right_joint', 'right_wheel_joint']
+collision links ['base_link', 'bump_front_center', 'left_wheel', 'right_wheel', 'front_caster_link', 'rplidar_link', 'oakd_link']
+sensor/arm links ['rplidar_link', 'oakd_camera_bracket', 'oakd_link', 'oakd_rgb_camera_frame', 'oakd_rgb_camera_optical_frame', 'oakd_left_camera_frame', 'oakd_left_camera_optical_frame', 'oakd_right_camera_frame', 'oakd_right_camera_optical_frame', 'oakd_imu_frame']
+
+model tb4_openmanipulator_offline 48
+links with collision ['base_link', 'bump_front_center', 'left_wheel', 'right_wheel', 'front_caster_link', 'rplidar_link', 'oakd_link', 'omx_link1', 'omx_link2', 'omx_link3', 'omx_link4', 'omx_link5', 'omx_gripper_link', 'omx_gripper_link_sub']
+omx_mount_fixed base_link omx_world {'xyz': '0.004 -0.060 0.108', 'rpy': '0 0 0'}
+omx_joint1 omx_link1 omx_link2 {'rpy': '0 0 0', 'xyz': '0.012 0.0 0.017'}
+omx_joint2 omx_link2 omx_link3 {'rpy': '0 0 0', 'xyz': '0.0 0.0 0.0595'}
+omx_joint3 omx_link3 omx_link4 {'rpy': '0 0 0', 'xyz': '0.024 0 0.128'}
+omx_joint4 omx_link4 omx_link5 {'rpy': '0 0 0', 'xyz': '0.124 0.0 0.0'}
+omx_gripper omx_link5 omx_gripper_link {'rpy': '0 0 0', 'xyz': '0.0817 0.021 0.0'}
+omx_gripper_sub omx_link5 omx_gripper_link_sub {'rpy': '0 0 0', 'xyz': '0.0817 -0.021 0.0'}
+omx_world_fixed omx_world omx_link1 {'rpy': '0 0 0', 'xyz': '0 0 0'}
+/home/ubuntu/whu_cleanup_demo106/config/arm_poses.yaml ['verified: false']
+/home/ubuntu/whu_cleanup_web31/config/arm_poses.yaml ['verified: false']
+/home/ubuntu/whu-deploy-DriSSf14/deploy_bundle/whu_cleanup/config/arm_poses.yaml ['verified: false']
+/home/ubuntu/whu-deploy-86NJ0Pd4/deploy_bundle/whu_cleanup/config/arm_poses.yaml ['verified: false']
+/home/ubuntu/whu-deploy-wENwc968/deploy_bundle/whu_cleanup/config/arm_poses.yaml ['verified: false']

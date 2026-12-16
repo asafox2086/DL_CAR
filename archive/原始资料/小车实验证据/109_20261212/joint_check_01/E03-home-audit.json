@@ -1,0 +1,95 @@
+{
+  "mac": "e4:5f:01:cf:19:d6",
+  "serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+  "old_measurement_source": "arm_config.json / tests",
+  "new_measurement_source": "E03-home-current.txt / ArmHomeCheck",
+  "recorded_route": false,
+  "current_in_ranges": false,
+  "axes": [
+    {
+      "id": 11,
+      "original_bidirectional_test": [
+        3294,
+        3245,
+        3265
+      ],
+      "home": 3266,
+      "return_difference_ticks": 1,
+      "current": 2980,
+      "commissioned_range": [
+        3235,
+        3304
+      ],
+      "inside": false,
+      "direct_delta_degrees": 25.14
+    },
+    {
+      "id": 12,
+      "original_bidirectional_test": [
+        2340,
+        2303,
+        2320
+      ],
+      "home": 2322,
+      "return_difference_ticks": 2,
+      "current": 2064,
+      "commissioned_range": [
+        2293,
+        2350
+      ],
+      "inside": false,
+      "direct_delta_degrees": 22.68
+    },
+    {
+      "id": 13,
+      "original_bidirectional_test": [
+        1932,
+        1884,
+        1906
+      ],
+      "home": 1907,
+      "return_difference_ticks": 1,
+      "current": 2297,
+      "commissioned_range": [
+        1874,
+        1942
+      ],
+      "inside": false,
+      "direct_delta_degrees": -34.28
+    },
+    {
+      "id": 14,
+      "original_bidirectional_test": [
+        2964,
+        2913,
+        2936
+      ],
+      "home": 2936,
+      "return_difference_ticks": 0,
+      "current": 2646,
+      "commissioned_range": [
+        2903,
+        2974
+      ],
+      "inside": false,
+      "direct_delta_degrees": 25.49
+    },
+    {
+      "id": 15,
+      "original_bidirectional_test": [
+        -181,
+        -234,
+        -211
+      ],
+      "home": -211,
+      "return_difference_ticks": 0,
+      "current": 4050,
+      "commissioned_range": [
+        -244,
+        -171
+      ],
+      "inside": false,
+      "direct_delta_degrees": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+reports/drive_1212_022611
+{"text": "底盘保护设置", "settings": {"safety_override": "none", "wheels_stop_threshold_sec": 0.5}}
+{"text": "底盘状态发布配置", "settings": {"publish_hazard_msgs": true, "hazards_pub_fixed_period_ms": 250}}
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 560, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 76.99999809265137, "voltage": 15.25}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "wheels": {"enabled": true}, "dock": {"docked": false}, "hazards": {"count": 0, "types": [], "events": []}, "scan": {"valid_returns": 545, "frame": "rplidar_link"}, "battery": {"percent": 76.99999809265137, "voltage": 15.25}}, "ready": true}
+{"text": "键盘就绪：W前进 S后退 A左转 D右转；空格停，Q退出。松键0.28秒停止。", "kind": "ready", "origin": 2616.425004329}
+{"text": "停车，等待按键", "battery": 77.0}
+{"text": "行驶中", "battery": 77.0}
+{"text": "停车，等待按键", "battery": 77.0}
+{"w_stop_cm_deg": [3.603, 0.465], "rest_linear_angular": [0.0, 0.0], "poses": [[2617.214338461, 1797042384915829315, -0.06386281549930573, 0.1664448082447052, 3.0842587985425354, 0.0, 0.0], [2618.820534357, 1797042386515667600, -0.09987728297710419, 0.16741813719272614, 3.092367169344908, 0.0, 0.0]]}
+{"text": "已发送停车指令", "odometry": {"linear": 0.0, "angular": 0.0}}
+saved reports/drive_1212_022611 39

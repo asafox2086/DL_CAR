@@ -1,0 +1,1353 @@
+{
+  "purpose": "Offline model consistency and measurement preparation only",
+  "offline_model": {
+    "name": "tb4_openmanipulator_offline",
+    "sha256": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f",
+    "links": 48,
+    "joints": 47,
+    "topology": {
+      "bump_front_center_joint": {
+        "parent": "base_link",
+        "child": "bump_front_center",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.039200000000000006
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bump_front_left_joint": {
+        "parent": "base_link",
+        "child": "bump_front_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.02345,
+          -0.0875,
+          0.025
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.5235985
+        ]
+      },
+      "bump_front_right_joint": {
+        "parent": "base_link",
+        "child": "bump_front_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.02345,
+          0.0875,
+          0.025
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -0.5235985
+        ]
+      },
+      "bump_left_joint": {
+        "parent": "base_link",
+        "child": "bump_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0875,
+          -0.15155,
+          0.025
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          1.047193
+        ]
+      },
+      "bump_right_joint": {
+        "parent": "base_link",
+        "child": "bump_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0875,
+          0.15155,
+          0.025
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -1.047193
+        ]
+      },
+      "wheel_drop_left_joint": {
+        "parent": "base_link",
+        "child": "wheel_drop_left",
+        "kind": "prismatic",
+        "xyz_m": [
+          0.0,
+          0.1165,
+          0.04020000000000001
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit": "m",
+        "bounds": [
+          0.0,
+          0.03
+        ]
+      },
+      "left_wheel_joint": {
+        "parent": "wheel_drop_left",
+        "child": "left_wheel",
+        "kind": "continuous",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "unit": "rad"
+      },
+      "wheel_drop_right_joint": {
+        "parent": "base_link",
+        "child": "wheel_drop_right",
+        "kind": "prismatic",
+        "xyz_m": [
+          0.0,
+          -0.1165,
+          0.04020000000000001
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit": "m",
+        "bounds": [
+          0.0,
+          0.03
+        ]
+      },
+      "right_wheel_joint": {
+        "parent": "wheel_drop_right",
+        "child": "right_wheel",
+        "kind": "continuous",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "unit": "rad"
+      },
+      "front_caster_joint": {
+        "parent": "base_link",
+        "child": "front_caster_link",
+        "kind": "fixed",
+        "xyz_m": [
+          0.125,
+          0.0,
+          0.013900000000000003
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          0.0
+        ]
+      },
+      "imu_joint": {
+        "parent": "base_link",
+        "child": "imu_link",
+        "kind": "fixed",
+        "xyz_m": [
+          0.050613,
+          0.043673,
+          0.0844
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mouse_joint": {
+        "parent": "base_link",
+        "child": "mouse",
+        "kind": "fixed",
+        "xyz_m": [
+          0.1015,
+          0.087,
+          0.009200000000000007
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -0.7853981633974483
+        ]
+      },
+      "cliff_side_left_joint": {
+        "parent": "base_link",
+        "child": "cliff_side_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.06,
+          0.145,
+          0.01920000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          1.3962634015954636,
+          2.921681167838508
+        ]
+      },
+      "cliff_side_right_joint": {
+        "parent": "base_link",
+        "child": "cliff_side_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.06,
+          -0.145,
+          0.01920000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          1.3962634015954636,
+          -2.921681167838508
+        ]
+      },
+      "cliff_front_left_joint": {
+        "parent": "base_link",
+        "child": "cliff_front_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.16,
+          0.045,
+          0.01920000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          1.3962634015954636,
+          1.1397000015522971
+        ]
+      },
+      "cliff_front_right_joint": {
+        "parent": "base_link",
+        "child": "cliff_front_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.16,
+          -0.045,
+          0.01920000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          1.3962634015954636,
+          -1.1397000015522971
+        ]
+      },
+      "ir_intensity_front_center_left_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_front_center_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.154,
+          0.0,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ir_intensity_front_center_right_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_front_center_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.1396,
+          -0.0651,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -0.436
+        ]
+      },
+      "ir_intensity_front_left_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_front_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.1396,
+          0.0651,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.436
+        ]
+      },
+      "ir_intensity_front_right_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_front_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.099,
+          -0.118,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -0.873
+        ]
+      },
+      "ir_intensity_left_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.099,
+          0.118,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.873
+        ]
+      },
+      "ir_intensity_right_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_right",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0399,
+          -0.1488,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          -1.309
+        ]
+      },
+      "ir_intensity_side_left_joint": {
+        "parent": "base_link",
+        "child": "ir_intensity_side_left",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0399,
+          0.1488,
+          0.05720000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          1.309
+        ]
+      },
+      "button_1_joint": {
+        "parent": "base_link",
+        "child": "button_1",
+        "kind": "fixed",
+        "xyz_m": [
+          0.06,
+          0.37,
+          0.1442
+        ],
+        "rpy_rad": [
+          0.0,
+          -1.5707963267948966,
+          0.0
+        ]
+      },
+      "button_2_joint": {
+        "parent": "base_link",
+        "child": "button_2",
+        "kind": "fixed",
+        "xyz_m": [
+          0.06,
+          -0.37,
+          0.1442
+        ],
+        "rpy_rad": [
+          0.0,
+          -1.5707963267948966,
+          0.0
+        ]
+      },
+      "button_power_joint": {
+        "parent": "base_link",
+        "child": "button_power",
+        "kind": "fixed",
+        "xyz_m": [
+          0.06,
+          0.0,
+          0.1442
+        ],
+        "rpy_rad": [
+          0.0,
+          -1.5707963267948966,
+          0.0
+        ]
+      },
+      "ir_omni_joint": {
+        "parent": "base_link",
+        "child": "ir_omni",
+        "kind": "fixed",
+        "xyz_m": [
+          0.153,
+          0.0,
+          0.09920000000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rplidar_joint": {
+        "parent": "base_link",
+        "child": "rplidar_link",
+        "kind": "fixed",
+        "xyz_m": [
+          0.00393584,
+          0.0,
+          0.13949272000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "oakd_camera_bracket_joint": {
+        "parent": "base_link",
+        "child": "oakd_camera_bracket",
+        "kind": "fixed",
+        "xyz_m": [
+          -0.09,
+          0.0,
+          0.09334772000000001
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "oakd_joint": {
+        "parent": "oakd_camera_bracket",
+        "child": "oakd_link",
+        "kind": "fixed",
+        "xyz_m": [
+          0.052940259999999996,
+          0.0,
+          0.0925385
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "oakd_rgb_camera_joint": {
+        "parent": "oakd_link",
+        "child": "oakd_rgb_camera_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "oakd_rgb_camera_optical_joint": {
+        "parent": "oakd_rgb_camera_frame",
+        "child": "oakd_rgb_camera_optical_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "oakd_left_camera_joint": {
+        "parent": "oakd_link",
+        "child": "oakd_left_camera_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0375,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "oakd_left_camera_optical_joint": {
+        "parent": "oakd_left_camera_frame",
+        "child": "oakd_left_camera_optical_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "oakd_right_camera_joint": {
+        "parent": "oakd_link",
+        "child": "oakd_right_camera_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          -0.0375,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "oakd_right_camera_optical_joint": {
+        "parent": "oakd_right_camera_frame",
+        "child": "oakd_right_camera_optical_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "oakd_imu_joint": {
+        "parent": "oakd_link",
+        "child": "oakd_imu_frame",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          -1.5707963267948966,
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "omx_mount_fixed": {
+        "parent": "base_link",
+        "child": "omx_world",
+        "kind": "fixed",
+        "xyz_m": [
+          0.004,
+          -0.06,
+          0.108
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "omx_joint1": {
+        "parent": "omx_link1",
+        "child": "omx_link2",
+        "kind": "revolute",
+        "xyz_m": [
+          0.012,
+          0.0,
+          0.017
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "unit": "rad",
+        "bounds": [
+          -2.82743338823,
+          2.82743338823
+        ]
+      },
+      "omx_joint2": {
+        "parent": "omx_link2",
+        "child": "omx_link3",
+        "kind": "revolute",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0595
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit": "rad",
+        "bounds": [
+          -1.79070781255,
+          1.57079632679
+        ]
+      },
+      "omx_joint3": {
+        "parent": "omx_link3",
+        "child": "omx_link4",
+        "kind": "revolute",
+        "xyz_m": [
+          0.024,
+          0.0,
+          0.128
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit": "rad",
+        "bounds": [
+          -0.94247779607,
+          1.38230076758
+        ]
+      },
+      "omx_joint4": {
+        "parent": "omx_link4",
+        "child": "omx_link5",
+        "kind": "revolute",
+        "xyz_m": [
+          0.124,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit": "rad",
+        "bounds": [
+          -1.79070781255,
+          2.04203522483
+        ]
+      },
+      "omx_gripper": {
+        "parent": "omx_link5",
+        "child": "omx_gripper_link",
+        "kind": "prismatic",
+        "xyz_m": [
+          0.0817,
+          0.021,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "unit": "m",
+        "bounds": [
+          -0.01,
+          0.019
+        ]
+      },
+      "omx_gripper_sub": {
+        "parent": "omx_link5",
+        "child": "omx_gripper_link_sub",
+        "kind": "prismatic",
+        "xyz_m": [
+          0.0817,
+          -0.021,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "unit": "m",
+        "bounds": [
+          -0.01,
+          0.019
+        ],
+        "follows": "omx_gripper",
+        "factor": 1.0,
+        "offset": 0.0
+      },
+      "omx_end_effector_joint": {
+        "parent": "omx_link5",
+        "child": "omx_end_effector_link",
+        "kind": "fixed",
+        "xyz_m": [
+          0.126,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "omx_camera_joint": {
+        "parent": "omx_link5",
+        "child": "omx_camera_link",
+        "kind": "fixed",
+        "xyz_m": [
+          0.07,
+          0.032,
+          0.052
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "omx_world_fixed": {
+        "parent": "omx_world",
+        "child": "omx_link1",
+        "kind": "fixed",
+        "xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "collisions": {
+      "link_groups": {
+        "arm": [
+          "omx_link1",
+          "omx_link2",
+          "omx_link3",
+          "omx_link4",
+          "omx_link5",
+          "omx_gripper_link",
+          "omx_gripper_link_sub"
+        ],
+        "body": [
+          "base_link",
+          "bump_front_center",
+          "left_wheel",
+          "right_wheel",
+          "front_caster_link"
+        ],
+        "lidar": [
+          "rplidar_link"
+        ],
+        "camera": [
+          "oakd_link"
+        ]
+      },
+      "shape_counts": {
+        "cylinder": 3,
+        "mesh": 8,
+        "sphere": 1,
+        "box": 2
+      },
+      "mesh_triangles": 82410,
+      "shapes": [
+        {
+          "link": "base_link",
+          "shape": "cylinder",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.04920000000000001
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            1.5707963267948966
+          ],
+          "length_m": 0.06,
+          "radius_m": 0.16399999999999998
+        },
+        {
+          "link": "bump_front_center",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://irobot_create_description/meshes/bumper_collision.dae",
+          "file": "bumper_collision.dae",
+          "sha256": "f727eaf549c0a2fdd546af9703f2a518d75c4dc6ea4628662dce8898b05d51dd",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "m_per_unit": 1.0,
+          "up": "Z_UP",
+          "triangles": 766
+        },
+        {
+          "link": "left_wheel",
+          "shape": "cylinder",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "length_m": 0.015,
+          "radius_m": 0.035750000000000004
+        },
+        {
+          "link": "right_wheel",
+          "shape": "cylinder",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "length_m": 0.015,
+          "radius_m": 0.035750000000000004
+        },
+        {
+          "link": "front_caster_link",
+          "shape": "sphere",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.01
+        },
+        {
+          "link": "rplidar_link",
+          "shape": "box",
+          "xyz_m": [
+            0.0,
+            0.013000000000000001,
+            -0.019
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size_m": [
+            0.071,
+            0.1,
+            0.06
+          ]
+        },
+        {
+          "link": "oakd_link",
+          "shape": "box",
+          "xyz_m": [
+            -0.011000000000000001,
+            0.0,
+            -0.005
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "size_m": [
+            0.0225,
+            0.09699999999999999,
+            0.03
+          ]
+        },
+        {
+          "link": "omx_link1",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link1.stl",
+          "file": "chain_link1.stl",
+          "sha256": "d2b84e13ccd3f923148bb26c95723bb3c9e7af0a7cc85cd315ee70ce7629dd1f",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 21376,
+          "mesh_extent_mm": [
+            [
+              -23.25,
+              -14.25,
+              0.0
+            ],
+            [
+              23.25,
+              14.25,
+              40.4
+            ]
+          ]
+        },
+        {
+          "link": "omx_link2",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.019
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link2.stl",
+          "file": "chain_link2.stl",
+          "sha256": "20a6cc8a673b90ab02f97e4c2f0437ff692e71daded8a82a77b54254ae877c66",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 7866,
+          "mesh_extent_mm": [
+            [
+              -23.4993,
+              -19.0,
+              0.0
+            ],
+            [
+              23.4988,
+              23.4,
+              63.8279
+            ]
+          ]
+        },
+        {
+          "link": "omx_link3",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link3.stl",
+          "file": "chain_link3.stl",
+          "sha256": "e6904447bca7888acb6a3a170d220b12e92f6dbf53c560987527cfd115f6eb19",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 18412,
+          "mesh_extent_mm": [
+            [
+              -19.9974,
+              -26.0,
+              -19.9893
+            ],
+            [
+              47.35,
+              26.0,
+              151.5
+            ]
+          ]
+        },
+        {
+          "link": "omx_link4",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link4.stl",
+          "file": "chain_link4.stl",
+          "sha256": "9da72baf0854e0335bf0fe199da3676c57625e17277a4fa455b995130b29ffab",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 15638,
+          "mesh_extent_mm": [
+            [
+              -19.9893,
+              -26.3,
+              -23.4988
+            ],
+            [
+              147.3279,
+              26.3,
+              23.4993
+            ]
+          ]
+        },
+        {
+          "link": "omx_link5",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link5.stl",
+          "file": "chain_link5.stl",
+          "sha256": "75e7596295dd5f5cbc68d81b2c875058f28721f98d7402d2d431ccf2334b57a6",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 12958,
+          "mesh_extent_mm": [
+            [
+              -19.9893,
+              -64.3,
+              -23.0
+            ],
+            [
+              68.4,
+              64.3,
+              39.75
+            ]
+          ]
+        },
+        {
+          "link": "omx_gripper_link",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link_grip_l.stl",
+          "file": "chain_link_grip_l.stl",
+          "sha256": "fb4dfabe68712bbba34deb9f8469f9187009c07579dccd5401b82d08de425267",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 2682,
+          "mesh_extent_mm": [
+            [
+              -23.1,
+              -12.15,
+              -29.0
+            ],
+            [
+              65.0,
+              27.6,
+              29.0
+            ]
+          ]
+        },
+        {
+          "link": "omx_gripper_link_sub",
+          "shape": "mesh",
+          "xyz_m": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "rpy_rad": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uri": "package://open_manipulator_x_description/meshes/chain_link_grip_r.stl",
+          "file": "chain_link_grip_r.stl",
+          "sha256": "a5bfc10a067c806a19062e2fcb58989623a09edc0e9bbc4fd735a56d83f99752",
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ],
+          "triangles": 2712,
+          "mesh_extent_mm": [
+            [
+              -23.1,
+              -27.6,
+              -29.0
+            ],
+            [
+              65.0,
+              12.15,
+              29.0
+            ]
+          ]
+        }
+      ]
+    },
+    "jaw_model_samples": [
+      {
+        "q_m": -0.01,
+        "q_sub_m": -0.01,
+        "origin_spacing_mm": 22.0
+      },
+      {
+        "q_m": 0.0,
+        "q_sub_m": 0.0,
+        "origin_spacing_mm": 42.0
+      },
+      {
+        "q_m": 0.019,
+        "q_sub_m": 0.019,
+        "origin_spacing_mm": 80.0
+      }
+    ]
+  },
+  "ros_description_record": {
+    "name": "turtlebot4",
+    "sha256": "a0ba374edd1a124da1d5654dc9a1fa45bce6e5d6c5dd400d5cd902e4ade4c948",
+    "links": 38,
+    "moving_joints": [
+      "wheel_drop_left_joint",
+      "left_wheel_joint",
+      "wheel_drop_right_joint",
+      "right_wheel_joint"
+    ]
+  },
+  "checker_source": {
+    "file": "arm_home_scene.py",
+    "sha256": "1ae7c2686904d4c4802d5cecf2223d5910411950c202787eb4485be456be196d",
+    "tick_guard": "0 <= lo < hi <= 4095"
+  },
+  "measured_source": {
+    "utc": "2026-12-12T08:02:40.461834+00:00",
+    "mac": "e4:5f:01:cf:19:d6",
+    "serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+    "config_sha256": "a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5",
+    "snapshot_sha256": "405c38547fce8c0b5da27c7b6c63df04d6b05db8650144da74926b2fb484d591"
+  },
+  "encoder_records": [
+    {
+      "motor_id": 11,
+      "proposed_model_joint_by_chain_order": "omx_joint1",
+      "unit": "rad",
+      "mode": 3,
+      "drive_mode": 4,
+      "offset_register": 0,
+      "recorded_home_tick": 3266,
+      "accepted_neighborhood_ticks": [
+        3235,
+        3304
+      ],
+      "sampled_ticks": [
+        2980,
+        2981
+      ],
+      "outside_original_checker_ticks": []
+    },
+    {
+      "motor_id": 12,
+      "proposed_model_joint_by_chain_order": "omx_joint2",
+      "unit": "rad",
+      "mode": 3,
+      "drive_mode": 4,
+      "offset_register": 0,
+      "recorded_home_tick": 2322,
+      "accepted_neighborhood_ticks": [
+        2293,
+        2350
+      ],
+      "sampled_ticks": [
+        2064,
+        2064
+      ],
+      "outside_original_checker_ticks": []
+    },
+    {
+      "motor_id": 13,
+      "proposed_model_joint_by_chain_order": "omx_joint3",
+      "unit": "rad",
+      "mode": 3,
+      "drive_mode": 4,
+      "offset_register": 0,
+      "recorded_home_tick": 1907,
+      "accepted_neighborhood_ticks": [
+        1874,
+        1942
+      ],
+      "sampled_ticks": [
+        2297,
+        2297
+      ],
+      "outside_original_checker_ticks": []
+    },
+    {
+      "motor_id": 14,
+      "proposed_model_joint_by_chain_order": "omx_joint4",
+      "unit": "rad",
+      "mode": 3,
+      "drive_mode": 4,
+      "offset_register": 0,
+      "recorded_home_tick": 2936,
+      "accepted_neighborhood_ticks": [
+        2903,
+        2974
+      ],
+      "sampled_ticks": [
+        2646,
+        2646
+      ],
+      "outside_original_checker_ticks": []
+    },
+    {
+      "motor_id": 15,
+      "proposed_model_joint_by_chain_order": "omx_gripper",
+      "unit": "m",
+      "mode": 5,
+      "drive_mode": 0,
+      "offset_register": 0,
+      "recorded_home_tick": -211,
+      "accepted_neighborhood_ticks": [
+        -244,
+        -171
+      ],
+      "sampled_ticks": [
+        4050,
+        4050
+      ],
+      "outside_original_checker_ticks": [
+        -211,
+        -244,
+        -171
+      ]
+    }
+  ]
+}

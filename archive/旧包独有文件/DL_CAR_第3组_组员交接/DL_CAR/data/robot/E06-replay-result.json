@@ -1,0 +1,33 @@
+{
+  "simulated_gripper_feedback": {
+    "direction_1_early": "rejected",
+    "direction_1_empty_at_endpoint": "rejected",
+    "direction_1_transient": "rejected",
+    "direction_1_moving": "rejected",
+    "direction_1_reversed_current": "rejected",
+    "direction_1_steady": "accepted",
+    "direction_1_slip": "rejected",
+    "direction_1_lost_current": "rejected",
+    "direction_1_goal_changed": "rejected",
+    "direction_-1_early": "rejected",
+    "direction_-1_empty_at_endpoint": "rejected",
+    "direction_-1_transient": "rejected",
+    "direction_-1_moving": "rejected",
+    "direction_-1_reversed_current": "rejected",
+    "direction_-1_steady": "accepted",
+    "direction_-1_slip": "rejected",
+    "direction_-1_lost_current": "rejected",
+    "direction_-1_goal_changed": "rejected"
+  },
+  "pair_ns": 66705,
+  "valid_depth_pixels": 104518,
+  "elapsed_s": 263.073,
+  "abs_differences_mm": {
+    "x": 0.0,
+    "y": 8.469,
+    "z": 13.04
+  },
+  "repeated_position_matches": true,
+  "different_position_matches": false,
+  "previous_sample_in_mission_teaching_window": false
+}

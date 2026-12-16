@@ -1,0 +1,1174 @@
+[
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057998,
+      "nanosec": 150447784
+    },
+    "latency_ms": 23.24,
+    "round_trip_ms": 188.8,
+    "frame_age_ms": 456.7,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8631,
+        "bbox": [
+          340,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797057998150447784,
+    "delta_ms": 299.90136
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057998,
+      "nanosec": 350426415
+    },
+    "latency_ms": 23.28,
+    "round_trip_ms": 179.9,
+    "frame_age_ms": 503.9,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8657,
+        "bbox": [
+          340,
+          257,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797057998350426415,
+    "delta_ms": 99.922729
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057998,
+      "nanosec": 650385424
+    },
+    "latency_ms": 23.01,
+    "round_trip_ms": 176.2,
+    "frame_age_ms": 460.5,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8629,
+        "bbox": [
+          340,
+          256,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797057998650385424,
+    "delta_ms": 0.057231,
+    "valid": 26,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057998,
+      "nanosec": 850362351
+    },
+    "latency_ms": 23.14,
+    "round_trip_ms": 180.1,
+    "frame_age_ms": 520.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8698,
+        "bbox": [
+          340,
+          256,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797057998850362351,
+    "delta_ms": 0.055912,
+    "valid": 16,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057999,
+      "nanosec": 250316754
+    },
+    "latency_ms": 22.96,
+    "round_trip_ms": 184.6,
+    "frame_age_ms": 380.6,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8698,
+        "bbox": [
+          340,
+          256,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797057999250316754,
+    "delta_ms": 0.054797,
+    "valid": 15,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057999,
+      "nanosec": 550299415
+    },
+    "latency_ms": 23.04,
+    "round_trip_ms": 186.3,
+    "frame_age_ms": 338.9,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8648,
+        "bbox": [
+          340,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797057999550299415,
+    "delta_ms": 0.070473,
+    "valid": 23,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057999,
+      "nanosec": 750276205
+    },
+    "latency_ms": 23.19,
+    "round_trip_ms": 182.5,
+    "frame_age_ms": 391.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8595,
+        "bbox": [
+          340,
+          257,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797057999750276205,
+    "delta_ms": 0.070332,
+    "valid": 10,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797057999,
+      "nanosec": 952432758
+    },
+    "latency_ms": 22.94,
+    "round_trip_ms": 178.9,
+    "frame_age_ms": 442.4,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8734,
+        "bbox": [
+          340,
+          256,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797057999952432758,
+    "delta_ms": 0.068773,
+    "valid": 3,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058000,
+      "nanosec": 352387405
+    },
+    "latency_ms": 23.29,
+    "round_trip_ms": 175.2,
+    "frame_age_ms": 294.5,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8612,
+        "bbox": [
+          339,
+          257,
+          401,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058000352387405,
+    "delta_ms": 0.068656,
+    "valid": 15,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058000,
+      "nanosec": 552364041
+    },
+    "latency_ms": 23.19,
+    "round_trip_ms": 184.1,
+    "frame_age_ms": 359.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8591,
+        "bbox": [
+          340,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058000552364041,
+    "delta_ms": 0.067035,
+    "valid": 10,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058000,
+      "nanosec": 752342028
+    },
+    "latency_ms": 23.08,
+    "round_trip_ms": 189.8,
+    "frame_age_ms": 421.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8678,
+        "bbox": [
+          340,
+          257,
+          400,
+          414
+        ]
+      }
+    ],
+    "ns": 1797058000752342028,
+    "delta_ms": 0.066952,
+    "valid": 30,
+    "issue": "框内深度混杂，不能确认瓶身"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058001,
+      "nanosec": 52289964
+    },
+    "latency_ms": 23.29,
+    "round_trip_ms": 178.1,
+    "frame_age_ms": 367.1,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8591,
+        "bbox": [
+          339,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058001052289964,
+    "delta_ms": 0.047962,
+    "valid": 15,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058001,
+      "nanosec": 252278267
+    },
+    "latency_ms": 23.19,
+    "round_trip_ms": 180.7,
+    "frame_age_ms": 425.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8566,
+        "bbox": [
+          340,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058001252278267,
+    "delta_ms": 0.058935,
+    "valid": 18,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058001,
+      "nanosec": 552259835
+    },
+    "latency_ms": 23.18,
+    "round_trip_ms": 186.6,
+    "frame_age_ms": 388.9,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8545,
+        "bbox": [
+          340,
+          256,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058001552259835,
+    "delta_ms": 0.072703,
+    "valid": 11,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058001,
+      "nanosec": 852209038
+    },
+    "latency_ms": 22.96,
+    "round_trip_ms": 206.3,
+    "frame_age_ms": 369.5,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8602,
+        "bbox": [
+          340,
+          257,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058001852209038,
+    "delta_ms": 0.055743,
+    "valid": 17,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058002,
+      "nanosec": 152191698
+    },
+    "latency_ms": 23.17,
+    "round_trip_ms": 186.4,
+    "frame_age_ms": 308.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8659,
+        "bbox": [
+          340,
+          256,
+          401,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058002152191698,
+    "delta_ms": 0.071298,
+    "valid": 13,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058002,
+      "nanosec": 352168822
+    },
+    "latency_ms": 23.15,
+    "round_trip_ms": 182.6,
+    "frame_age_ms": 360.3,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.842,
+        "bbox": [
+          340,
+          257,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058002352168822,
+    "delta_ms": 0.069702,
+    "valid": 17,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058002,
+      "nanosec": 652117982
+    },
+    "latency_ms": 23.1,
+    "round_trip_ms": 183.8,
+    "frame_age_ms": 317.7,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8574,
+        "bbox": [
+          340,
+          256,
+          402,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058002652117982,
+    "delta_ms": 0.050846,
+    "valid": 20,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058002,
+      "nanosec": 852094982
+    },
+    "latency_ms": 23.22,
+    "round_trip_ms": 185.4,
+    "frame_age_ms": 376.0,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8601,
+        "bbox": [
+          340,
+          256,
+          403,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058002852094982,
+    "delta_ms": 0.051616,
+    "valid": 11,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058003,
+      "nanosec": 52072087
+    },
+    "latency_ms": 23.19,
+    "round_trip_ms": 184.4,
+    "frame_age_ms": 442.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8554,
+        "bbox": [
+          339,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058003052072087,
+    "delta_ms": 0.050994,
+    "valid": 8,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058003,
+      "nanosec": 352055038
+    },
+    "latency_ms": 23.23,
+    "round_trip_ms": 195.9,
+    "frame_age_ms": 411.1,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8642,
+        "bbox": [
+          340,
+          256,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058003352055038,
+    "delta_ms": 0.066298,
+    "valid": 5,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058003,
+      "nanosec": 652003664
+    },
+    "latency_ms": 23.08,
+    "round_trip_ms": 181.8,
+    "frame_age_ms": 354.3,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8649,
+        "bbox": [
+          340,
+          256,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058003652003664,
+    "delta_ms": 0.048002,
+    "valid": 16,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058003,
+      "nanosec": 951997455
+    },
+    "latency_ms": 23.05,
+    "round_trip_ms": 193.9,
+    "frame_age_ms": 324.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8502,
+        "bbox": [
+          340,
+          257,
+          402,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058003951997455,
+    "delta_ms": 0.07212,
+    "valid": 2,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058004,
+      "nanosec": 151973954
+    },
+    "latency_ms": 23.12,
+    "round_trip_ms": 177.9,
+    "frame_age_ms": 364.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8702,
+        "bbox": [
+          339,
+          257,
+          401,
+          416
+        ]
+      }
+    ],
+    "ns": 1797058004151973954,
+    "delta_ms": 0.072741,
+    "valid": 7,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058004,
+      "nanosec": 451923697
+    },
+    "latency_ms": 23.11,
+    "round_trip_ms": 177.0,
+    "frame_age_ms": 320.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7483,
+        "bbox": [
+          338,
+          265,
+          389,
+          417
+        ]
+      }
+    ],
+    "ns": 1797058004451923697,
+    "delta_ms": 0.055892,
+    "valid": 0,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058004,
+      "nanosec": 651900465
+    },
+    "latency_ms": 23.01,
+    "round_trip_ms": 178.0,
+    "frame_age_ms": 378.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.6007,
+        "bbox": [
+          328,
+          253,
+          386,
+          411
+        ]
+      }
+    ],
+    "ns": 1797058004651900465,
+    "delta_ms": 0.05428,
+    "valid": 19,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058004,
+      "nanosec": 951882572
+    },
+    "latency_ms": 23.01,
+    "round_trip_ms": 178.6,
+    "frame_age_ms": 334.3,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8079,
+        "bbox": [
+          341,
+          254,
+          407,
+          417
+        ]
+      }
+    ],
+    "ns": 1797058004951882572,
+    "delta_ms": 0.067929,
+    "valid": 6,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058005,
+      "nanosec": 151859799
+    },
+    "latency_ms": 22.96,
+    "round_trip_ms": 178.2,
+    "frame_age_ms": 390.6,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7004,
+        "bbox": [
+          345,
+          254,
+          408,
+          420
+        ]
+      }
+    ],
+    "ns": 1797058005151859799,
+    "delta_ms": 0.068657,
+    "valid": 10,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058005,
+      "nanosec": 351837319
+    },
+    "latency_ms": 23.05,
+    "round_trip_ms": 177.7,
+    "frame_age_ms": 446.7,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8618,
+        "bbox": [
+          348,
+          255,
+          409,
+          422
+        ]
+      }
+    ],
+    "ns": 1797058005351837319,
+    "delta_ms": 0.067669,
+    "valid": 3,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058005,
+      "nanosec": 651786471
+    },
+    "latency_ms": 23.13,
+    "round_trip_ms": 329.3,
+    "frame_age_ms": 554.9,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7709,
+        "bbox": [
+          348,
+          256,
+          409,
+          420
+        ]
+      }
+    ],
+    "ns": 1797058005651786471,
+    "delta_ms": 0.050506,
+    "valid": 13,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058006,
+      "nanosec": 51740988
+    },
+    "latency_ms": 22.92,
+    "round_trip_ms": 177.0,
+    "frame_age_ms": 364.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.796,
+        "bbox": [
+          349,
+          256,
+          409,
+          419
+        ]
+      }
+    ],
+    "ns": 1797058006051740988,
+    "delta_ms": 0.049613,
+    "valid": 12,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058006,
+      "nanosec": 351724761
+    },
+    "latency_ms": 23.32,
+    "round_trip_ms": 173.9,
+    "frame_age_ms": 318.4,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8322,
+        "bbox": [
+          348,
+          256,
+          408,
+          419
+        ]
+      }
+    ],
+    "ns": 1797058006351724761,
+    "delta_ms": 0.066035,
+    "valid": 13,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058006,
+      "nanosec": 551710864
+    },
+    "latency_ms": 23.13,
+    "round_trip_ms": 190.4,
+    "frame_age_ms": 392.3,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7669,
+        "bbox": [
+          349,
+          255,
+          408,
+          418
+        ]
+      }
+    ],
+    "ns": 1797058006551710864,
+    "delta_ms": 0.074482,
+    "valid": 9,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058006,
+      "nanosec": 851660327
+    },
+    "latency_ms": 22.93,
+    "round_trip_ms": 176.5,
+    "frame_age_ms": 334.9,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8025,
+        "bbox": [
+          349,
+          255,
+          408,
+          419
+        ]
+      }
+    ],
+    "ns": 1797058006851660327,
+    "delta_ms": 0.057205,
+    "valid": 13,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058007,
+      "nanosec": 51638214
+    },
+    "latency_ms": 23.35,
+    "round_trip_ms": 176.9,
+    "frame_age_ms": 391.6,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.8395,
+        "bbox": [
+          349,
+          255,
+          409,
+          419
+        ]
+      }
+    ],
+    "ns": 1797058007051638214,
+    "delta_ms": 0.055889,
+    "valid": 3,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058007,
+      "nanosec": 351619668
+    },
+    "latency_ms": 23.01,
+    "round_trip_ms": 176.1,
+    "frame_age_ms": 351.0,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7603,
+        "bbox": [
+          348,
+          255,
+          408,
+          420
+        ]
+      }
+    ],
+    "ns": 1797058007351619668,
+    "delta_ms": 0.070473,
+    "valid": 19,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058007,
+      "nanosec": 651568939
+    },
+    "latency_ms": 23.17,
+    "round_trip_ms": 180.0,
+    "frame_age_ms": 311.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.6721,
+        "bbox": [
+          349,
+          256,
+          407,
+          392
+        ]
+      }
+    ],
+    "ns": 1797058007651568939,
+    "delta_ms": 0.053029,
+    "valid": 28,
+    "issue": "框内深度混杂，不能确认瓶身"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058007,
+      "nanosec": 851546775
+    },
+    "latency_ms": 23.19,
+    "round_trip_ms": 182.3,
+    "frame_age_ms": 369.7,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7575,
+        "bbox": [
+          349,
+          255,
+          409,
+          419
+        ]
+      }
+    ],
+    "ns": 1797058007851546775,
+    "delta_ms": 0.0538,
+    "valid": 10,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058008,
+      "nanosec": 151528331
+    },
+    "latency_ms": 23.07,
+    "round_trip_ms": 177.2,
+    "frame_age_ms": 323.5,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7067,
+        "bbox": [
+          349,
+          255,
+          408,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058008151528331,
+    "delta_ms": 0.067721,
+    "valid": 10,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058008,
+      "nanosec": 351505728
+    },
+    "latency_ms": 23.21,
+    "round_trip_ms": 176.9,
+    "frame_age_ms": 379.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.6823,
+        "bbox": [
+          349,
+          256,
+          407,
+          404
+        ]
+      }
+    ],
+    "ns": 1797058008351505728,
+    "delta_ms": 0.066388,
+    "valid": 18,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058008,
+      "nanosec": 649766129
+    },
+    "latency_ms": 23.16,
+    "round_trip_ms": 176.0,
+    "frame_age_ms": 336.2,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.7171,
+        "bbox": [
+          349,
+          255,
+          407,
+          415
+        ]
+      }
+    ],
+    "ns": 1797058008649766129,
+    "delta_ms": 0.049582,
+    "valid": 18,
+    "issue": "瓶身有效深度点不足"
+  },
+  {
+    "backend": "AscendCL",
+    "model": "YOLOv5s-COCO",
+    "source_stamp": {
+      "sec": 1797058008,
+      "nanosec": 949759059
+    },
+    "latency_ms": 22.92,
+    "round_trip_ms": 179.9,
+    "frame_age_ms": 296.8,
+    "bottles": [
+      {
+        "class_id": 39,
+        "label": "bottle",
+        "confidence": 0.6774,
+        "bbox": [
+          349,
+          255,
+          407,
+          400
+        ]
+      }
+    ],
+    "ns": 1797058008949759059,
+    "delta_ms": 0.074066,
+    "valid": 22,
+    "issue": "瓶身有效深度点不足"
+  }
+]

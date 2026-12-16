@@ -1,0 +1,26 @@
+[
+  {
+    "file": "jaw_4007.jpg",
+    "source_name": "ab0228e0775dc1e182d9c58f624572c7.jpg",
+    "source_sha256": "114b2e1e8dc0bcc04f08ca77cb1cee02cad67a5f78c09aa04e8a4e849e074f74",
+    "package_sha256": "65dc5cc8e508bebc4eb9244dfc72b898c26bbb4d47f4b59449952885e844ffa0",
+    "camera_local_time": "2026:12:15 10:22:46",
+    "associated_goal": 4007,
+    "dimensions": [
+      4096,
+      3072
+    ]
+  },
+  {
+    "file": "jaw_3983.jpg",
+    "source_name": "13287346197e1b63818cbe1b41b2b9b4.jpg",
+    "source_sha256": "de372d05db68fcc6601ed0fd804c1cfdabdf6d13e02b1c247949ba5918ae83df",
+    "package_sha256": "899f57cdbd3e70f7dd9a80b0776c015f34fd796515db877feb4693466992264c",
+    "camera_local_time": "2026:12:15 10:27:00",
+    "associated_goal": 3983,
+    "dimensions": [
+      4096,
+      3072
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+2026-12-12T09:13:40.126097+00:00
+【三维定位】近距瓶身深度通过 {"x": 0.33194024784065246, "y": 0.00278454139033657, "z": 0.12352652163789835, "stamp_ns": 1797066821308862795, "bbox": [264, 181, 366, 478], "valid_points": 34, "pair_ms": 0.0, "method": "aligned_depth", "frames": 3, "spread_mm": 3.7, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+target {"x": 0.33194024784065246, "y": 0.00278454139033657, "z": 0.12352652163789835, "stamp_ns": 1797066821308862795, "bbox": [264, 181, 366, 478], "valid_points": 34, "pair_ms": 0.0, "method": "aligned_depth", "frames": 3, "spread_mm": 3.7, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+pick_region True approach_window False

@@ -1,0 +1,30 @@
+﻿第 3 组   校园垃圾捡拾机器人案例复现
+2026 年 12 月 12 日   实测材料
+
+阅读顺序
+1. 根目录的 PDF 及 Word 为同一份七页小组报告。成员在末页独立填写姓名、学号、个人贡献及自评。
+2. 底盘与识别视频共 26.8 秒。前 15.2 秒为此前的地面行驶实测，后 11.6 秒为桌面实时检测。两段均来自本车。识别视频按源图时间显示目标框，统计以 45 个独立推理源帧为准。
+3. 《13号肘关节_连续键控》为 253 次实测反馈回放。画面并排展示同一车载相机的两张实拍静帧。起点 2281，最远 2096，末值 2100。最大偏转 16.26°，保持后净偏转 15.91°。同名 PNG 为角度曲线。
+4. 《13号肘关节_三段实测》共 22.9 秒，包括三段 OAK-D 实拍、固定画面局部放大 8 倍、同步读数与汇总曲线。各段内部原速，段间等待已剪去。
+5. 附件目录沿用报告中的相对路径。新车从零上手包目录收录源代码供复核。
+
+实测材料入口
+以 小车实验证据/109_20261212 为根目录。下文 J 表示 joint_check_01 子目录。
+E01  本车身份及健康检查   identity.json、20261212_015935.json、keyboard-check.txt
+E02  历史地面行驶   movement_1212.mp4、movement-summary.json 及四个 drive_1212_* 目录
+E03  归位与点动   arm_config.json、J/E03-home-audit.json、J/E03-ArmHome-1603.txt、J/E03-桌面点动.csv
+E03  肘关节三段点动原始采样见 J/home_a01、home_a02b、home_a03 的 JSON、TXT、J/E03-elbow-samples.csv，视频的 169 张源帧和时间戳见 J/arm_home_a_3clips.zip。段末保持状态复查见 J/home_a03_hold.txt。
+E03  实测角度按起点与反馈之差计算。ArmRouteRecord 在本组电脑显示反馈角度并在会话结束后获取实测记录，统计各轴相对起点的最大稳定角位移。三段点动的 1.49° 取第一段首值和第三段末值。J/E03-elbow-angles.json 按各段独立统计，起点和稳定点分别取连续 5 次采样的中位数。
+E03  J/E03-model-audit/collision_offline/ 下的 height_review、elbow_sweep_30 文件为标称模型估算，供核对位移和视野使用。运行后者还需 Pillow。
+E03  J/E03-recovery/ 下的 phase-errors.json 按每段实际目标寄存器拆分点动和保持。键控程序的现场输入保持人工控制，Windows 上 109 号车的 ArmWide 与 ArmRouteRecord 共用在座检查和记录功能，进入前五轴应已稳定保持。95-wait-dds-links.conf 记录车端等待 wlan0 和 usb0 联网的服务配置，保留重启前后传感器核对和本次键控测试输出。
+E03  J/arm_trace_20261212T090700729827Z.json 收录 17 时 07 分的连续键控实测数据，J/E03-wide/home_review.json 为独立核对结果。两张车载相机静帧为 J/lift_1705/rgb.jpg 和 J/E03-wide/0002.jpg。后图索引为 2，时间戳见同目录 frames.json。J/E03-wide/E05_table_1797066813248462667 为第 6 关前的补测，14 帧识别到瓶子，前向距离约 33.2 厘米。
+E04  地面局部地图   20261212_102231、20261212_102501、J/20261212_152106 中的 PGM、YAML
+E05  瓶身识别定位   J/E05_table_run1 至 run3 的原始帧、深度数组、检测和三维定位记录；J/E05_table_video 下含识别片段、原始帧和检测数据
+E06  联合预检   J/E06-mission-check-live.txt、J/E06-static-table-1.txt 至 J/E06-static-table-3b.txt、J/E03-end-status.txt
+各阶段的设备时间戳以 UTC 为准，报告采用北京时间。原始记录按现场采样顺序包含初测与复核数据。
+
+归位路径与模型附件
+J/E03-model-audit/核对记录.md 记录本组设备的标定依据、采集入口和角度换算。
+子目录 collision_offline 保留离线场景几何测试、源代码及模型中性位基准。
+本车实测文件 arm_trace_20261212T081547784570Z.json 记录 10 组读数。
+模型与采集程序复核共 46 项，见 test_summary.txt、collision_offline/regression.json。上手包第 3 组实验接续说明提供后续实机入口。各 test_*.py 文件共 138 项离线测试，覆盖按键、失联、原位引导、轨迹核对、抓取示教、地图和任务逻辑。J/E03-wide/ready-1743.json 为车端在座检查结果，trial-interfaces.txt 记录车载里程计、任务录像依赖和身份核对。

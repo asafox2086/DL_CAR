@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+% 第 3 组阶段实验报告。正文和图表均可编辑。将整个源文件夹作为一个项目编译。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={校园垃圾捡拾机器人阶段实验报告},pdfauthor={第3组},
+ pdfsubject={深度学习与强化学习课程实践，2026年12月12日}}
+\definecolor{ink}{HTML}{192F40}
+\definecolor{navy}{HTML}{163E53}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{muted}{HTML}{496275}
+\definecolor{fog}{HTML}{F0F5F7}
+\definecolor{line}{HTML}{CBD8DF}
+\definecolor{amber}{HTML}{985408}
+\definecolor{tint}{HTML}{E4F3EF}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\bfseries\small\color{navy}深度学习与强化学习\qquad 机器人实践}
+\fancyhead[R]{\sffamily\small\color{muted}第 3 组\qquad 2026 年 12 月 12 日}
+\fancyfoot[L]{\sffamily\small\color{muted}TurtleBot 4\qquad 校园垃圾捡拾机器人}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}阶段实验报告\quad\thepage\enspace/\enspace\pageref{lastpage}}
+\newcommand{\topic}[3]{\pdfbookmark[1]{#2}{p#1}%
+  {\sffamily\bfseries\color{teal}\fontsize{10.5}{15}\selectfont #1\quad #3\par}
+  \vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{21}{27}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{navy}\fontsize{13.3}{18}\selectfont #1\par}\nopagebreak}
+\newcommand{\boldx}[1]{\leavevmode{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\tagx}[1]{\leavevmode{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\done}{\tagx{已完成}}
+\newcommand{\partdone}{\leavevmode{\sffamily\bfseries\color{amber}部分完成}}
+\newcommand{\again}{\leavevmode{\sffamily\bfseries\color{amber}待复测}}
+\newcommand{\todo}{\leavevmode{\sffamily\bfseries\color{muted}待做}}
+\newcommand{\headx}[1]{\leavevmode{\color{white}\sffamily\bfseries #1}}
+\newcommand{\code}[1]{{\ttfamily\small\detokenize{#1}}}
+\newcommand{\note}[1]{\par{\color{muted}\fontsize{9.6}{14.3}\selectfont #1\par}}
+\newcommand{\origin}[1]{\par\vfill{\fontsize{9.5}{14.2}\selectfont\color{muted}\tagx{记录依据}\quad #1\par}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\starttable}[1][1.40]{\par\begingroup\fontsize{10.5}{14.5}\selectfont
+  \renewcommand{\arraystretch}{#1}\rowcolors{2}{fog}{white}\arrayrulecolor{line}}
+\newcommand{\stoptable}{\par\endgroup}
+\newcommand{\figurecap}[1]{\par{\fontsize{9.5}{14}\selectfont\color{muted}#1\par}}
+\linespread{1.0}
+\begin{document}
+\linespread{1.0}\color{ink}\fontsize{11.3}{18.3}\selectfont
+\raggedbottom
+
+% -------------------- 第 1 页 --------------------
+\topic{01}{校园垃圾捡拾机器人阶段实验报告}{项目目标与进度}
+实验目标是让 TurtleBot 4 自主识别、接近并捡起空瓶，运送到投放区后恢复巡航。
+\par
+\boldx{阶段结论}\quad 第 1、2、4、5 关已完成。第 3 关完成了五轴通信和空载点动，自动归位待复测，抓取示教待做。第 6 关已取得停车定位和雷达复核记录，四项联合实验待做。
+
+\sub{六个关口的 15 个任务点}
+\starttable[1.42]
+\begin{tabularx}{\linewidth}{L{11mm}L{43mm}rL{17mm}Y}
+\rowcolor{navy}\headx{关口}&\headx{任务点}&\headx{分值}&\headx{进度}&\headx{实测结果或待验证内容}\\
+\tagx{E01}&设备地址与 SSH 登录&2&\done&已核实本组小车及 Atlas 身份\\
+\tagx{E01}&工具包与环境自检&3&\done&车载服务正常，43 个文件校验一致\\
+\tagx{E02}&底盘检查与键盘控制&3&\done&三段直行共 13.78 cm，左转 $13.34^\circ$\\
+\tagx{E02}&实时传感器数据&2&\done&相机、雷达和里程计持续更新\\
+\tagx{E03}&机械臂通信&2&\done&11 至 15 号舵机均有反馈\\
+\tagx{E03}&初始位、点动及示教检查&3&\partdone&肘部最大偏转 $16.26^\circ$，归位待复测\\
+\tagx{E04}&启动 SLAM 并基本建图&3&\done&同一场地的空闲栅格增加 2,423 个\\
+\tagx{E04}&保存地图&2&\done&已保存 PGM 地图和 YAML 参数\\
+\tagx{E05}&实时推理与瓶子识别&4&\done&录像对应的 45 帧均检出瓶子\\
+\tagx{E05}&近距深度核验&3&\done&首轮 14 帧中有 13 帧匹配深度图\\
+\tagx{E05}&三维定位&3&\done&一次停车复测的三帧偏差为 2.5 mm\\
+\tagx{E06}&巡航识别及自主接近&3&\todo&巡航中锁定空瓶并自主停车\\
+\tagx{E06}&抓取&3&\todo&夹住空瓶并抬离支撑面\\
+\tagx{E06}&运输投放&3&\todo&持瓶行驶至投放区并松爪\\
+\tagx{E06}&恢复巡航&1&\todo&投放后继续巡航并搜索下一目标\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\note{分值取自修订版任务书第四节，合计 40 分。进度按本组实测记录填写，课程得分以教师验收为准。}
+\sub{下一次实验的分工建议}
+机械臂和地图可分开准备。机械臂组优先处理回位误差、归位路径和夹爪示教，地图组复查起点并标记巡航与投放区域。两组完成准备后再做联合预检。成员分工与自评见第 7 页。
+\origin{《深度学习与强化学习 机器人实践结课任务书（修订）》第四、七节。本组实验编号 E01 至 E06 与下文记录对应。}
+
+% -------------------- 第 2 页 --------------------
+\newpage
+\topic{02}{实验平台与系统架构}{新知识学习与工作原理}
+\sub{设备与运行环境}
+\starttable[1.32]
+\begin{tabularx}{\linewidth}{L{29mm}Y}
+\rowcolor{navy}\headx{模块}&\headx{本组配置及用途}\\
+\tagx{小车与底盘}&TurtleBot 4，Create 3 底盘。小车地址为 \code{192.168.1.109}，ROS 2 Humble，通信域 96。\\
+\tagx{感知设备}&OAK-D 相机记录彩色和深度图像，雷达测距，里程计记录底盘运动。\\
+\tagx{端侧推理}&小车通过 SSH 直连本组 Atlas（\code{10.254.30.107}）。推理板使用 AscendCL 运行 YOLOv5s-COCO，返回检测框、类别、置信度和耗时。\\
+\tagx{机械臂}&五个舵机独立于底盘供电，FTDI 转接板序列号为 \code{AL02B9AW}。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+
+\sub{图 1\quad 感知、定位与控制数据流}
+{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+ bx/.style={rectangle,fill=fog,minimum height=10mm,text width=44mm,align=center,inner sep=1.2mm,font=\sffamily\small,text=navy},
+ destbox/.style={bx,fill=tint,text=teal,font=\sffamily\small\bfseries},
+ flow/.style={-{Stealth[length=2mm]},line width=.75pt,color=teal}]
+\node[bx] (a) at (0,0) {OAK-D 彩色图像};
+\node[bx] (b) at (59,0) {Atlas 目标检测};
+\node[destbox] (c) at (118,0) {瓶子检测框与时间戳};
+\node[bx] (d) at (0,-15) {深度图与相机内参};
+\node[bx] (e) at (59,-15) {帧配对与坐标变换};
+\node[destbox] (f) at (118,-15) {底盘坐标系中的瓶身点};
+\node[bx] (g) at (0,-30) {激光雷达与里程计};
+\node[bx] (h) at (59,-30) {SLAM 建图与定位};
+\node[destbox] (i) at (118,-30) {地图与起点检查结果};
+\node[bx] (j) at (0,-45) {关节目标位置};
+\node[bx] (k) at (59,-45) {机械臂执行与采样};
+\node[destbox] (l) at (118,-45) {位置、电流与回位误差};
+\foreach \aa/\bb in {a/b,b/c,d/e,e/f,g/h,h/i,j/k,k/l}{\draw[flow] (\aa.east)--(\bb.west);}
+\draw[flow] (c.south) -- ++(0,-2.5) -| (e.north);
+\end{tikzpicture}
+\par}
+\sub{从彩色图像到三维位置}
+相机节点向 \code{/oakd/rgb/preview/image_raw} 发布图像。车端的 \code{atlas_bridge.py} 订阅图像并压缩为 JPEG，发送给 Atlas。推理结果带有原图时间戳，车端再通过 \code{/atlas/yolo/detections} 发布，供定位程序匹配同一时刻的深度图。
+\par
+\code{bottle_localize.py} 从检测框内采样，去除空值及背景点。若归一化像素坐标为 $(u,v)$，深度为 $Z$，对应的相机坐标为 $(uZ,vZ,Z)$。程序利用 ROS 2 的坐标变换（TF）将点转换到底盘坐标系 \code{base_link}，再比较连续三帧的位置。
+\sub{从定位结果到动作反馈}
+导航需要把机器人位置、目标位置和投放区域统一到地图坐标系。抓取则需要把瓶身位置与机械臂能到达的姿态对应起来。示教时记录实际开合位置及各个关键姿态，后续才能复查每个关节的实际位置与目标位置之差。
+\origin{本组 \code{identity.json}、\code{arm_config.json} 及工具包中的 \code{atlas_bridge.py}、\code{bottle_localize.py}、\code{mission_plan.py} 和 \code{bottle_pick.py}。}
+
+% -------------------- 第 3 页 --------------------
+\newpage
+\topic{03}{底盘运动与局部建图}{实机结果\qquad E01、E02、E04}
+\sub{连接与传感器自检}
+本组通过无线网络登录小车，核对主机地址、无线网卡标识和 ROS 2 通信域。运行 \code{doctor} 时，车载服务处于 \code{active} 状态。软件复核时，43 个部署文件的校验值与清单一致，138 项离线测试通过。
+\par
+在 10 秒采样窗口中，记录到 \boldx{98 条雷达消息、260 条里程计消息和 100 帧彩色图像}。底盘静止时速度读数为零，三类消息的时间戳持续更新。
+
+\sub{地面键控实验}
+先用 \code{keyboard-check} 核对离座状态、车轮和危险事件。每段动作以首末里程计位置计算平面位移，以航向角变化计算转角。左转记为正值。
+\starttable[1.39]
+\begin{tabularx}{\linewidth}{L{30mm}R{22mm}R{23mm}Y}
+\rowcolor{navy}\headx{按键与动作}&\headx{位移（cm）}&\headx{转角（度）}&\headx{停止原因}\\
+\tagx{W 直行 1}&3.90&$+0.39$&危险状态消息更新中断，触发停车\\
+\tagx{W 直行 2}&6.28&$-0.22$&危险状态消息更新中断，触发停车\\
+\tagx{A 左转}&0.21&$+13.34$&空格停车，按 Q 退出\\
+\tagx{W 直行 3}&3.60&$+0.47$&空格停车，按 Q 退出\\
+\bottomrule
+\end{tabularx}
+\stoptable
+三段直行合计 \boldx{13.78 cm}。前两段因状态消息中断停车，复查后继续实验。四段动作结束时，里程计报告的线速度和角速度均为零。
+
+\sub{同一场地的两次地图记录}
+SLAM 根据激光扫描 \code{/scan} 和里程计 \code{/odom} 更新位姿与栅格地图。两次均通过 \code{save-map} 保存 PGM 灰度图和 YAML 参数，每格边长 5 cm。
+\par\smallskip
+\noindent\includegraphics[width=.485\linewidth,height=46mm]{map_before.png}\hfill
+\includegraphics[width=.485\linewidth,height=46mm]{map_after.png}
+\figurecap{图 2\quad 左图为首次直行前的地图（$302\times172$ 格），右图为前两段直行后的地图（$303\times176$ 格）。黑色表示占用，白色表示空闲，灰色表示未知。}
+前两段累计前进 10.18 cm，空闲格从 11,981 个增至 14,404 个。两张地图记录了小车移动时对周围可通行区域的观测变化。联合任务起点的检查结果见第 6 页。
+\origin{E01 自检记录 \code{20261212_015935.json}，E02 运动摘要 \code{movement-summary.json}，E04 地图目录 \code{20261212_102231} 和 \code{20261212_102501}。}
+\label{lastpage}\end{document}

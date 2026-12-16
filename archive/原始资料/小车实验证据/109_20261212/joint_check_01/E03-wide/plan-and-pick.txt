@@ -1,0 +1,9 @@
+2026-12-12T09:12:14+00:00
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0", "motors": {"11": {"torque": 1, "error": 0, "goal": 2982, "pos": 2982, "current_ticks": 0, "voltage": 12.3, "temp": 37}, "12": {"torque": 1, "error": 0, "goal": 2063, "pos": 2067, "current_ticks": -34, "voltage": 12.4, "temp": 39}, "13": {"torque": 1, "error": 0, "goal": 2096, "pos": 2100, "current_ticks": -32, "voltage": 12.3, "temp": 37}, "14": {"torque": 1, "error": 0, "goal": 2646, "pos": 2648, "current_ticks": -4, "voltage": 12.2, "temp": 36}, "15": {"torque": 1, "error": 0, "goal": 4030, "pos": 4030, "current_ticks": 0, "voltage": 12.3, "temp": 36}}}
+【归位规划】按当前关节位置搜索返回路径，不要求匹配旧路线 {"start": [2982, 2067, 2100, 2647, 4030], "home": [3266, 2322, 1907, 2936, -211]}
+【停止】 {"reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}
+home_check=2
+{"status": "blocked", "at": 1797066738.9716897, "start": [2982, 2067, 2100, 2647, 4030], "home": [3266, 2322, 1907, 2936, -211], "reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"}
+【停止】 {"reason": "本车没有 bottle_pick_profile.json。请现场示教并验收本车路径。"}
+pick_check=2
+2026-12-12T09:12:25+00:00

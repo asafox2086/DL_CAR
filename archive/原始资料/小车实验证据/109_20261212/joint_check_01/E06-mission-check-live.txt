@@ -1,0 +1,9 @@
+Sat Dec 12 07:54:56 UTC 2026
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 479, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": -1.2665704026250621e-06, "angular": -1.6228867025347427e-05}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 55.000001192092896, "voltage": 14.529999732971191}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": -8.716261771443393e-07, "angular": -8.841629096423276e-06}, "wheels": {"enabled": true}, "scan": {"valid_returns": 474, "frame": "rplidar_link"}, "hazards": {"count": 0, "types": [], "events": []}, "dock": {"docked": false}, "battery": {"percent": 55.000001192092896, "voltage": 14.529999732971191}}, "ready": true}
+【停止】 {"reason": "[Errno 2] No such file or directory: '/home/ubuntu/tb4_start/bottle_pick_profile.json'"}

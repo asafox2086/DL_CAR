@@ -1,0 +1,50 @@
+{
+  "home_a01": {
+    "move": {
+      "goal": 2287,
+      "actual": 2289,
+      "error_ticks": 2,
+      "max_recent_error": 2,
+      "within_three_ticks": true
+    },
+    "hold": {
+      "goal": 2288,
+      "actual": 2288,
+      "error_ticks": 0,
+      "max_recent_error": 1,
+      "within_three_ticks": true
+    }
+  },
+  "home_a02b": {
+    "move": {
+      "goal": 2279,
+      "actual": 2281,
+      "error_ticks": 2,
+      "max_recent_error": 2,
+      "within_three_ticks": true
+    },
+    "hold": {
+      "goal": 2281,
+      "actual": 2283,
+      "error_ticks": 2,
+      "max_recent_error": 2,
+      "within_three_ticks": true
+    }
+  },
+  "home_a03": {
+    "move": {
+      "goal": 2276,
+      "actual": 2278,
+      "error_ticks": 2,
+      "max_recent_error": 3,
+      "within_three_ticks": true
+    },
+    "hold": {
+      "goal": 2279,
+      "actual": 2280,
+      "error_ticks": 1,
+      "max_recent_error": 2,
+      "within_three_ticks": true
+    }
+  }
+}

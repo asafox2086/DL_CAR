@@ -1,0 +1,2323 @@
+[
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.44962650537490845,
+        "bbox": [
+          144.4344139099121,
+          160.0843734741211,
+          164.82120513916016,
+          267.9188995361328
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.41142353415489197,
+        "bbox": [
+          246.20408630371094,
+          146.6790008544922,
+          277.9889678955078,
+          214.85877990722656
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.40873926877975464,
+        "bbox": [
+          249.4772186279297,
+          277.4611358642578,
+          283.12757873535156,
+          375.06536865234375
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.2809470593929291,
+        "bbox": [
+          128.56659698486328,
+          97.00258946418762,
+          165.63214492797852,
+          156.32015228271484
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041732,
+      "nanosec": 527704814
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 470.8,
+    "frame_age_ms": 1595.3,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.84,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.38252049684524536,
+        "bbox": [
+          249.15802001953125,
+          278.7841491699219,
+          282.92401123046875,
+          375.03314208984375
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.37963148951530457,
+        "bbox": [
+          144.3720874786377,
+          159.0532989501953,
+          164.88712310791016,
+          267.2491455078125
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.3621653914451599,
+        "bbox": [
+          295.62965393066406,
+          114.69435501098633,
+          362.2749481201172,
+          204.85398864746094
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3013272285461426,
+        "bbox": [
+          128.52855110168457,
+          96.92269140481949,
+          164.84232330322266,
+          156.56040573120117
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041732,
+      "nanosec": 827697576
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 468.4,
+    "frame_age_ms": 1796.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.044,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.4931306540966034,
+        "bbox": [
+          248.65682220458984,
+          279.2138366699219,
+          282.31593322753906,
+          376.0733642578125
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.278198778629303,
+        "bbox": [
+          128.5598850250244,
+          97.018430352211,
+          164.70385360717773,
+          157.42512893676758
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041733,
+      "nanosec": 929623464
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 492.6,
+    "frame_age_ms": 1217.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.123,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.45827221870422363,
+        "bbox": [
+          249.46210479736328,
+          279.13580322265625,
+          282.733642578125,
+          376.10150146484375
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.36241549253463745,
+        "bbox": [
+          128.5852565765381,
+          97.11259698867798,
+          165.92278289794922,
+          156.0024299621582
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3461414575576782,
+        "bbox": [
+          246.30365753173828,
+          146.46715927124023,
+          277.9856262207031,
+          215.0285186767578
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3006080389022827,
+        "bbox": [
+          144.04064559936523,
+          161.20403289794922,
+          164.75539779663086,
+          267.07679748535156
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041734,
+      "nanosec": 729531999
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 458.6,
+    "frame_age_ms": 906.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.361,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.41363975405693054,
+        "bbox": [
+          144.34244918823242,
+          159.86122131347656,
+          164.876708984375,
+          266.9692077636719
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.37864285707473755,
+        "bbox": [
+          246.43721771240234,
+          146.67886352539062,
+          278.06964111328125,
+          215.09363555908203
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.35109660029411316,
+        "bbox": [
+          248.94713592529297,
+          277.1882629394531,
+          283.72027587890625,
+          375.6703186035156
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041735,
+      "nanosec": 529451603
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 467.7,
+    "frame_age_ms": 604.3,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.965,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.38869258761405945,
+        "bbox": [
+          144.1087188720703,
+          160.37862396240234,
+          164.9737091064453,
+          267.1496276855469
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3350486755371094,
+        "bbox": [
+          246.19598388671875,
+          146.5741310119629,
+          278.0357208251953,
+          214.7836151123047
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.31065088510513306,
+        "bbox": [
+          249.18783569335938,
+          277.6532897949219,
+          283.5568389892578,
+          375.64727783203125
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.2683393061161041,
+        "bbox": [
+          128.5620949268341,
+          97.06106877326965,
+          163.3195571899414,
+          156.00494003295898
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041736,
+      "nanosec": 29411351
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 471.1,
+    "frame_age_ms": 608.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.067,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "cup",
+        "confidence": 0.448334276676178,
+        "bbox": [
+          295.4147033691406,
+          114.0222339630127,
+          362.0327453613281,
+          204.5399627685547
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.37922000885009766,
+        "bbox": [
+          128.5363296866417,
+          97.09065628051758,
+          165.82486724853516,
+          157.05820846557617
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3428497612476349,
+        "bbox": [
+          246.27684783935547,
+          146.51255798339844,
+          277.9139404296875,
+          215.22527313232422
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3373981714248657,
+        "bbox": [
+          144.61301612854004,
+          161.60296630859375,
+          164.96266174316406,
+          266.6405334472656
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.2776806950569153,
+        "bbox": [
+          249.42352294921875,
+          271.60040283203125,
+          286.8897247314453,
+          376.0479431152344
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.25263842940330505,
+        "bbox": [
+          294.9886474609375,
+          112.04657745361328,
+          363.9106903076172,
+          202.8632049560547
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041736,
+      "nanosec": 529338297
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 461.3,
+    "frame_age_ms": 599.6,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.749,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.46332424879074097,
+        "bbox": [
+          144.20093154907227,
+          160.95896911621094,
+          164.85698699951172,
+          267.1332702636719
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.32462960481643677,
+        "bbox": [
+          128.50528872013092,
+          97.00330817699432,
+          165.82910919189453,
+          157.45597076416016
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.2864110767841339,
+        "bbox": [
+          246.34983825683594,
+          146.6116600036621,
+          277.91192626953125,
+          214.71398162841797
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.2734455466270447,
+        "bbox": [
+          249.28522491455078,
+          274.1656799316406,
+          284.1649169921875,
+          374.9552001953125
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041737,
+      "nanosec": 29297064
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 459.6,
+    "frame_age_ms": 589.6,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.932,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.3702516555786133,
+        "bbox": [
+          144.2392692565918,
+          160.56634521484375,
+          164.71566772460938,
+          267.1246337890625
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.31711453199386597,
+        "bbox": [
+          249.06346130371094,
+          277.79603576660156,
+          283.76739501953125,
+          375.0639953613281
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.2688698172569275,
+        "bbox": [
+          246.3038101196289,
+          146.38514709472656,
+          277.91746520996094,
+          214.81981658935547
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.25675147771835327,
+        "bbox": [
+          128.5332374572754,
+          97.08252191543579,
+          163.80178451538086,
+          156.26350021362305
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041737,
+      "nanosec": 529223930
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 462.0,
+    "frame_age_ms": 581.8,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 380.759,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "person",
+        "confidence": 0.37262392044067383,
+        "bbox": [
+          128.5579189658165,
+          97.14994585514069,
+          164.55852890014648,
+          157.69167709350586
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3663320243358612,
+        "bbox": [
+          249.26519775390625,
+          278.4065399169922,
+          283.8984375,
+          375.2377624511719
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.281133770942688,
+        "bbox": [
+          246.1233901977539,
+          146.54856491088867,
+          277.8635711669922,
+          214.82818603515625
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.25865867733955383,
+        "bbox": [
+          143.654709815979,
+          146.60761642456055,
+          164.86477279663086,
+          267.3128967285156
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041738,
+      "nanosec": 29193816
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 461.6,
+    "frame_age_ms": 575.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.208,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.3765483498573303,
+        "bbox": [
+          144.3341464996338,
+          160.87162017822266,
+          164.93406677246094,
+          266.921630859375
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3713236153125763,
+        "bbox": [
+          249.4013671875,
+          274.6817626953125,
+          284.7425231933594,
+          375.32501220703125
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3317485451698303,
+        "bbox": [
+          128.5148868560791,
+          97.06865620613098,
+          164.24635314941406,
+          157.29160690307617
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.3130947947502136,
+        "bbox": [
+          295.3536834716797,
+          114.5181713104248,
+          362.5102996826172,
+          204.90692901611328
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.2553418278694153,
+        "bbox": [
+          245.99173736572266,
+          146.45689392089844,
+          277.8189239501953,
+          214.47367095947266
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041738,
+      "nanosec": 429148031
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 467.4,
+    "frame_age_ms": 672.2,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 380.222,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.43955305218696594,
+        "bbox": [
+          248.75287628173828,
+          279.0773468017578,
+          282.30303955078125,
+          373.9283752441406
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.34464266896247864,
+        "bbox": [
+          128.55163729190826,
+          97.0605400800705,
+          165.2012176513672,
+          157.50818634033203
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3440621793270111,
+        "bbox": [
+          143.84571933746338,
+          162.5834197998047,
+          165.00336074829102,
+          266.77293395996094
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041738,
+      "nanosec": 929074490
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 454.4,
+    "frame_age_ms": 658.4,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.584,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.4979128837585449,
+        "bbox": [
+          144.34280586242676,
+          156.4003562927246,
+          164.80431365966797,
+          266.7946472167969
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.380141019821167,
+        "bbox": [
+          249.1044692993164,
+          278.00257873535156,
+          284.8332061767578,
+          375.4946594238281
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.34288716316223145,
+        "bbox": [
+          295.4843444824219,
+          114.77782440185547,
+          362.6719665527344,
+          204.45752716064453
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.29530972242355347,
+        "bbox": [
+          128.54005241394043,
+          97.094602227211,
+          163.8934097290039,
+          157.56995010375977
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041739,
+      "nanosec": 429034149
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 474.5,
+    "frame_age_ms": 664.7,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.93,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.3894451856613159,
+        "bbox": [
+          144.4221363067627,
+          158.6408233642578,
+          164.9723663330078,
+          266.79481506347656
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.36242738366127014,
+        "bbox": [
+          248.71289825439453,
+          277.9967041015625,
+          284.1748962402344,
+          376.09088134765625
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3330113887786865,
+        "bbox": [
+          246.0207061767578,
+          146.28993606567383,
+          277.9318542480469,
+          214.92096710205078
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.2870548963546753,
+        "bbox": [
+          128.53897440433502,
+          97.03643190860748,
+          164.51105499267578,
+          157.65834426879883
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041739,
+      "nanosec": 928960446
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 462.9,
+    "frame_age_ms": 658.0,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.674,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.5584619641304016,
+        "bbox": [
+          144.33893203735352,
+          161.26439666748047,
+          164.82472610473633,
+          267.35809326171875
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.4423854649066925,
+        "bbox": [
+          249.29834747314453,
+          276.0204772949219,
+          282.4938201904297,
+          374.5129699707031
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.27731209993362427,
+        "bbox": [
+          128.5679314136505,
+          97.09576725959778,
+          164.59041213989258,
+          157.45974731445312
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.26982247829437256,
+        "bbox": [
+          246.25090789794922,
+          146.3040542602539,
+          277.90684509277344,
+          215.22740173339844
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041740,
+      "nanosec": 428920240
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 475.4,
+    "frame_age_ms": 669.8,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.929,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.38606181740760803,
+        "bbox": [
+          143.9589900970459,
+          160.12428283691406,
+          164.9832420349121,
+          267.3105773925781
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3514902889728546,
+        "bbox": [
+          128.5608280301094,
+          97.12468421459198,
+          165.60529327392578,
+          155.15940475463867
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3420957326889038,
+        "bbox": [
+          248.62779235839844,
+          279.1105651855469,
+          283.7360076904297,
+          374.92877197265625
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041740,
+      "nanosec": 928857176
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 459.8,
+    "frame_age_ms": 660.4,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 375.427,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.41909366846084595,
+        "bbox": [
+          249.05078125,
+          279.2447052001953,
+          282.68017578125,
+          374.62017822265625
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.39256444573402405,
+        "bbox": [
+          246.4756317138672,
+          146.4779930114746,
+          277.8788146972656,
+          215.57791137695312
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3079954981803894,
+        "bbox": [
+          128.5610649585724,
+          97.0945725440979,
+          165.31390762329102,
+          157.0634002685547
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.2739703059196472,
+        "bbox": [
+          144.82222366333008,
+          158.9416732788086,
+          164.94000244140625,
+          267.2362365722656
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041741,
+      "nanosec": 427186737
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 462.4,
+    "frame_age_ms": 655.0,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 375.36,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.39592722058296204,
+        "bbox": [
+          249.0608901977539,
+          273.10215759277344,
+          282.04254150390625,
+          374.5900573730469
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.39444398880004883,
+        "bbox": [
+          144.79150772094727,
+          158.53899383544922,
+          164.78767013549805,
+          266.9988708496094
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.358153760433197,
+        "bbox": [
+          294.9996337890625,
+          115.22736167907715,
+          360.836669921875,
+          204.77733612060547
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.34347474575042725,
+        "bbox": [
+          128.50938111543655,
+          97.0956963300705,
+          165.7497673034668,
+          156.7177391052246
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041741,
+      "nanosec": 927112410
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 455.7,
+    "frame_age_ms": 642.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 375.121,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.4703769087791443,
+        "bbox": [
+          144.67127227783203,
+          161.67940521240234,
+          164.88694763183594,
+          267.0885925292969
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.32114773988723755,
+        "bbox": [
+          128.55001336336136,
+          97.0920113325119,
+          164.36436462402344,
+          156.90695190429688
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.32020944356918335,
+        "bbox": [
+          248.56742095947266,
+          276.49945068359375,
+          282.64886474609375,
+          374.6043701171875
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041742,
+      "nanosec": 427072180
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 469.5,
+    "frame_age_ms": 641.3,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 375.077,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.39969196915626526,
+        "bbox": [
+          249.19464111328125,
+          277.8434753417969,
+          283.4586944580078,
+          375.2068786621094
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.39042478799819946,
+        "bbox": [
+          144.12652778625488,
+          161.87964630126953,
+          165.00537490844727,
+          266.8883056640625
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3617379069328308,
+        "bbox": [
+          128.56850934028625,
+          97.1202461719513,
+          165.0699005126953,
+          155.60131454467773
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3075312376022339,
+        "bbox": [
+          246.47943878173828,
+          146.5271224975586,
+          277.8251647949219,
+          214.91439819335938
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041742,
+      "nanosec": 926998014
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 464.3,
+    "frame_age_ms": 635.9,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 374.614,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.3444315791130066,
+        "bbox": [
+          143.75647068023682,
+          158.19912719726562,
+          164.84918594360352,
+          266.8670349121094
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3281710743904114,
+        "bbox": [
+          249.32523345947266,
+          275.2086639404297,
+          284.23048400878906,
+          375.4024353027344
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.29318565130233765,
+        "bbox": [
+          128.51148796081543,
+          97.0140290260315,
+          164.19357299804688,
+          156.2755126953125
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041743,
+      "nanosec": 426968080
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 475.9,
+    "frame_age_ms": 641.8,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.287,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "remote",
+        "confidence": 0.40635597705841064,
+        "bbox": [
+          246.31681060791016,
+          146.5721321105957,
+          277.882080078125,
+          215.26207733154297
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.38997161388397217,
+        "bbox": [
+          248.89727020263672,
+          276.9396667480469,
+          283.6798095703125,
+          375.04986572265625
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.37303656339645386,
+        "bbox": [
+          295.2362976074219,
+          114.89330863952637,
+          361.7245330810547,
+          205.01402282714844
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.27667874097824097,
+        "bbox": [
+          144.30115699768066,
+          160.2798614501953,
+          164.99666213989258,
+          266.9491729736328
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041743,
+      "nanosec": 926894506
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 460.9,
+    "frame_age_ms": 633.3,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.185,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.43853628635406494,
+        "bbox": [
+          249.23316192626953,
+          279.26568603515625,
+          284.64173889160156,
+          376.1886291503906
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3719543218612671,
+        "bbox": [
+          144.36695671081543,
+          157.67622756958008,
+          164.77888870239258,
+          267.1596374511719
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.34440383315086365,
+        "bbox": [
+          295.7759094238281,
+          115.21642112731934,
+          362.28379821777344,
+          204.6193389892578
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.309822678565979,
+        "bbox": [
+          128.5346221923828,
+          97.07463693618774,
+          164.42807388305664,
+          157.53879165649414
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041744,
+      "nanosec": 426854117
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 466.3,
+    "frame_age_ms": 629.6,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.051,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "remote",
+        "confidence": 0.36590510606765747,
+        "bbox": [
+          246.18124389648438,
+          146.5251693725586,
+          277.6937255859375,
+          214.4802017211914
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.33482518792152405,
+        "bbox": [
+          144.6938018798828,
+          162.60990142822266,
+          165.02304077148438,
+          267.4455871582031
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3262469172477722,
+        "bbox": [
+          249.21685791015625,
+          274.2943115234375,
+          283.6929626464844,
+          374.93438720703125
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "confidence": 0.2715691030025482,
+        "bbox": [
+          223.19627380371094,
+          170.45529174804688,
+          241.64515686035156,
+          223.67393493652344
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041744,
+      "nanosec": 926780483
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 467.3,
+    "frame_age_ms": 627.9,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.202,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.49726489186286926,
+        "bbox": [
+          143.8575201034546,
+          162.31058502197266,
+          164.82329559326172,
+          267.0597839355469
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.4127238690853119,
+        "bbox": [
+          246.26453399658203,
+          146.69646835327148,
+          278.10272216796875,
+          214.8546371459961
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3168543875217438,
+        "bbox": [
+          249.02340698242188,
+          280.72662353515625,
+          283.64678955078125,
+          375.39337158203125
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3130209743976593,
+        "bbox": [
+          128.5811424255371,
+          97.0260796546936,
+          165.5051612854004,
+          156.55918502807617
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041745,
+      "nanosec": 426741242
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 463.6,
+    "frame_age_ms": 621.3,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.639,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.533854603767395,
+        "bbox": [
+          144.22213554382324,
+          159.46340942382812,
+          164.70485305786133,
+          266.65020751953125
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.40786004066467285,
+        "bbox": [
+          246.4463882446289,
+          146.54329681396484,
+          278.04087829589844,
+          214.38146209716797
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3168589472770691,
+        "bbox": [
+          128.51879733800888,
+          96.97689515352249,
+          164.33905410766602,
+          156.50451278686523
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.2856655418872833,
+        "bbox": [
+          248.97042083740234,
+          277.720947265625,
+          284.55169677734375,
+          375.29254150390625
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041745,
+      "nanosec": 926678082
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 457.3,
+    "frame_age_ms": 609.8,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.605,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.4099820852279663,
+        "bbox": [
+          144.48839378356934,
+          161.18761444091797,
+          164.94181060791016,
+          266.92291259765625
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3864576816558838,
+        "bbox": [
+          248.9354705810547,
+          273.3013610839844,
+          283.1925964355469,
+          375.25811767578125
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3809019923210144,
+        "bbox": [
+          246.23255157470703,
+          146.62022399902344,
+          278.0249328613281,
+          215.25170135498047
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3101659417152405,
+        "bbox": [
+          128.5337684750557,
+          97.00185251235962,
+          164.47488021850586,
+          156.07069778442383
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041746,
+      "nanosec": 426636497
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 484.2,
+    "frame_age_ms": 623.6,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 380.059,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.4817495346069336,
+        "bbox": [
+          144.27725791931152,
+          159.97809600830078,
+          164.8823699951172,
+          267.2099914550781
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.37422728538513184,
+        "bbox": [
+          248.99400329589844,
+          275.93772888183594,
+          283.714111328125,
+          375.1189880371094
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.32815781235694885,
+        "bbox": [
+          295.8857421875,
+          114.81996536254883,
+          362.3463592529297,
+          204.79493713378906
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3155061900615692,
+        "bbox": [
+          128.55567479133606,
+          97.11117553710938,
+          163.9391326904297,
+          156.90265655517578
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.2715545892715454,
+        "bbox": [
+          246.30806732177734,
+          146.60360717773438,
+          277.9593963623047,
+          214.84339904785156
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041746,
+      "nanosec": 926563479
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 466.6,
+    "frame_age_ms": 621.0,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.006,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.482245534658432,
+        "bbox": [
+          144.60095596313477,
+          161.10643768310547,
+          164.8796730041504,
+          266.94175720214844
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.363834947347641,
+        "bbox": [
+          248.95960235595703,
+          275.3406677246094,
+          282.2079315185547,
+          374.7223815917969
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.34970059990882874,
+        "bbox": [
+          246.2025146484375,
+          146.54523086547852,
+          277.91845703125,
+          214.6355972290039
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.2782391905784607,
+        "bbox": [
+          128.57997512817383,
+          97.05044174194336,
+          165.81914901733398,
+          156.34236907958984
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041747,
+      "nanosec": 426522514
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 467.9,
+    "frame_age_ms": 619.0,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.205,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.3407600224018097,
+        "bbox": [
+          249.0621566772461,
+          272.74986267089844,
+          283.89918518066406,
+          375.2204284667969
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3258334696292877,
+        "bbox": [
+          144.57009506225586,
+          158.71618270874023,
+          164.94536972045898,
+          267.18365478515625
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.32091814279556274,
+        "bbox": [
+          295.58103942871094,
+          114.72010803222656,
+          362.0917053222656,
+          204.3285675048828
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.30307090282440186,
+        "bbox": [
+          128.5241817831993,
+          96.97396093606949,
+          164.93735885620117,
+          156.92423629760742
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041747,
+      "nanosec": 926449053
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 463.6,
+    "frame_age_ms": 613.6,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.568,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.5662869811058044,
+        "bbox": [
+          144.31736373901367,
+          159.2590560913086,
+          164.97549057006836,
+          267.0413818359375
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.4169190526008606,
+        "bbox": [
+          248.96341705322266,
+          275.0930480957031,
+          287.6730651855469,
+          376.0091857910156
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.37585437297821045,
+        "bbox": [
+          246.2626190185547,
+          146.39555740356445,
+          277.96942138671875,
+          215.08970642089844
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3310352861881256,
+        "bbox": [
+          128.53436356782913,
+          97.12343215942383,
+          164.01783752441406,
+          156.65330505371094
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.29765796661376953,
+        "bbox": [
+          295.24354553222656,
+          114.12183380126953,
+          362.8146209716797,
+          204.4065704345703
+        ]
+      },
+      {
+        "label": "toothbrush",
+        "confidence": 0.2873016893863678,
+        "bbox": [
+          223.04510498046875,
+          170.453125,
+          241.88465118408203,
+          223.1276397705078
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041748,
+      "nanosec": 426409063
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 469.5,
+    "frame_age_ms": 613.1,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.32,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.4536934494972229,
+        "bbox": [
+          249.14043426513672,
+          276.9192352294922,
+          286.70652770996094,
+          376.15032958984375
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.4225475788116455,
+        "bbox": [
+          128.52650606632233,
+          97.09195411205292,
+          164.7309799194336,
+          157.56627655029297
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3410608768463135,
+        "bbox": [
+          246.33458709716797,
+          146.59342575073242,
+          277.8957061767578,
+          215.35881805419922
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3193829655647278,
+        "bbox": [
+          144.02139282226562,
+          159.97363662719727,
+          164.74711227416992,
+          267.10894775390625
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041748,
+      "nanosec": 826388597
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 484.0,
+    "frame_age_ms": 727.7,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.942,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.3818899691104889,
+        "bbox": [
+          248.78155517578125,
+          273.44483947753906,
+          283.54315185546875,
+          375.446533203125
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.3711250424385071,
+        "bbox": [
+          144.10011672973633,
+          158.84601593017578,
+          164.81357192993164,
+          266.82447814941406
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3226466476917267,
+        "bbox": [
+          128.551355779171,
+          97.07843863964081,
+          165.11302947998047,
+          157.74585723876953
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.3043840527534485,
+        "bbox": [
+          246.36214447021484,
+          146.57711029052734,
+          278.0743408203125,
+          214.92644500732422
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041749,
+      "nanosec": 326315511
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 461.7,
+    "frame_age_ms": 720.5,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.958,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "remote",
+        "confidence": 0.36991748213768005,
+        "bbox": [
+          246.1556167602539,
+          146.39938735961914,
+          277.94134521484375,
+          215.12699127197266
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.34288284182548523,
+        "bbox": [
+          144.21594429016113,
+          159.65631484985352,
+          164.88978576660156,
+          266.9477844238281
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.31861186027526855,
+        "bbox": [
+          128.50706028938293,
+          97.00820624828339,
+          165.88285064697266,
+          156.5926971435547
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.3097061216831207,
+        "bbox": [
+          249.16345977783203,
+          276.1348876953125,
+          284.43080139160156,
+          375.36236572265625
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041749,
+      "nanosec": 926246789
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 458.2,
+    "frame_age_ms": 610.6,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.72,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "refrigerator",
+        "confidence": 0.4786902070045471,
+        "bbox": [
+          144.23456382751465,
+          160.6819076538086,
+          164.85039520263672,
+          266.8762969970703
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.45930609107017517,
+        "bbox": [
+          248.83870697021484,
+          277.8753356933594,
+          282.75775146484375,
+          373.6080322265625
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3193668723106384,
+        "bbox": [
+          128.56275177001953,
+          97.04617309570312,
+          165.44282150268555,
+          156.52005767822266
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041750,
+      "nanosec": 426206097
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 475.6,
+    "frame_age_ms": 617.2,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.016,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "remote",
+        "confidence": 0.41284266114234924,
+        "bbox": [
+          246.22178649902344,
+          146.54259872436523,
+          278.0685272216797,
+          214.37911987304688
+        ]
+      },
+      {
+        "label": "bottle",
+        "confidence": 0.393263041973114,
+        "bbox": [
+          249.2039031982422,
+          266.0644073486328,
+          289.0757141113281,
+          379.4331359863281
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3464973568916321,
+        "bbox": [
+          128.54992294311523,
+          97.07972264289856,
+          165.27207946777344,
+          156.97502899169922
+        ]
+      },
+      {
+        "label": "cup",
+        "confidence": 0.3274187445640564,
+        "bbox": [
+          295.6298065185547,
+          115.00127601623535,
+          362.7450714111328,
+          205.14246368408203
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.30443495512008667,
+        "bbox": [
+          144.86381149291992,
+          160.59322357177734,
+          164.89121627807617,
+          267.69464111328125
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041750,
+      "nanosec": 926132521
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 486.3,
+    "frame_age_ms": 634.8,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 379.389,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  },
+  {
+    "status": "ok",
+    "detections": [
+      {
+        "label": "bottle",
+        "confidence": 0.5338002443313599,
+        "bbox": [
+          248.93924713134766,
+          278.3685607910156,
+          283.11219787597656,
+          374.97088623046875
+        ]
+      },
+      {
+        "label": "refrigerator",
+        "confidence": 0.40979525446891785,
+        "bbox": [
+          144.1483039855957,
+          161.49412536621094,
+          164.96616744995117,
+          267.59571838378906
+        ]
+      },
+      {
+        "label": "person",
+        "confidence": 0.3432596027851105,
+        "bbox": [
+          128.55578577518463,
+          97.14198541641235,
+          165.5779266357422,
+          157.14217376708984
+        ]
+      },
+      {
+        "label": "remote",
+        "confidence": 0.290482759475708,
+        "bbox": [
+          246.2682647705078,
+          146.36699676513672,
+          277.6410217285156,
+          214.57162475585938
+        ]
+      }
+    ],
+    "source_stamp": {
+      "sec": 1797041751,
+      "nanosec": 426102745
+    },
+    "source_frame_id": "oakd_rgb_camera_optical_frame",
+    "image_width": 640,
+    "image_height": 480,
+    "round_trip_ms": 459.1,
+    "frame_age_ms": 624.2,
+    "source_roi_xywh": [
+      128,
+      96,
+      384,
+      384
+    ],
+    "latency_ms": 378.995,
+    "backend": "onnxruntime-cpu",
+    "model": "course.yolo26n"
+  }
+]

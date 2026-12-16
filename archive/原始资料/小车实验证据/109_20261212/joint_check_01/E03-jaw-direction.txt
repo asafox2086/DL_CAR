@@ -1,0 +1,7 @@
+2026-12-12T07:12:10.778238+00:00 e4:5f:01:cf:19:d6 usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+Traceback (most recent call last):
+  File "<stdin>", line 57, in <module>
+  File "<stdin>", line 40, in stable
+  File "<stdin>", line 35, in sample
+  File "<stdin>", line 6, in require
+RuntimeError: supply

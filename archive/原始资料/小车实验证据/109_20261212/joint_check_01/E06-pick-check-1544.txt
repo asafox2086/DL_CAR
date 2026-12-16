@@ -1,0 +1,1 @@
+【停止】 {"reason": "本车没有 bottle_pick_profile.json。请现场示教并验收本车路径。"}

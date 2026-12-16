@@ -1,0 +1,12 @@
+﻿第 3 组小车实验交接
+版本 a52017c166c0d74f03fdaeac902fb5d1648b29b8
+仅供获授权组员使用。此 ZIP 已将全部接入资料及实测分卷展开，含课堂原始手册、设备登记信息和原声录像。请用组内渠道传递，避免上传整个解压目录。
+
+1. 解压到本机可写的短路径。请先读 docs/README.md。原版操作手册与板卡登录说明在 .local/组内原件，查看 ubuntu 默认密码及课堂口令说明。账号设置以管理员现行分配为准。
+2. 首次密码登录只需 Windows PowerShell 和 OpenSSH 客户端。连接实验室网络，双击根目录 Login.cmd，在终端按提示输入课堂口令和验证码。退出输入 exit。
+3. 使用实验模块时，在包含 tools 文件夹的 DL_CAR 目录打开 PowerShell，准备 Python 3.12，按照指南安装依赖，再运行 python tools/prepare_team.py --check。
+4. 在 Windows 执行 .\tools\team.ps1 -Action Enroll 登记自己的公钥，按需将本机密钥载入 ssh-agent，然后用 .\tools\team.ps1 -Action Check 和 .\tools\team.ps1 -Module Group3Check 核对部署和现场状态。
+5. 抓放复现看 docs/README.md 第 3、4 节。车上当前状态优先，原始配置仅供核对。更换电脑复用车端配置。个人私钥只在本机生成，推理令牌由车端申请。
+6. 实验报告在 report/report.pdf，任务书在 docs/course，六关进度在 docs/progress.md，源程序在 code，整理后的实测记录在 data，演示片在 media，原始试验包在 .local/组内原件/实测与源码。
+
+本包已就地展开仓库 access 下七个加密文件的内容，解压后即可按说明使用。若另从 GitHub 克隆新副本，使用组内单独发放的解锁文件。

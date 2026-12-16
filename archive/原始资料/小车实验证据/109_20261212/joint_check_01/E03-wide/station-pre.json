@@ -1,0 +1,1 @@
+{"time": "2026-12-12T09:11:04.953153+00:00", "service": "active", "events": 0, "docked": false, "battery": {"percent": 16.0, "volts": 13.89}, "odom_still": true, "age_s": {"events": 0.02, "docked": 0.02, "battery": 0.04}, "rgb": 1, "scan": 1}

@@ -1,0 +1,1 @@
+{"job": "20261215T013935773450Z", "pid": 25409, "utc": "2026-12-15T01:39:37.675620+00:00", "state": "sensor_check_passed", "values": {"hazards": 0, "still": true, "lidar_points": 523, "dock": false, "rgbd": {"gap_ms": 0.056, "valid_depth": 99121, "stamp": 1797298777582711572}}, "age_s": {"hazards": 0.083, "still": 0.044, "lidar_points": 0.078, "dock": 0.093, "rgbd": 0.0}}

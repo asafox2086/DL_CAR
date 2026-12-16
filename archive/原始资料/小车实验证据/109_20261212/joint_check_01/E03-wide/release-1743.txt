@@ -1,0 +1,2 @@
+verified staged files and ROS imports ['arm_control.py', 'bottle_mission.py', 'bottle_pick.py', 'mission_arm.py', 'mission_video.py', 'run.sh']
+active 43 1a199711e23bb8106ce6a962cb72f833fdd61afb58d98cb8f7e8a5c491a1db2d original_calibration a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5 backup /home/ubuntu/tb4_start/backups/group3_1212_1743

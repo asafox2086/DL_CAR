@@ -1,0 +1,12 @@
+2026-12-12T06:51:44.015663+00:00 e4:5f:01:cf:19:d6 /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+start {"11": {"torque": 0, "error": 0, "goal": 1600, "pos": 1600, "current_ticks": 0, "voltage": 11.1, "temp": 35}, "12": {"torque": 0, "error": 0, "goal": 3225, "pos": 3225, "current_ticks": 0, "voltage": 11.1, "temp": 32}, "13": {"torque": 0, "error": 0, "goal": 672, "pos": 672, "current_ticks": 0, "voltage": 11.1, "temp": 31}, "14": {"torque": 0, "error": 0, "goal": 3154, "pos": 3154, "current_ticks": 0, "voltage": 11.1, "temp": 30}, "15": {"torque": 0, "error": 0, "goal": 4074, "pos": 4074, "current_ticks": 0, "voltage": 11.1, "temp": 32}}
+end {"11": {"torque": 0, "error": 0, "goal": 1596, "pos": 1596, "current_ticks": 0, "voltage": 11.2, "temp": 34}, "12": {"torque": 0, "error": 0, "goal": 3225, "pos": 3225, "current_ticks": 0, "voltage": 11.1, "temp": 32}, "13": {"torque": 0, "error": 0, "goal": 671, "pos": 671, "current_ticks": 0, "voltage": 11.1, "temp": 30}, "14": {"torque": 0, "error": 0, "goal": 3154, "pos": 3154, "current_ticks": 0, "voltage": 11.1, "temp": 30}, "15": {"torque": 0, "error": 0, "goal": 4073, "pos": 4073, "current_ticks": 0, "voltage": 11.1, "temp": 32}}
+Traceback (most recent call last):
+  File "<stdin>", line 63, in <module>
+  File "<stdin>", line 48, in read
+  File "<stdin>", line 16, in guard
+  File "/home/ubuntu/tb4_start/arm_control.py", line 43, in verify
+    super().verify()
+  File "/home/ubuntu/tb4_start/arm_keyboard.py", line 135, in verify
+    raise RuntimeError('底盘未确认静止，或有其他控制正在发送行驶指令')
+RuntimeError: 底盘未确认静止，或有其他控制正在发送行驶指令

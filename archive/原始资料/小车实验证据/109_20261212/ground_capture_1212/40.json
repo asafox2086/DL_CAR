@@ -1,0 +1,7 @@
+{
+  "model": "course.yolo26n",
+  "backend": "onnxruntime-cpu",
+  "latency_ms": 374.695,
+  "detections": [],
+  "capture_stamp_ns": 1797041030299898365
+}

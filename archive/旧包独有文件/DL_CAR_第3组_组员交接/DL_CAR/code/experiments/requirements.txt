@@ -1,0 +1,4 @@
+# Offline replay and simulation, Python 3.12
+numpy==2.6.0rc1
+Pillow==13.0.0
+python-fcl==0.7.0.11

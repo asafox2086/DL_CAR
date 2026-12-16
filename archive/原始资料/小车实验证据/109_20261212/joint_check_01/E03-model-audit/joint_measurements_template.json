@@ -1,0 +1,40 @@
+{
+  "source_digest": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f",
+  "mac": "e4:5f:01:cf:19:d6",
+  "serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+  "config_sha256": "a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5",
+  "reference_session": "2026-12-12T08:15:47.784570+00:00",
+  "measured_by": "",
+  "axes": {
+    "11": {
+      "joint": "omx_joint1",
+      "unit": "deg",
+      "samples": [],
+      "holdout": []
+    },
+    "12": {
+      "joint": "omx_joint2",
+      "unit": "deg",
+      "samples": [],
+      "holdout": []
+    },
+    "13": {
+      "joint": "omx_joint3",
+      "unit": "deg",
+      "samples": [],
+      "holdout": []
+    },
+    "14": {
+      "joint": "omx_joint4",
+      "unit": "deg",
+      "samples": [],
+      "holdout": []
+    },
+    "15": {
+      "joint": "omx_gripper",
+      "unit": "mm",
+      "samples": [],
+      "holdout": []
+    }
+  }
+}

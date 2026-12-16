@@ -1,0 +1,7 @@
+2026-12-12T07:16:09.492472+00:00 usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+samples 45
+{"id": 11, "voltage_min_median_max": [11.0, 11.0, 11.0], "ticks_min_max": [1474, 1474], "current_ticks": [0, 2], "max_temp": 36, "last_enabled": 1, "error_max": 0}
+{"id": 12, "voltage_min_median_max": [11.0, 11.0, 11.1], "ticks_min_max": [2226, 2226], "current_ticks": [-61, -57], "max_temp": 37, "last_enabled": 1, "error_max": 0}
+{"id": 13, "voltage_min_median_max": [10.7, 11.0, 11.0], "ticks_min_max": [1085, 1086], "current_ticks": [-27, -24], "max_temp": 34, "last_enabled": 1, "error_max": 0}
+{"id": 14, "voltage_min_median_max": [10.9, 11.0, 11.0], "ticks_min_max": [2518, 2519], "current_ticks": [-7, -4], "max_temp": 34, "last_enabled": 1, "error_max": 0}
+{"id": 15, "voltage_min_median_max": [10.9, 11.0, 11.0], "ticks_min_max": [4051, 4051], "current_ticks": [0, 0], "max_temp": 33, "last_enabled": 1, "error_max": 0}

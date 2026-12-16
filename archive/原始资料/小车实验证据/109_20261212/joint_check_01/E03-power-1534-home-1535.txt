@@ -1,0 +1,21 @@
+2026-12-12 北京时间 15:34–15:35，.109 只读复核。下列时间戳使用 UTC。
+五轴保持力均为关。50 组静态电压均在 12.3–12.4 V 范围内，未测带载压降。二次复核仍处于卸力状态。
+后续间距只表示每个关节距离登记范围的最小编码器差，与避障路径无关。未下发动作指令。
+2026-12-12T07:34:22.615913+00:00
+identity confirmed usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0 USB present True
+online [11, 12, 13, 14, 15]
+n 50 under10.8 0 under11 0 min 12.3 max 12.4
+11 V min/median/max 12.4 12.4 12.4 torque [0] err [0] last {'V': 12.4, 'torque': 0, 'err': 0, 'temp': 36, 'pos': 2317, 'cur': 0}
+12 V min/median/max 12.4 12.4 12.4 torque [0] err [0] last {'V': 12.4, 'torque': 0, 'err': 0, 'temp': 36, 'pos': 2103, 'cur': 0}
+13 V min/median/max 12.3 12.3 12.3 torque [0] err [0] last {'V': 12.3, 'torque': 0, 'err': 0, 'temp': 34, 'pos': 2334, 'cur': 0}
+14 V min/median/max 12.3 12.3 12.3 torque [0] err [0] last {'V': 12.3, 'torque': 0, 'err': 0, 'temp': 33, 'pos': 2400, 'cur': 0}
+15 V min/median/max 12.3 12.3 12.3 torque [0] err [0] last {'V': 12.3, 'torque': 0, 'err': 0, 'temp': 32, 'pos': 4051, 'cur': 0}
+
+utc 2026-12-12T07:35:05.249956+00:00 recorded_route False
+{"11": {"torque": 0, "error": 0, "goal": 2317, "pos": 2317, "current_ticks": 0, "voltage": 12.4, "temp": 36}, "12": {"torque": 0, "error": 0, "goal": 2103, "pos": 2103, "current_ticks": 0, "voltage": 12.4, "temp": 36}, "13": {"torque": 0, "error": 0, "goal": 2335, "pos": 2335, "current_ticks": 0, "voltage": 12.3, "temp": 34}, "14": {"torque": 0, "error": 0, "goal": 2400, "pos": 2400, "current_ticks": 0, "voltage": 12.3, "temp": 33}, "15": {"torque": 0, "error": 0, "goal": 4050, "pos": 4050, "current_ticks": 0, "voltage": 12.3, "temp": 32}}
+11 gap degrees 80.68
+12 gap degrees 16.7
+13 gap degrees 34.54
+14 gap degrees 44.21
+saved route: 当前位置不在本车实测归位起点内，请查看本车归位记录
+planning: 尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度

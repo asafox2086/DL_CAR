@@ -1,0 +1,322 @@
+% !TeX program = xelatex
+% 第 3 组阶段实验报告。正文和图表均可编辑。将整个源文件夹作为一个项目编译。
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\fi
+\usepackage{graphicx,booktabs,tabularx,array,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={校园垃圾捡拾机器人阶段实验报告},pdfauthor={第3组},
+ pdfsubject={深度学习与强化学习课程实践，2026年12月12日}}
+\definecolor{ink}{HTML}{192F40}
+\definecolor{navy}{HTML}{163E53}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{muted}{HTML}{496275}
+\definecolor{fog}{HTML}{F0F5F7}
+\definecolor{line}{HTML}{CBD8DF}
+\definecolor{amber}{HTML}{985408}
+\definecolor{tint}{HTML}{E4F3EF}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\bfseries\small\color{navy}深度学习与强化学习\qquad 机器人实践}
+\fancyhead[R]{\sffamily\small\color{muted}第 3 组\qquad 2026 年 12 月 12 日}
+\fancyfoot[L]{\sffamily\small\color{muted}TurtleBot 4\qquad 校园垃圾捡拾机器人}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}阶段实验报告\quad\thepage\enspace/\enspace\pageref{lastpage}}
+\newcommand{\topic}[3]{\pdfbookmark[1]{#2}{p#1}%
+  {\sffamily\bfseries\color{teal}\fontsize{10.5}{15}\selectfont #1\quad #3\par}
+  \vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{21}{27}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{navy}\fontsize{13.3}{18}\selectfont #1\par}\nopagebreak}
+\newcommand{\boldx}[1]{\leavevmode{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\tagx}[1]{\leavevmode{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\done}{\tagx{已完成}}
+\newcommand{\partdone}{\leavevmode{\sffamily\bfseries\color{amber}部分完成}}
+\newcommand{\again}{\leavevmode{\sffamily\bfseries\color{amber}待复测}}
+\newcommand{\todo}{\leavevmode{\sffamily\bfseries\color{muted}待做}}
+\newcommand{\headx}[1]{\leavevmode{\color{white}\sffamily\bfseries #1}}
+\newcommand{\code}[1]{{\ttfamily\small\detokenize{#1}}}
+\newcommand{\note}[1]{\par{\color{muted}\fontsize{9.6}{14.3}\selectfont #1\par}}
+\newcommand{\origin}[1]{\par\vfill{\fontsize{9.5}{14.2}\selectfont\color{muted}\tagx{记录依据}\quad #1\par}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\starttable}[1][1.40]{\par\begingroup\fontsize{10.5}{14.5}\selectfont
+  \renewcommand{\arraystretch}{#1}\rowcolors{2}{fog}{white}\arrayrulecolor{line}}
+\newcommand{\stoptable}{\par\endgroup}
+\newcommand{\figurecap}[1]{\par{\fontsize{9.5}{14}\selectfont\color{muted}#1\par}}
+\linespread{1.0}
+\begin{document}
+\linespread{1.0}\color{ink}\fontsize{11.3}{18.3}\selectfont
+\raggedbottom
+
+% -------------------- 第 1 页 --------------------
+\topic{01}{校园垃圾捡拾机器人阶段实验报告}{项目目标与进度}
+实验目标是让 TurtleBot 4 自主识别、接近并捡起空瓶，运送到投放区后恢复巡航。
+\par
+\boldx{阶段结论}\quad 第 1、2、4、5 关已完成。第 3 关已验证五轴通信，完成肘部、手腕与夹爪的空载测试，自动归位待复测，抓取示教待做。第 6 关已完成停车定位和雷达复核，四项联合实验待做。
+
+\sub{六个关口的 15 个任务点}
+\starttable[1.58]
+\begin{tabularx}{\linewidth}{L{11mm}L{43mm}rL{17mm}Y}
+\rowcolor{navy}\headx{关口}&\headx{任务点}&\headx{分值}&\headx{进度}&\headx{实测结果或待验证内容}\\
+\tagx{E01}&设备地址与 SSH 登录&2&\done&已核实本组小车及 Atlas 身份\\
+\tagx{E01}&工具包与环境自检&3&\done&车载服务正常，43 个文件校验一致\\
+\tagx{E02}&底盘检查与键盘控制&3&\done&三段直行共 13.78 cm，左转 $13.34^\circ$\\
+\tagx{E02}&实时传感器数据&2&\done&相机、雷达和里程计持续更新\\
+\tagx{E03}&机械臂通信&2&\done&11 至 15 号舵机均有反馈\\
+\tagx{E03}&初始位、点动及示教检查&3&\partdone&肘部最大偏转 $16.26^\circ$，归位待复测\\
+\tagx{E04}&启动 SLAM 并基本建图&3&\done&同一场地的空闲栅格增加 2,423 个\\
+\tagx{E04}&保存地图&2&\done&已保存 PGM 地图和 YAML 参数\\
+\tagx{E05}&实时推理与瓶子识别&4&\done&录像对应的 45 帧均检出瓶子\\
+\tagx{E05}&近距深度核验&3&\done&首轮 14 帧中有 13 帧匹配深度图\\
+\tagx{E05}&三维定位&3&\done&一次停车复测的三帧偏差为 2.5 mm\\
+\tagx{E06}&巡航识别及自主接近&3&\todo&巡航中锁定空瓶并自主停车\\
+\tagx{E06}&抓取&3&\todo&夹住空瓶并抬离支撑面\\
+\tagx{E06}&运输投放&3&\todo&持瓶行驶至投放区并松爪\\
+\tagx{E06}&恢复巡航&1&\todo&投放后继续巡航并搜索下一目标\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\note{分值取自修订版任务书第四节，合计 40 分。按任务点统计，10 项已完成，1 项部分完成，4 项待做。}
+\sub{下一次实验的分工建议}
+建议分两组并行准备。一组复查底座回位误差，核验归位路径并完成夹爪示教。另一组复查地图起点，标记巡航与投放区域。具体待办和成员自评表见第 7 页。
+\origin{《深度学习与强化学习 机器人实践结课任务书（修订）》第四、七节。E01 至 E06 为实验记录编号。}
+
+% -------------------- 第 2 页 --------------------
+\newpage
+\topic{02}{实验平台与系统架构}{新知识学习与工作原理}
+\sub{设备与运行环境}
+\starttable[1.32]
+\begin{tabularx}{\linewidth}{L{29mm}Y}
+\rowcolor{navy}\headx{模块}&\headx{本组配置及用途}\\
+\tagx{小车与底盘}&TurtleBot 4 配备 Create 3 底盘，小车地址为 \code{192.168.1.109}。车载系统使用 ROS~2~Humble，通信域为 96。\\
+\tagx{感知设备}&OAK-D 相机记录彩色和深度图像，雷达测距，里程计记录底盘运动。\\
+\tagx{端侧推理}&小车通过 SSH 直连本组 Atlas（\code{10.254.30.107}）。推理板使用 AscendCL 运行 YOLOv5s-COCO，返回检测框、类别、置信度和耗时。\\
+\tagx{机械臂}&五个舵机独立于底盘供电，FTDI 转接板序列号为 \code{AL02B9AW}。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+
+\sub{图 1\quad 感知、定位与控制数据流}
+{\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+ bx/.style={rectangle,fill=fog,minimum height=10mm,text width=44mm,align=center,inner sep=1.2mm,font=\sffamily\small,text=navy},
+ destbox/.style={bx,fill=tint,text=teal,font=\sffamily\small\bfseries},
+ flow/.style={-{Stealth[length=2mm]},line width=.75pt,color=teal}]
+\node[bx] (a) at (0,0) {OAK-D 彩色图像};
+\node[bx] (b) at (59,0) {Atlas 目标检测};
+\node[destbox] (c) at (118,0) {瓶子检测框与时间戳};
+\node[bx] (d) at (0,-15) {深度图与相机内参};
+\node[bx] (e) at (59,-15) {帧配对与坐标变换};
+\node[destbox] (f) at (118,-15) {底盘坐标系中的瓶身点};
+\node[bx] (g) at (0,-30) {激光雷达与里程计};
+\node[bx] (h) at (59,-30) {SLAM 建图与定位};
+\node[destbox] (i) at (118,-30) {地图与起点检查结果};
+\node[bx] (j) at (0,-45) {关节目标位置};
+\node[bx] (k) at (59,-45) {机械臂执行与采样};
+\node[destbox] (l) at (118,-45) {位置、电流与回位误差};
+\foreach \aa/\bb in {a/b,b/c,d/e,e/f,g/h,h/i,j/k,k/l}{\draw[flow] (\aa.east)--(\bb.west);}
+\draw[flow] (c.south) -- ++(0,-2.5) -| (e.north);
+\end{tikzpicture}
+\par}
+\sub{从彩色图像到三维位置}
+相机节点向 \code{/oakd/rgb/preview/image_raw} 发布图像。车端的 \code{atlas_bridge.py} 订阅图像并压缩为 JPEG，发送给 Atlas。推理结果带有原图时间戳，车端再通过 \code{/atlas/yolo/detections} 发布，供定位程序匹配同一时刻的深度图。
+\par
+\code{bottle_localize.py} 从检测框内采样，去除空值及背景点。若归一化像素坐标为 $(u,v)$，深度为 $Z$，对应的相机坐标为 $(uZ,vZ,Z)$。程序利用 ROS 2 的坐标变换（TF）将点转换到底盘坐标系 \code{base_link}，再比较连续三帧的位置。
+\sub{从定位结果到动作反馈}
+导航需要把机器人位置、目标位置和投放区域统一到地图坐标系。抓取则需要把瓶身位置与机械臂能到达的姿态对应起来。示教时记录实际开合位置及各个关键姿态，后续才能复查每个关节的实际位置与目标位置之差。
+\origin{本组 \code{identity.json}、\code{arm_config.json} 及工具包中的 \code{atlas_bridge.py}、\code{bottle_localize.py}、\code{mission_plan.py} 和 \code{bottle_pick.py}。}
+
+% -------------------- 第 3 页 --------------------
+\newpage
+\topic{03}{底盘运动与局部建图}{实机结果\qquad E01、E02、E04}
+\sub{连接与传感器自检}
+本组通过无线网络登录小车，核对主机地址、无线网卡标识和 ROS 2 通信域。运行 \code{doctor} 时，车载服务处于 \code{active} 状态。软件复核时，43 个部署文件的校验值与清单一致，138 项离线测试通过。
+\par
+在 10 秒采样窗口中，记录到 \boldx{98 条雷达消息、260 条里程计消息和 100 帧彩色图像}。底盘静止时速度读数为零，三类消息的时间戳持续更新。
+
+\sub{地面键控实验}
+先用 \code{keyboard-check} 核对离座状态、车轮和危险事件。每段动作以首末里程计位置计算平面位移，以航向角变化计算转角。左转记为正值。
+\starttable[1.39]
+\begin{tabularx}{\linewidth}{L{30mm}R{22mm}R{23mm}Y}
+\rowcolor{navy}\headx{按键与动作}&\headx{位移（cm）}&\headx{转角（度）}&\headx{停止原因}\\
+\tagx{W 直行 1}&3.90&$+0.39$&危险状态消息更新中断，触发停车\\
+\tagx{W 直行 2}&6.28&$-0.22$&危险状态消息更新中断，触发停车\\
+\tagx{A 左转}&0.21&$+13.34$&空格停车，按 Q 退出\\
+\tagx{W 直行 3}&3.60&$+0.47$&空格停车，按 Q 退出\\
+\bottomrule
+\end{tabularx}
+\stoptable
+三段直行合计 \boldx{13.78 cm}。前两段因状态消息中断停车，复查后继续实验。四段动作结束时，里程计报告的线速度和角速度均为零。
+
+\sub{同一场地的两次地图记录}
+SLAM 根据激光扫描 \code{/scan} 和里程计 \code{/odom} 更新位姿与栅格地图。两次均通过 \code{save-map} 保存 PGM 灰度图和 YAML 参数，每格边长 5 cm。
+\par\smallskip
+\noindent\includegraphics[width=.485\linewidth,height=46mm]{map_before.png}\hfill
+\includegraphics[width=.485\linewidth,height=46mm]{map_after.png}
+\figurecap{图 2\quad 左图为首次直行前的地图（$302\times172$ 格），右图为前两段直行后的地图（$303\times176$ 格）。黑色表示占用，白色表示空闲，灰色表示未知。}
+前两段累计前进 10.18 cm，空闲格从 11,981 个增至 14,404 个。两张地图记录了小车移动时对周围可通行区域的观测变化。联合任务起点的检查结果见第 6 页。
+\origin{E01 自检记录 \code{20261212_015935.json}，E02 运动摘要 \code{movement-summary.json}，E04 地图目录 \code{20261212_102231} 和 \code{20261212_102501}。}
+
+% -------------------- 第 4 页 --------------------
+\newpage
+\topic{04}{机械臂通信、点动与归位}{实机结果\qquad E03}
+\code{ArmCheck} 通过 FTDI 读取 11 至 15 号舵机的位置、电流、电压及硬件错误码。13 号肘关节连续键控期间共采集 253 帧，五轴电压为 12.0 至 12.4 V，硬件错误码均为零。
+
+\sub{初始姿态与归位记录}
+\starttable[1.39]
+\begin{tabularx}{\linewidth}{Yrrrrr}
+\rowcolor{navy}\headx{编码器读数（刻度）}&\headx{11 底座}&\headx{12 肩部}&\headx{13 肘部}&\headx{14 手腕}&\headx{15 夹爪}\\
+\tagx{登记初始位}&3266&2322&1907&2936&$-211$\\
+\tagx{首次标定回程}&3265&2320&1906&2936&$-211$\\
+\tagx{本次归位检查起点}&2981&2064&2297&2646&4050\\
+\bottomrule
+\end{tabularx}
+\stoptable
+首次标定的最大回程误差为 2 刻度。夹爪采用多圈计数，按同一上电周期比较回程误差。\par
+\again{}\quad 本次起始姿态超出登记范围。\code{ArmHome} 在检查安装标定和碰撞模型时停止，待核验路径后重新测试五轴归位。
+
+\sub{13 号肘关节连续键控}
+{\centering
+\begin{tikzpicture}[x=6.42mm,y=2.10mm,every node/.style={font=\sffamily\footnotesize,text=muted}]
+\foreach \val in {0,5,10,15,20}{
+  \draw[line,thin] (0,\val)--(23,\val);
+  \node[left] at (0,\val) {\val};
+}
+\foreach \ttick in {0,4,8,12,16,20}{
+  \draw[muted] (\ttick,0)--(\ttick,-.5);
+  \node[below] at (\ttick,-.5){\ttick};
+}
+\node[anchor=west] at (-.65,22.3){相对起点的偏转角（度）};
+\node[anchor=east] at (23,-2.1){时间（秒）};
+\draw[navy,line width=1.25pt,line join=round] plot file {figures/elbow.dat};
+\fill[amber] (5.8452,16.2598) circle (2pt);
+\node[above,text=amber,font=\sffamily\bfseries\small] at (5.8452,16.5){最大 $16.26^\circ$};
+\fill[teal] (22.8394,15.9082) circle (2pt);
+\node[above left,text=teal,font=\sffamily\bfseries\small] at (23,16){稳定 $15.91^\circ$};
+\end{tikzpicture}\par}
+\figurecap{图 3\quad 关节读数从 2281 降至 2096 刻度，停稳后为 2100 刻度。每圈 4096 刻度。\\稳定偏转角为 $(2281-2100)\times360^\circ/4096=15.91^\circ$。}
+\sub{点动结果与抓取准备}
+\starttable[1.41]
+\begin{tabularx}{\linewidth}{L{33mm}L{18mm}Y}
+\rowcolor{navy}\headx{项目}&\headx{进度}&\headx{观察结果或待做内容}\\
+\tagx{11 号底座点动}&\again&两次位置误差为 7、6 刻度，均超过 4 刻度判据。\\
+\tagx{14 号手腕往返}&\done&从 2645 到 2655，返回 2646，回位误差 1 刻度。\\
+\tagx{15 号空爪往返}&\done&从 4050 到 4070，返回 4050，回位误差 0 刻度。\\
+\tagx{归位路径核验}&\todo&核验本车安装位置、碰撞模型及回到初始位的路径。\\
+\tagx{夹爪开闭标定}&\todo&记录能容纳瓶身的开位及空爪闭位。\\
+\tagx{实物抓取示教}&\todo&记录悬停、下探和回抬姿态，验证试夹、抬升与放回。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\origin{E03 的 \code{arm_config.json}、\code{E03-ArmHome-1603.txt} 和桌面点动记录。\\图 3 数据取自 \code{arm_trace_20261212T090700729827Z.json}。}
+
+% -------------------- 第 5 页 --------------------
+\newpage
+\topic{05}{实时识别与瓶身三维定位}{实机结果\qquad E05}
+\sub{实时检测与近距深度核验}
+首轮 Atlas 在 14 帧中均检出瓶子。置信度中位数为 \boldx{85.2\%}，推理耗时中位数为 \boldx{23.2 ms}。另录制约 11.6 秒视频，45 个推理源帧均检出瓶子。
+\par\smallskip
+\includegraphics[width=.488\linewidth]{rgb_1.jpg}\hfill
+\includegraphics[width=.488\linewidth]{rgb_2.jpg}
+\figurecap{图 4\quad 第 1 轮与第 2 轮车载相机原始画面。调整瓶子位置后，瓶身在画面中的横向位置发生变化。}
+首轮有 13 帧完成深度配对并形成瓶身点簇。程序在每帧瓶身区域采样 247 个位置，有效深度点的中位数为 229。定位确认帧经聚类后保留 169 个点，彩色帧与深度帧相差 0.1 ms。
+\sub{瓶身位置与复测结果}
+位置取自底盘坐标系中的可见瓶身表面。$X$ 轴向前，$Y$ 轴向左，$Z$ 轴向上。连续三帧按各轴取中位数，再计算各帧到这一点的最大距离，用于衡量短时波动。
+\starttable[1.49]
+\begin{tabularx}{\linewidth}{YrrrrL{21mm}}
+\rowcolor{navy}\headx{样本}&\headx{$X$（cm）}&\headx{$Y$（cm）}&\headx{$Z$（cm）}&\headx{偏差（mm）}&\headx{示教范围}\\
+\tagx{第 1 轮}&35.29&2.80&10.17&6.3&超出\\
+\tagx{第 2 轮}&33.19&$-0.97$&11.68&0.7&超出\\
+\tagx{白标高瓶停车复核}&32.79&0.41&12.35&4.0&超出\\
+\tagx{白标高瓶原位复测}&32.39&0.12&12.42&2.5&\tagx{进入}\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\note{示教范围为前向 27.5 至 32.5 cm，左右偏移不超过 7.5 cm。偏差反映三帧间的波动。}
+\sub{停车状态下的雷达交叉验证}
+第 2 轮雷达角度覆盖不足。换用白标高瓶后，两次复核均通过。原位复测的三帧分别命中 6、4、5 点，覆盖 4 个角度区间。
+\par
+两次前向读数仅差 4 mm，分处距离上限两侧。抓取前需重新定位。
+\origin{E05 的 \code{E05_table_run1}、\code{E05_table_run2} 和 \code{E05_table_video/bottle_live.mp4}，以及 E06 的 \code{E06-static-table-3.txt} 与 \code{E06-static-table-3b.txt}。}
+
+% -------------------- 第 6 页 --------------------
+\newpage
+\topic{06}{联合预检与问题分析}{系统联合验证\qquad E06}
+\sub{联合预检与起点检查}
+\code{MissionCheck} 读取实时地图，确认小车已离开充电座，底盘处于静止状态。随后，程序在读取本车抓取示教文件时停止。日志显示缺少 \code{bottle_pick_profile.json}。下一步需要完成机械臂归位核验、夹爪标定和实物抓取示教。
+\par
+另一次起点检查统计了车体中心半径 0.26 m 内的 89 个栅格。前 6 帧每帧有 11 个未知格，后 3 帧每帧有 9 个未知格。两批样本的占用格均为零。程序要求检查范围内所有格子均为空闲，因此 9 帧都返回 \code{safe=false}。
+
+\sub{问题、处理方法与复测结果}
+\starttable[1.42]
+\begin{tabularx}{\linewidth}{L{30mm}L{54mm}Y}
+\rowcolor{navy}\headx{实验现象}&\headx{定位与处理}&\headx{结果及判断}\\
+\tagx{透明瓶深度稀疏}&将标签朝向相机，比较调整前后每帧有效深度点数。&有效点中位数从 13 增至 235。两批样本分别有 40 帧和 5 帧，遮挡也有变化。\\
+\tagx{彩色与深度不同步}&将自检改为在 12 秒内等候新鲜帧配对，沿用 60 ms 判据。&原始帧差为 699.84 ms。在座和离座各复测一次，帧差均为 0.07 ms。\\
+\tagx{空载点动中止}&13 号舵机电压曾降至 10.7 V，触发 10.8 V 低压保护。检查独立供电后复测。&手腕、夹爪往返期间最低电压分别为 12.3 V 和 12.2 V，回位误差分别为 1 和 0 刻度。\\
+\tagx{自动归位中止}&对照初始姿态和实时编码器读数，查阅归位规划与安装模型记录。&\again{}。本车安装标定与完整碰撞模型待补，需核验从实际姿态到初始位的路径。\\
+\tagx{起点与联合预检}&复查地图未知格及本车示教、区域和运输配置。&\again{}。起点附近仍有未知格，抓取路径文件待生成。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+
+\sub{第 6 关正式实验与验收记录}
+\starttable[1.39]
+\begin{tabularx}{\linewidth}{L{36mm}L{16mm}Y}
+\rowcolor{navy}\headx{任务}&\headx{进度}&\headx{验收时应保留的证据}\\
+\tagx{巡航识别及接近}&\todo&巡航识别记录、接近轨迹和自主停车后的目标位置。\\
+\tagx{抓取}&\todo&夹爪闭合、空瓶离开支撑面的连续画面及关节记录。\\
+\tagx{运输投放}&\todo&持瓶行驶轨迹、投放区域和松爪后瓶子落点的视频。\\
+\tagx{恢复巡航}&\todo&投放完成后恢复巡航的状态记录和行驶画面。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\sub{联合实验的记录方式}
+试运行和正式运行各保留一份带时间戳的任务记录。录像从小车开始巡航时录起，覆盖抓取、投放和恢复巡航。组员按时间戳将视频中的动作与任务状态逐一对应。\par
+\origin{联合预检日志 \code{E06-mission-check-live.txt} 及配置核查记录 \code{E03-wide/ready-1743.json}。\\两轮起点检查数据分别保存在 \code{live_grid_06} 和 \code{live_grid_06_second}。}
+
+% -------------------- 第 7 页 --------------------
+\newpage
+\topic{07}{阶段总结与组内待办}{后续实验、分工与自评}
+本组通过里程计验证了底盘直行与转向，通过编码器测得肘关节稳定偏转 $15.91^\circ$，并用彩色图像、深度图和雷达复核瓶身位置。下一阶段的重点是把这些独立结果连起来，验证小车能否自主捡起空瓶、送到指定区域并恢复巡航。
+
+\sub{后续实验与材料分工建议}
+\starttable[1.42]
+\begin{tabularx}{\linewidth}{L{30mm}L{18mm}Y}
+\rowcolor{navy}\headx{工作内容}&\headx{进度}&\headx{下一步与对应材料}\\
+\tagx{底座点动与归位}&\again&复查 11 号位置误差。完成归位路径核验后，记录五轴回位结果。\\
+\tagx{抓取与收臂示教}&\todo&完成夹爪开闭、试夹、回抬、收拢和投放示教，保存 \code{bottle_pick_profile.json} 和 \code{mission_arm.json}。\\
+\tagx{地图与任务区域}&\todo&补测起点附近的未知区域，划定巡航范围、投放区域并保存 \code{mission_zones.json}。\\
+\tagx{联合预检}&\again&复查起点净空、地图与上述三份配置，保存 \code{MissionCheck} 输出。\\
+\tagx{整轮实验与录像}&\todo&完成 \code{MissionTrial} 并保存验收文件 \code{mission_accepted.json}，再运行 \code{MissionRun}，整理 \code{MissionReport} 和投放视频。\\
+\tagx{报告与附件更新}&\todo&补入正式联合实验结果，核对证据编号，汇总成员分工和自评。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\sub{自主拓展（选做）}
+\todo{}\quad 可选方向包括检测阈值对照实验、检测模型替换和其他垃圾类别识别。基础流程稳定后可任选一个方向，用同一场景下的实机记录比较改动前后的检出和定位表现。
+\sub{个人贡献与自评}
+\todo{}\quad 每位成员按实际工作填写姓名、学号、负责模块、操作结果与证据编号，并独立给出百分制自评。分工可根据实际参与情况调整。
+\starttable[1.41]
+\begin{tabularx}{\linewidth}{L{31mm}L{28mm}YL{20mm}}
+\rowcolor{navy}\headx{姓名与学号}&\headx{负责模块}&\headx{具体贡献、学习记录及证据编号}&\headx{自评 / 100}\\
+% 组员可在下列空白单元格直接填写。如需增加成员，复制表格中的一行即可。
+\rule{0pt}{6.2mm}&&&\\
+\rule{0pt}{6.2mm}&&&\\
+\rule{0pt}{6.2mm}&&&\\
+\rule{0pt}{6.2mm}&&&\\
+\bottomrule
+\end{tabularx}
+\stoptable
+\sub{报告与附件索引}
+实测材料归档于“小车实验证据”下的 \code{109_20261212} 目录。底盘与地图记录见 E02、E04，机械臂、识别与联合预检记录主要位于 \code{joint_check_01} 子目录。各页末列出对应文件，便于按任务点核查。
+\origin{《新车从零完整操作手册》第 15 至 21 章，修订版任务书第五至七节。课程报告提交截止日期为 2027 年 1 月 8 日，实机验收时间按课程组安排。}
+\label{lastpage}
+\end{document}

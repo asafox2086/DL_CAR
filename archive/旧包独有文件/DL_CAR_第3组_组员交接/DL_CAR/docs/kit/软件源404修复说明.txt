@@ -1,0 +1,21 @@
+软件源 404 修复说明 · 2026 年 11 月 24 日原包记录
+
+当时 ROS 签名密钥过期，索引更新失败后继续使用 2024 年的缓存。旧安装包已从源中移除，下载时返回 404。样车恢复 ROS 软件源后完成了工具依赖安装和车端准备，Ubuntu 自动更新计时器也已恢复。
+
+同类故障的处理方法
+
+在已配置的本机 .local/turtlebot 工具目录打开 PowerShell。先核对报错是否与上述原因一致。以下维护脚本会修改小车的软件源和安装状态，由负责该车的人员执行。
+
+  .\修复ROS安装源.ps1 -RobotAddress $env:TB4_ROBOT_IP
+
+修复成功后再安装依赖并部署
+
+  .\部署到小车.ps1 -RobotAddress $env:TB4_ROBOT_IP -Install
+
+若显示 Waiting for cache lock，说明软件包管理器正由其他进程使用。连续超时时可在小车 SSH 会话中查看锁持有者和系统更新状态。
+
+  sudo lslocks -o PID,COMMAND,MODE,PATH
+  systemctl status apt-daily.service apt-daily-upgrade.service --no-pager
+
+保留锁文件，等待软件包安装完成。再执行 bash ~/tb4_start/run.sh doctor 查看车端环境。
+原包安装器在索引更新失败时停止，保留 Ubuntu 软件源，以官方 ros2-apt-source 签名及 ROS 稳定源验证包来源。若问题持续，向维护人员提供已隐去设备身份和认证信息的报错。

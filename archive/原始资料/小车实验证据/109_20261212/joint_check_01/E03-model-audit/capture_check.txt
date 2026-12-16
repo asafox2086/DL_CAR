@@ -1,0 +1,4 @@
+Package hashes verified 40 calibration a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5
+【起点】实测与登记范围 {"axes": [{"id": 11, "actual": 2981, "home": 3266, "limits": [3235, 3304], "in_range": false, "reference": "joint"}, {"id": 12, "actual": 2064, "home": 2322, "limits": [2293, 2350], "in_range": false, "reference": "joint"}, {"id": 13, "actual": 2297, "home": 1907, "limits": [1874, 1942], "in_range": false, "reference": "joint"}, {"id": 14, "actual": 2646, "home": 2936, "limits": [2903, 2974], "in_range": false, "reference": "joint"}, {"id": 15, "actual": 4050, "home": -211, "limits": [-244, -171], "in_range": false, "reference": "signed_gripper"}]}
+【路径观测】 {"file": "arm_trace_20261212T081547784570Z.json", "count": 10, "changes": 0, "review": ["outside_recorded_home", "snapshot", "stationary"]}
+Connection to 192.168.1.109 closed.

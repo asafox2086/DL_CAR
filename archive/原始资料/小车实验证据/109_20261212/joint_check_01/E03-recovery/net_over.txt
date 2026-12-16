@@ -1,0 +1,4 @@
+initial failed
+{ path=/usr/bin/timeout ; argv[]=/usr/bin/timeout 75 /bin/sh -c until /usr/sbin/ip -4 -o addr show dev wlan0 scope global | /usr/bin/grep -q " inet " && /usr/sbin/ip -4 -o addr show dev usb0 scope global | /usr/bin/grep -q " inet "; do /usr/bin/sleep 1; done ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+result active 5ea863d36b0647ce504c2b8a12716a508c974e6c4e1011c5034e6ca3b08c6c80

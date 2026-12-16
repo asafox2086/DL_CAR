@@ -1,0 +1,19 @@
+* text=auto
+*.tex text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.pdf binary
+*.pgm binary
+*.avi binary
+*.npz binary
+*.sh text eol=lf
+*.stl binary
+*.onnx binary
+*.pt binary
+/access/*.bin binary
+/tools/*.py text eol=lf
+/Login.cmd text eol=crlf

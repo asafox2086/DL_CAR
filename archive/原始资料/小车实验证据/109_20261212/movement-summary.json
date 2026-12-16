@@ -1,0 +1,42 @@
+[
+  {
+    "folder": "drive_1212_022321",
+    "cm": 3.897,
+    "degrees": 0.393,
+    "final_speeds": [
+      0.0,
+      0.0
+    ],
+    "frames": 33
+  },
+  {
+    "folder": "drive_1212_022426",
+    "cm": 6.278,
+    "degrees": -0.217,
+    "final_speeds": [
+      0.0,
+      0.0
+    ],
+    "frames": 38
+  },
+  {
+    "folder": "drive_1212_022524",
+    "cm": 0.21,
+    "degrees": 13.335,
+    "final_speeds": [
+      0.0,
+      0.0
+    ],
+    "frames": 42
+  },
+  {
+    "folder": "drive_1212_022611",
+    "cm": 3.603,
+    "degrees": 0.465,
+    "final_speeds": [
+      0.0,
+      0.0
+    ],
+    "frames": 39
+  }
+]

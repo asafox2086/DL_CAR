@@ -1,0 +1,9 @@
+{
+  "robot_address": "192.168.1.109",
+  "wlan_mac": "e4:5f:01:cf:19:d6",
+  "arm_serial": "usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0",
+  "robot_ed25519": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKbQhPMvwOBVJ7w7PeBOiNkok7cSCJ4jlOd0EaoamNJN",
+  "atlas_address": "10.254.30.107",
+  "atlas_user": "lab_c1g03",
+  "atlas_ed25519": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJbS3o1Qog4821mlG+QvpT37OBuomugLpNyCxY0jIzrq"
+}

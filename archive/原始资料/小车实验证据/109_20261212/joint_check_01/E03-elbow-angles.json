@@ -1,0 +1,119 @@
+{
+  "note": "Each trial separately, median of five samples within two ticks. Settled segments include the held interval before the controller changed to its stopping target. See CSV for raw register readings.",
+  "trials": {
+    "home_a01": [
+      {
+        "axis": 11,
+        "start": 2980,
+        "settled": 2981,
+        "sample_index": 18,
+        "delta_ticks": 1,
+        "degrees": 0.0879,
+        "at_least_30": false
+      },
+      {
+        "axis": 12,
+        "start": 2064,
+        "settled": 2065,
+        "sample_index": 31,
+        "delta_ticks": 1,
+        "degrees": 0.0879,
+        "at_least_30": false
+      },
+      {
+        "axis": 13,
+        "start": 2297,
+        "settled": 2288,
+        "sample_index": 22,
+        "delta_ticks": -9,
+        "degrees": -0.791,
+        "at_least_30": false
+      },
+      {
+        "axis": 14,
+        "start": 2646,
+        "settled": 2646,
+        "sample_index": 9,
+        "delta_ticks": 0,
+        "degrees": 0.0,
+        "at_least_30": false
+      }
+    ],
+    "home_a02b": [
+      {
+        "axis": 11,
+        "start": 2981,
+        "settled": 2980,
+        "sample_index": 12,
+        "delta_ticks": -1,
+        "degrees": -0.0879,
+        "at_least_30": false
+      },
+      {
+        "axis": 12,
+        "start": 2064,
+        "settled": 2065,
+        "sample_index": 16,
+        "delta_ticks": 1,
+        "degrees": 0.0879,
+        "at_least_30": false
+      },
+      {
+        "axis": 13,
+        "start": 2288,
+        "settled": 2281,
+        "sample_index": 22,
+        "delta_ticks": -7,
+        "degrees": -0.6152,
+        "at_least_30": false
+      },
+      {
+        "axis": 14,
+        "start": 2646,
+        "settled": 2646,
+        "sample_index": 9,
+        "delta_ticks": 0,
+        "degrees": 0.0,
+        "at_least_30": false
+      }
+    ],
+    "home_a03": [
+      {
+        "axis": 11,
+        "start": 2981,
+        "settled": 2980,
+        "sample_index": 29,
+        "delta_ticks": -1,
+        "degrees": -0.0879,
+        "at_least_30": false
+      },
+      {
+        "axis": 12,
+        "start": 2065,
+        "settled": 2064,
+        "sample_index": 9,
+        "delta_ticks": -1,
+        "degrees": -0.0879,
+        "at_least_30": false
+      },
+      {
+        "axis": 13,
+        "start": 2282,
+        "settled": 2278,
+        "sample_index": 22,
+        "delta_ticks": -4,
+        "degrees": -0.3516,
+        "at_least_30": false
+      },
+      {
+        "axis": 14,
+        "start": 2646,
+        "settled": 2646,
+        "sample_index": 9,
+        "delta_ticks": 0,
+        "degrees": 0.0,
+        "at_least_30": false
+      }
+    ]
+  }
+}

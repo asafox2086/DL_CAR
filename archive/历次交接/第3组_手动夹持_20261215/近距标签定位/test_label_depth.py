@@ -1,0 +1,38 @@
+import unittest
+from types import SimpleNamespace
+import numpy as np
+from bottle_localize import bottle_point
+
+
+class LabelDepth(unittest.TestCase):
+    def setUp(self):
+        self.cam = SimpleNamespace(width=640, height=480, header=SimpleNamespace(frame_id='rgb'),
+            distortion_model='plumb_bob', d=[0.]*5, k=[500.,0,320.,0,500.,240.,0,0,1.])
+        self.depth = np.zeros((480,640),dtype=np.float32)
+        self.box = [250,180,350,479]
+
+    def measure(self,band=True):
+        return bottle_point(self.box,self.cam,self.cam,self.depth,label_band=band)
+
+    def test_transparent_shoulder(self):
+        self.depth[240:305,:]=1.2
+        self.depth[331:339,:]=.36
+        self.assertAlmostEqual(self.measure()[0][2],.36,places=5)
+        self.assertAlmostEqual(self.measure(False)[0][2],1.2,places=5)
+
+    def test_empty_and_line(self):
+        with self.assertRaises(ValueError): self.measure()
+        self.depth[331:333,:]=.35
+        with self.assertRaises(ValueError): self.measure()
+
+    def test_mixed(self):
+        for i in range(5): self.depth[:,i::5]=.35+.22*i
+        with self.assertRaises(ValueError): self.measure()
+
+    def test_small_unchanged(self):
+        self.box=[250,180,305,330]
+        self.depth[:]=.5
+        self.assertEqual(self.measure()[1],self.measure(False)[1])
+
+if __name__=='__main__':
+    unittest.main()

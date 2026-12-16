@@ -1,0 +1,135 @@
+{
+  "scope": "Offline sensitivity; no real clearance or execution approval",
+  "inputs": [
+    {
+      "name": "combined_checked_unverified.urdf",
+      "sha256": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f"
+    },
+    {
+      "name": "arm_config.json",
+      "sha256": "a66a3b004bafcfb4898baa0aeef25c75a8179e6975fea50f091c1636450a23e5"
+    },
+    {
+      "name": "jaw_step_1626.json",
+      "sha256": "a875218fa6f79db876deb3a8a57396eb01c86b0686fb9f3169b9be52ffca188e"
+    }
+  ],
+  "hypothesis": "Model joint axes, 2048 at zero, level mount. Height relative to start. Finger slide at model zero. Other obstacles and loads excluded.",
+  "sampled_13_axis_start": 2298,
+  "tick_count_perturbation_toward_reference": 10,
+  "heights": {
+    "11": {
+      "relative_height_mm": 0.0
+    },
+    "12": {
+      "relative_height_mm": -2.568
+    },
+    "13": {
+      "relative_height_mm": 2.182
+    },
+    "14": {
+      "relative_height_mm": -0.396
+    }
+  },
+  "order_comparisons": {
+    "11-12-13-14": {
+      "low_mm": -62.323,
+      "high_mm": 12.225
+    },
+    "11-12-14-13": {
+      "low_mm": -62.323,
+      "high_mm": 1.321
+    },
+    "11-13-12-14": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "11-13-14-12": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "11-14-12-13": {
+      "low_mm": -42.469,
+      "high_mm": 1.321
+    },
+    "11-14-13-12": {
+      "low_mm": -2.628,
+      "high_mm": 78.721
+    },
+    "12-11-13-14": {
+      "low_mm": -62.323,
+      "high_mm": 12.225
+    },
+    "12-11-14-13": {
+      "low_mm": -62.323,
+      "high_mm": 1.321
+    },
+    "12-13-11-14": {
+      "low_mm": -62.323,
+      "high_mm": 12.225
+    },
+    "12-13-14-11": {
+      "low_mm": -62.323,
+      "high_mm": 12.225
+    },
+    "12-14-11-13": {
+      "low_mm": -62.323,
+      "high_mm": 1.321
+    },
+    "12-14-13-11": {
+      "low_mm": -62.323,
+      "high_mm": 1.321
+    },
+    "13-11-12-14": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "13-11-14-12": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "13-12-11-14": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "13-12-14-11": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "13-14-11-12": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "13-14-12-11": {
+      "low_mm": 0.0,
+      "high_mm": 112.651
+    },
+    "14-11-12-13": {
+      "low_mm": -42.469,
+      "high_mm": 1.321
+    },
+    "14-11-13-12": {
+      "low_mm": -2.628,
+      "high_mm": 78.721
+    },
+    "14-12-11-13": {
+      "low_mm": -42.469,
+      "high_mm": 1.321
+    },
+    "14-12-13-11": {
+      "low_mm": -42.469,
+      "high_mm": 1.321
+    },
+    "14-13-11-12": {
+      "low_mm": -2.628,
+      "high_mm": 78.721
+    },
+    "14-13-12-11": {
+      "low_mm": -2.628,
+      "high_mm": 78.721
+    }
+  },
+  "samples_per_joint": 51,
+  "samples_unique": 1583,
+  "end_change_mm": 1.321
+}

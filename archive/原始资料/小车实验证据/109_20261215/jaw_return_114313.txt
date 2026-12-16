@@ -1,0 +1,7 @@
+n, min_pos, max_pos, peak_abs_current, min_V 41 3982 3984 30 12.2 [(3983, -1, 12.3), (3982, 1, 12.3), (3982, 4, 12.3), (3982, 30, 12.3)]
+Traceback (most recent call last):
+  File "<stdin>", line 53, in <module>
+  File "<stdin>", line 44, in settle
+  File "<stdin>", line 26, in sample
+  File "<stdin>", line 5, in require
+RuntimeError: jaw resistance or drift

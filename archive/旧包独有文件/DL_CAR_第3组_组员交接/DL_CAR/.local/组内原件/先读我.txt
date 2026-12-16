@@ -1,0 +1,4 @@
+﻿第一步　连接实验室网络。查看《新车从零完整操作手册 (2)》中的 Wi-Fi、ubuntu 与默认密码，登录以管理员当前分配为准。板端请查《第3组Atlas自助推理指南》开头的课堂账号说明。
+第二步　在 DL_CAR 根目录用 PowerShell 运行 .\tools\team.ps1 -Action Login 直接登录小车。退出输入 exit。要用模块时运行 .\tools\team.ps1 -Action Enroll 登记自己的公钥，随后运行 .\tools\team.ps1 -Action Check。
+第三步　看 docs/README.md 的现场命令。只对本车使用本地生成的 .local/turtlebot。随车配置留档和原始快照仅供比对，车上当前配置优先，禁止直接覆盖或重放旧姿态。
+原始记录含课堂设备标识、口令资料和现场音视频，限获授权组员查阅。请将本目录保存在本机，避免上传解锁文件、解密副本和个人凭据。

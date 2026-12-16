@@ -1,0 +1,1022 @@
+{
+  "scope": "Unverified nominal mount, model zero=2048, 4 axes only. Finger heights relative to modeled mount plane, not measured deck. Body meshes only. No cable, workcell, load or physical clearance inference.",
+  "sha256": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f",
+  "observed": {
+    "status": "blocked",
+    "at": 1797300521.8761122,
+    "start": [
+      3075,
+      2178,
+      2144,
+      2633,
+      4031
+    ],
+    "home": [
+      3266,
+      2322,
+      1907,
+      2936,
+      -211
+    ],
+    "reason": "尚缺本车安装标定和完整碰撞模型，不能从未记录姿态规划；不会直接转向初始角度"
+  },
+  "delta_degrees": [
+    16.79,
+    12.66,
+    -20.83,
+    26.63
+  ],
+  "jaw_reference_difference_ticks": -4242,
+  "slide_trials": [
+    {
+      "slide_m": 0.0,
+      "initial": {
+        "z_mm": 13.46,
+        "contacts": [],
+        "moving_parts_min_mm": {
+          "base_link": 42.26,
+          "rplidar_link": 21.854,
+          "oakd_link": 26.732
+        }
+      },
+      "final": {
+        "z_mm": 11.708,
+        "contacts": [],
+        "moving_parts_min_mm": {
+          "base_link": 40.508,
+          "rplidar_link": 18.572,
+          "oakd_link": 23.152
+        }
+      },
+      "simultaneous": {
+        "n": 32,
+        "height_min_mm": 11.202,
+        "low_rel_start_mm": -2.258,
+        "end_rel_start_mm": -1.752,
+        "hits": 0,
+        "minimum_mm": {
+          "base_link": 40.002,
+          "rplidar_link": 18.572,
+          "oakd_link": 23.152
+        }
+      },
+      "unique_samples": 734,
+      "sequences": 24,
+      "sequences_with_model_contact": 10,
+      "lowest_delta_range_mm": [
+        -43.463,
+        -1.752
+      ],
+      "summary": [
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 7.675,
+            "oakd_link": 1.283
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 11,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 7.675,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 0.093
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 21,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 40,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 7.675,
+            "oakd_link": 1.283
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 7.675,
+            "oakd_link": 1.283
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 19.76
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 11,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 7.675,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 0.093
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 7.675,
+            "oakd_link": 1.283
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 18.572,
+            "oakd_link": 19.055
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 20.372
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.572,
+            "oakd_link": 20.372
+          }
+        }
+      ]
+    },
+    {
+      "slide_m": -0.01,
+      "initial": {
+        "z_mm": 13.46,
+        "contacts": [],
+        "moving_parts_min_mm": {
+          "base_link": 42.26,
+          "rplidar_link": 21.854,
+          "oakd_link": 26.732
+        }
+      },
+      "final": {
+        "z_mm": 11.708,
+        "contacts": [],
+        "moving_parts_min_mm": {
+          "base_link": 40.508,
+          "rplidar_link": 18.572,
+          "oakd_link": 23.152
+        }
+      },
+      "simultaneous": {
+        "n": 32,
+        "height_min_mm": 11.202,
+        "low_rel_start_mm": -2.258,
+        "end_rel_start_mm": -1.752,
+        "hits": 0,
+        "minimum_mm": {
+          "base_link": 40.002,
+          "rplidar_link": 18.572,
+          "oakd_link": 23.152
+        }
+      },
+      "unique_samples": 734,
+      "sequences": 24,
+      "sequences_with_model_contact": 8,
+      "lowest_delta_range_mm": [
+        -43.463,
+        -1.752
+      ],
+      "summary": [
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 10.607,
+            "oakd_link": 3.775
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 10.607,
+            "oakd_link": 1.552
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 2.837
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 21,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 40,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 10.607,
+            "oakd_link": 3.775
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 10.607,
+            "oakd_link": 3.775
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 10.607,
+            "oakd_link": 1.552
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 2.837
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 10.607,
+            "oakd_link": 3.775
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        }
+      ]
+    },
+    {
+      "slide_m": 0.019,
+      "initial": {
+        "z_mm": 13.46,
+        "contacts": [],
+        "moving_parts_min_mm": {
+          "base_link": 42.26,
+          "rplidar_link": 21.854,
+          "oakd_link": 26.732
+        }
+      },
+      "final": {
+        "z_mm": 11.708,
+        "contacts": [],
+        "moving_parts_min_mm": {
+          "base_link": 40.508,
+          "rplidar_link": 18.572,
+          "oakd_link": 23.152
+        }
+      },
+      "simultaneous": {
+        "n": 32,
+        "height_min_mm": 11.202,
+        "low_rel_start_mm": -2.258,
+        "end_rel_start_mm": -1.752,
+        "hits": 0,
+        "minimum_mm": {
+          "base_link": 40.002,
+          "rplidar_link": 18.572,
+          "oakd_link": 23.152
+        }
+      },
+      "unique_samples": 734,
+      "sequences": 24,
+      "sequences_with_model_contact": 13,
+      "lowest_delta_range_mm": [
+        -43.463,
+        -1.752
+      ],
+      "summary": [
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 21,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 3.602,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 16,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 3.602,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 21,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 41,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 3.602,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 3,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -29.804,
+          "low_rel_start_mm": -43.264,
+          "end_rel_start_mm": -1.752,
+          "hits": 3,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 21,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 3.602,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -30.003,
+          "low_rel_start_mm": -43.463,
+          "end_rel_start_mm": -1.752,
+          "hits": 20,
+          "minimum_mm": {
+            "base_link": 0.0,
+            "rplidar_link": 18.572,
+            "oakd_link": 16.007
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.534,
+          "low_rel_start_mm": -1.926,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.334,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.556,
+            "oakd_link": 23.147
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 11.708,
+          "low_rel_start_mm": -1.752,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 40.508,
+            "rplidar_link": 18.572,
+            "oakd_link": 23.152
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 16,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 3.602,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 1,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 3.602,
+            "oakd_link": 0.0
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": -23.396,
+          "low_rel_start_mm": -36.856,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 5.404,
+            "rplidar_link": 18.572,
+            "oakd_link": 15.261
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.556,
+            "oakd_link": 16.823
+          }
+        },
+        {
+          "n": 91,
+          "height_min_mm": 8.167,
+          "low_rel_start_mm": -5.293,
+          "end_rel_start_mm": -1.752,
+          "hits": 0,
+          "minimum_mm": {
+            "base_link": 36.967,
+            "rplidar_link": 18.572,
+            "oakd_link": 16.823
+          }
+        }
+      ]
+    }
+  ]
+}

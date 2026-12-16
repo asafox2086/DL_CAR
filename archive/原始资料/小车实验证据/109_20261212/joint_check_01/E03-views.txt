@@ -1,0 +1,29 @@
+Sat Dec 12 08:03:10 UTC 2026
+e4:5f:01:cf:19:d6
+/color/preview/image [sensor_msgs/msg/Image]
+/oakd/rgb/camera_info [sensor_msgs/msg/CameraInfo]
+/oakd/rgb/image_raw [sensor_msgs/msg/Image]
+/oakd/rgb/image_raw/compressed [sensor_msgs/msg/CompressedImage]
+/oakd/rgb/image_raw/compressedDepth [sensor_msgs/msg/CompressedImage]
+/oakd/rgb/image_raw/theora [theora_image_transport/msg/Packet]
+/oakd/rgb/preview/camera_info [sensor_msgs/msg/CameraInfo]
+/oakd/rgb/preview/image_raw [sensor_msgs/msg/Image]
+/oakd/rgb/preview/image_raw/compressed [sensor_msgs/msg/CompressedImage]
+/oakd/rgb/preview/image_raw/compressedDepth [sensor_msgs/msg/CompressedImage]
+/oakd/rgb/preview/image_raw/theora [theora_image_transport/msg/Packet]
+/oakd/stereo/camera_info [sensor_msgs/msg/CameraInfo]
+/oakd/stereo/image_raw [sensor_msgs/msg/Image]
+/oakd/stereo/image_raw/compressed [sensor_msgs/msg/CompressedImage]
+/oakd/stereo/image_raw/compressedDepth [sensor_msgs/msg/CompressedImage]
+/oakd/stereo/image_raw/theora [theora_image_transport/msg/Packet]
+/stereo/depth [sensor_msgs/msg/Image]
+【检测】等待新 RGB、深度图和两个相机内参话题。
+【收到】/oakd/rgb/preview/image_raw 640×480 oakd_rgb_camera_optical_frame
+【收到】/oakd/rgb/preview/camera_info 640×480 oakd_rgb_camera_optical_frame
+【收到】/oakd/stereo/image_raw 640×480 oakd_rgb_camera_optical_frame
+【收到】/oakd/stereo/camera_info 640×480 oakd_rgb_camera_optical_frame
+【结果】{"rgb": {"size": [640, 480], "frame": "oakd_rgb_camera_optical_frame", "encoding": "bgr8", "info_size": [640, 480], "info_frame": "oakd_rgb_camera_optical_frame", "k": [502.8919677734375, 0.0, 327.2657165527344, 0.0, 502.8919677734375, 243.27801513671875, 0.0, 0.0, 1.0], "d": [21.43104362487793, -40.38121032714844, 0.00025486733647994697, 0.0009384602308273315, 200.32537841796875, 21.4273738861084, -42.677398681640625, 204.71908569335938], "stamp_ns": 1797062599684343954}, "depth": {"size": [640, 480], "frame": "oakd_rgb_camera_optical_frame", "encoding": "16UC1", "info_size": [640, 480], "info_frame": "oakd_rgb_camera_optical_frame", "k": [502.8919677734375, 0.0, 327.2657165527344, 0.0, 502.8919677734375, 243.27801513671875, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "stamp_ns": 1797062599684259709}, "pair_difference_ms": 0.08, "valid_depth": 77438, "valid_ratio": 0.252, "depth_m_p10_p50_p90": [0.377, 2.123, 4.852]}
+【完成】诊断数据保存在 reports/arm_view_1603
+【通过】RGB 与深度有实时数据。不同尺寸或内参须先完成像素对应，再用于三维定位。
+
+full_check ('oakd_rgb_camera_optical_frame', 640, 480)

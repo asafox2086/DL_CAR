@@ -1,0 +1,9 @@
+2026-12-12T08:40:39.478399+00:00
+identity confirmed usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0 USB present True
+online [11, 12, 13, 14, 15]
+n 30 under10.8 0 under11 0 min 12.3 max 12.4
+11 V min/median/max 12.3 12.3 12.4 torque [1] err [0] pos_minmax [2980, 2981] current_minmax [0, 4] last {'goal': 2982, 'V': 12.3, 'torque': 1, 'err': 0, 'temp': 37, 'pos': 2981, 'cur': 1}
+12 V min/median/max 12.3 12.3 12.4 torque [1] err [0] pos_minmax [2064, 2065] current_minmax [-12, -5] last {'goal': 2063, 'V': 12.4, 'torque': 1, 'err': 0, 'temp': 37, 'pos': 2064, 'cur': -10}
+13 V min/median/max 12.3 12.3 12.4 torque [1] err [0] pos_minmax [2280, 2281] current_minmax [-8, -2] last {'goal': 2279, 'V': 12.3, 'torque': 1, 'err': 0, 'temp': 34, 'pos': 2280, 'cur': -3}
+14 V min/median/max 12.3 12.3 12.3 torque [1] err [0] pos_minmax [2646, 2647] current_minmax [0, 0] last {'goal': 2646, 'V': 12.3, 'torque': 1, 'err': 0, 'temp': 33, 'pos': 2646, 'cur': 0}
+15 V min/median/max 12.3 12.3 12.3 torque [1] err [0] pos_minmax [4030, 4030] current_minmax [-1, 0] last {'goal': 4030, 'V': 12.3, 'torque': 1, 'err': 0, 'temp': 35, 'pos': 4030, 'cur': 0}

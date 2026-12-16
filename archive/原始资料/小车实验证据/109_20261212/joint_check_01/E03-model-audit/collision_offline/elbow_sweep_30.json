@@ -1,0 +1,243 @@
+{
+  "scope": "Model sensitivity and observation mismatch only. Not a verified path or hardware clearance.",
+  "assumptions": "Unverified mount. Encoder 2048 at nominal zero. Pinhole camera intrinsics. Paired gripper slide set to nominal zero for displacement, both endpoints for projection.",
+  "source": "combined_checked_unverified.urdf",
+  "sha256": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f",
+  "start": [
+    2981,
+    2064,
+    2280,
+    2646
+  ],
+  "available_depth_px": 8,
+  "region_px": 4536,
+  "depth_region_xyxy": [
+    40,
+    245,
+    112,
+    308
+  ],
+  "depth_min_m": 0.358,
+  "raw_edge_median_px": 162.0,
+  "edge_source": "median of rightmost dark pixel (gray < 75) in columns 0 to 199 on rows 280 to 294 of lift_check_1638/rgb.jpg",
+  "model_wrist_finger_rightmost_px": 84.81,
+  "sampled_comparisons": [
+    {
+      "model_angle_change_deg": 0,
+      "lowest_finger_height_change_mm": 0.0,
+      "largest_lateral_displacement_mm": 0.0,
+      "largest_displacement_mm": 0.0,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 1,
+      "lowest_finger_height_change_mm": 2.58,
+      "largest_lateral_displacement_mm": 3.29,
+      "largest_displacement_mm": 4.3,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 2,
+      "lowest_finger_height_change_mm": 5.21,
+      "largest_lateral_displacement_mm": 6.53,
+      "largest_displacement_mm": 8.6,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 3,
+      "lowest_finger_height_change_mm": 7.9,
+      "largest_lateral_displacement_mm": 9.72,
+      "largest_displacement_mm": 12.91,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 4,
+      "lowest_finger_height_change_mm": 10.65,
+      "largest_lateral_displacement_mm": 12.86,
+      "largest_displacement_mm": 17.21,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 5,
+      "lowest_finger_height_change_mm": 13.45,
+      "largest_lateral_displacement_mm": 15.96,
+      "largest_displacement_mm": 21.5,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 6,
+      "lowest_finger_height_change_mm": 16.3,
+      "largest_lateral_displacement_mm": 19.01,
+      "largest_displacement_mm": 25.8,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 7,
+      "lowest_finger_height_change_mm": 19.21,
+      "largest_lateral_displacement_mm": 22.01,
+      "largest_displacement_mm": 30.1,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 8,
+      "lowest_finger_height_change_mm": 22.17,
+      "largest_lateral_displacement_mm": 24.96,
+      "largest_displacement_mm": 34.39,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 9,
+      "lowest_finger_height_change_mm": 25.18,
+      "largest_lateral_displacement_mm": 27.85,
+      "largest_displacement_mm": 38.68,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 10,
+      "lowest_finger_height_change_mm": 28.24,
+      "largest_lateral_displacement_mm": 30.69,
+      "largest_displacement_mm": 42.97,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 11,
+      "lowest_finger_height_change_mm": 31.35,
+      "largest_lateral_displacement_mm": 33.48,
+      "largest_displacement_mm": 47.25,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 12,
+      "lowest_finger_height_change_mm": 34.51,
+      "largest_lateral_displacement_mm": 36.21,
+      "largest_displacement_mm": 51.53,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 13,
+      "lowest_finger_height_change_mm": 37.71,
+      "largest_lateral_displacement_mm": 38.89,
+      "largest_displacement_mm": 55.81,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 14,
+      "lowest_finger_height_change_mm": 40.96,
+      "largest_lateral_displacement_mm": 41.51,
+      "largest_displacement_mm": 60.08,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 15,
+      "lowest_finger_height_change_mm": 44.26,
+      "largest_lateral_displacement_mm": 44.08,
+      "largest_displacement_mm": 64.35,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 16,
+      "lowest_finger_height_change_mm": 47.59,
+      "largest_lateral_displacement_mm": 46.58,
+      "largest_displacement_mm": 68.61,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 17,
+      "lowest_finger_height_change_mm": 50.96,
+      "largest_lateral_displacement_mm": 49.03,
+      "largest_displacement_mm": 72.87,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 18,
+      "lowest_finger_height_change_mm": 54.36,
+      "largest_lateral_displacement_mm": 51.42,
+      "largest_displacement_mm": 77.12,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 19,
+      "lowest_finger_height_change_mm": 57.81,
+      "largest_lateral_displacement_mm": 53.75,
+      "largest_displacement_mm": 81.37,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 20,
+      "lowest_finger_height_change_mm": 61.3,
+      "largest_lateral_displacement_mm": 56.01,
+      "largest_displacement_mm": 85.61,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 21,
+      "lowest_finger_height_change_mm": 64.83,
+      "largest_lateral_displacement_mm": 58.22,
+      "largest_displacement_mm": 89.84,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 22,
+      "lowest_finger_height_change_mm": 68.39,
+      "largest_lateral_displacement_mm": 60.36,
+      "largest_displacement_mm": 94.07,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 23,
+      "lowest_finger_height_change_mm": 71.99,
+      "largest_lateral_displacement_mm": 62.44,
+      "largest_displacement_mm": 98.29,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 24,
+      "lowest_finger_height_change_mm": 75.63,
+      "largest_lateral_displacement_mm": 64.46,
+      "largest_displacement_mm": 102.5,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 25,
+      "lowest_finger_height_change_mm": 79.3,
+      "largest_lateral_displacement_mm": 66.41,
+      "largest_displacement_mm": 106.71,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 26,
+      "lowest_finger_height_change_mm": 83.01,
+      "largest_lateral_displacement_mm": 68.3,
+      "largest_displacement_mm": 110.9,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 27,
+      "lowest_finger_height_change_mm": 86.71,
+      "largest_lateral_displacement_mm": 70.12,
+      "largest_displacement_mm": 115.09,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 28,
+      "lowest_finger_height_change_mm": 90.45,
+      "largest_lateral_displacement_mm": 71.88,
+      "largest_displacement_mm": 119.27,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 29,
+      "lowest_finger_height_change_mm": 94.21,
+      "largest_lateral_displacement_mm": 73.57,
+      "largest_displacement_mm": 123.44,
+      "body_mesh_contacts": 0
+    },
+    {
+      "model_angle_change_deg": 30,
+      "lowest_finger_height_change_mm": 98.0,
+      "largest_lateral_displacement_mm": 75.2,
+      "largest_displacement_mm": 127.6,
+      "body_mesh_contacts": 0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+2026-12-12T06:44:00.353055+00:00 e4:5f:01:cf:19:d6 /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+start {"11": {"torque": 0, "error": 0, "goal": 3039, "pos": 3039, "current_ticks": 0, "voltage": 11.1, "temp": 34}, "12": {"torque": 0, "error": 0, "goal": 2758, "pos": 2758, "current_ticks": 0, "voltage": 11.1, "temp": 31}, "13": {"torque": 0, "error": 0, "goal": 1142, "pos": 1142, "current_ticks": 0, "voltage": 11.1, "temp": 30}, "14": {"torque": 0, "error": 0, "goal": 3452, "pos": 3452, "current_ticks": 0, "voltage": 11.1, "temp": 29}, "15": {"torque": 0, "error": 0, "goal": 4073, "pos": 4073, "current_ticks": 0, "voltage": 11.1, "temp": 30}}
+{"target": 3054, "actual": 3047, "samples": [[0.072, 3039, 0, 11.1], [0.181, 3039, 6, 11.1], [0.287, 3042, 9, 11.2], [0.404, 3043, 25, 11.1], [0.499, 3045, 33, 11.1], [0.62, 3046, 44, 11.1], [0.714, 3047, 46, 11.1], [0.829, 3047, 46, 11.0], [0.935, 3047, 46, 11.1], [1.057, 3047, 46, 11.1], [1.167, 3047, 45, 11.2]]}
+end {"11": {"torque": 0, "error": 0, "goal": 3041, "pos": 3041, "current_ticks": 0, "voltage": 11.1, "temp": 34}, "12": {"torque": 0, "error": 0, "goal": 2757, "pos": 2757, "current_ticks": 0, "voltage": 11.1, "temp": 31}, "13": {"torque": 0, "error": 0, "goal": 1142, "pos": 1142, "current_ticks": 0, "voltage": 11.1, "temp": 31}, "14": {"torque": 0, "error": 0, "goal": 3452, "pos": 3452, "current_ticks": 0, "voltage": 11.1, "temp": 29}, "15": {"torque": 0, "error": 0, "goal": 4073, "pos": 4073, "current_ticks": 0, "voltage": 11.1, "temp": 31}}
+Traceback (most recent call last):
+  File "<stdin>", line 66, in <module>
+  File "<stdin>", line 6, in check
+RuntimeError: tracking

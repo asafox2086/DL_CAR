@@ -1,0 +1,10 @@
+2026-12-12T07:21:25+00:00
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 744, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": -1.4819549960520817e-06}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 68.00000071525574, "voltage": 14.96399974822998}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "wheels": {"enabled": true}, "scan": {"valid_returns": 749, "frame": "rplidar_link"}, "hazards": {"count": 0, "types": [], "events": []}, "dock": {"docked": false}, "battery": {"percent": 68.00000071525574, "voltage": 14.96399974822998}}, "ready": true}
+【方案】第一段转向 20°，前进 0.24 米
+【检查完成】未发送速度

@@ -1,0 +1,6 @@
+2026-12-12T06:49:43+00:00
+【检测】订阅 /atlas/yolo/detections。请先启动已部署的 Atlas 推理和 ROS 桥。
+【通过】收到 10 帧识别，最近一帧检测数量：1
+{"backend": "AscendCL", "model": "YOLOv5s-COCO", "bottles": [{"class_id": 39, "label": "bottle", "confidence": 0.7785, "bbox": [348, 254, 408, 418]}], "latency_ms_median": 23.2, "round_trip_ms_median": 183.0, "frame_age_ms_median": 331.1}
+【检测】等待 Atlas 瓶子识别、配对深度及相机到底盘的坐标。
+【通过】瓶子相对底盘的三维位置（米） {"x": 0.4859402619073486, "y": -0.05213433328961943, "z": 0.10538796659482341, "stamp_ns": 1797058202128525673, "bbox": [348, 255, 407, 419], "valid_points": 210, "pair_ms": 0.1, "method": "aligned_depth", "frames": 3, "spread_mm": 0.6, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}

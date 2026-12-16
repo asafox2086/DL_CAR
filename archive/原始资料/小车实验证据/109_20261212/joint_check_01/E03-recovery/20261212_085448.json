@@ -1,0 +1,92 @@
+[
+  {
+    "item": "turtlebot4.service",
+    "ok": false,
+    "details": "failed",
+    "fix": "确认供电后执行 sudo systemctl start turtlebot4.service；不要盲目循环重启。"
+  },
+  {
+    "item": "雷达数据",
+    "ok": false,
+    "details": "新消息 0 条",
+    "fix": "检查该传感器供电和USB；若所有Create3数据都缺失，检查USB网络192.168.186.2及出厂DDS设置。详见手册故障对照。"
+  },
+  {
+    "item": "里程计数据",
+    "ok": true,
+    "details": "新消息 280 条，速度 0.0",
+    "fix": "检查该传感器供电和USB；若所有Create3数据都缺失，检查USB网络192.168.186.2及出厂DDS设置。详见手册故障对照。"
+  },
+  {
+    "item": "电量数据",
+    "ok": true,
+    "details": "新消息 3 条，电量 15.0%",
+    "fix": "检查该传感器供电和USB；若所有Create3数据都缺失，检查USB网络192.168.186.2及出厂DDS设置。详见手册故障对照。"
+  },
+  {
+    "item": "停靠数据",
+    "ok": true,
+    "details": "新消息 14 条，在座=True",
+    "fix": "检查该传感器供电和USB；若所有Create3数据都缺失，检查USB网络192.168.186.2及出厂DDS设置。详见手册故障对照。"
+  },
+  {
+    "item": "车轮数据",
+    "ok": true,
+    "details": "新消息 438 条",
+    "fix": "检查该传感器供电和USB；若所有Create3数据都缺失，检查USB网络192.168.186.2及出厂DDS设置。详见手册故障对照。"
+  },
+  {
+    "item": "危险状态数据",
+    "ok": true,
+    "details": "新消息 56 条，事件数=0",
+    "fix": "检查该传感器供电和USB；若所有Create3数据都缺失，检查USB网络192.168.186.2及出厂DDS设置。详见手册故障对照。"
+  },
+  {
+    "item": "里程计时钟",
+    "ok": true,
+    "details": 0.073,
+    "fix": "底盘与树莓派时钟不同步；按手册时钟章节处理，暂不建图。"
+  },
+  {
+    "item": "相机图像",
+    "ok": false,
+    "details": "未发现正在发布的图像话题",
+    "fix": "检查OAK-D USB与驱动；在充电座上相机可能休眠，离座后再测。不为唤醒相机自动移动车。"
+  },
+  {
+    "item": "TF odom → base_link",
+    "ok": true,
+    "details": "已连接",
+    "fix": "检查robot_state_publisher和Create3 odom TF发布；保留现有安全参数。"
+  },
+  {
+    "item": "TF base_link → rplidar_link",
+    "ok": false,
+    "details": "未连接",
+    "fix": "检查robot_state_publisher和Create3 odom TF发布；保留现有安全参数。"
+  },
+  {
+    "item": "软件包 turtlebot4_navigation",
+    "ok": true,
+    "details": "/opt/ros/humble",
+    "fix": "执行 bash ~/tb4_start/prepare.sh --install"
+  },
+  {
+    "item": "软件包 slam_toolbox",
+    "ok": true,
+    "details": "/opt/ros/humble",
+    "fix": "执行 bash ~/tb4_start/prepare.sh --install"
+  },
+  {
+    "item": "软件包 nav2_map_server",
+    "ok": true,
+    "details": "/opt/ros/humble",
+    "fix": "执行 bash ~/tb4_start/prepare.sh --install"
+  },
+  {
+    "item": "车载网页依赖",
+    "ok": true,
+    "details": "OpenCV 和 NumPy",
+    "fix": "执行 bash ~/tb4_start/prepare.sh --install"
+  }
+]

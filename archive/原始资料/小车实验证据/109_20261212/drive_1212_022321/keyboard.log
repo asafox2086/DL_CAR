@@ -1,0 +1,14 @@
+{"text": "底盘保护设置", "settings": {"safety_override": "none", "wheels_stop_threshold_sec": 0.5}}
+{"text": "底盘状态发布配置", "settings": {"publish_hazard_msgs": true, "hazards_pub_fixed_period_ms": 250}}
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 549, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 1, "types": [0], "events": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 79.00000214576721, "voltage": 15.314000129699707}}
+{"text": "检测结果：手动控制前置条件通过（后退限位，仍可前进或转向）", "values": {"scan": {"valid_returns": 540, "frame": "rplidar_link"}, "odom": {"linear": 0.0, "angular": 0.0}, "wheels": {"enabled": true}, "hazards": {"count": 1, "types": [0], "events": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}, "dock": {"docked": false}, "battery": {"percent": 79.00000214576721, "voltage": 15.314000129699707}}, "ready": true}
+{"text": "键盘就绪：W前进 S后退 A左转 D右转；空格停，Q退出。松键0.28秒停止。", "kind": "ready", "origin": 2446.344812703}
+{"text": "停车，等待按键", "battery": 79.0, "hazards": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}
+{"text": "行驶中", "battery": 79.0, "hazards": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}
+{"text": "hazards尚未收到连续的新消息", "battery": 79.0, "hazards": [{"type": 0, "name": "BACKUP_LIMIT", "sensor": "base_link"}]}
+{"text": "已发送停车指令", "odometry": {"linear": 0.003334319451437515, "angular": 0.0}}

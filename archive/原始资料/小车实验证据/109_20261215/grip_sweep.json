@@ -1,0 +1,4817 @@
+{
+  "scope": "Offline sampled rigid geometry, horizontal tool at detected surface height. Unverified mount. Assumed 210 mm upright 128-sided cylindrical bottle on z=0, moving with tool after two mesh contacts. No friction or lift-force validation. Starts at model pregrasp, excludes transition from actual pose. No actuator commands.",
+  "model_sha256": "faaf61da73302f0d917545b8ddfdbf4f65fd2c645170ddf6bc7a7ec0b7ff281f",
+  "measured": {
+    "x": 0.32394026143051147,
+    "y": -0.004702388271715541,
+    "z": 0.13150236253933467,
+    "stamp_ns": 1797300874967997172,
+    "bbox": [
+      284,
+      189,
+      376,
+      479
+    ],
+    "valid_points": 97,
+    "pair_ms": 0.1,
+    "method": "aligned_depth",
+    "frames": 3,
+    "spread_mm": 3.8,
+    "frame": "base_link",
+    "units": "m",
+    "point_type": "bottle_surface"
+  },
+  "observed_ticks": [
+    3075,
+    2177,
+    2145,
+    2633,
+    4007
+  ],
+  "model_current_tcp_mm": [
+    15.05,
+    145.76,
+    143.82
+  ],
+  "model_shoulder_mm": [
+    16.0,
+    -60.0,
+    184.5
+  ],
+  "surface_to_model_tcp_mm": 343.8,
+  "cases": [
+    {
+      "summary": {
+        "assumed_diameter_mm": 60,
+        "stages": [
+          "insert",
+          "close",
+          "lift_attached",
+          "lower_attached",
+          "release",
+          "retract"
+        ],
+        "samples": 90,
+        "first_bilateral_slide_mm": 8.75,
+        "max_assumed_lift_mm": 30.0,
+        "insert_min_gap_mm": 10.00334,
+        "body_hit_samples": 0,
+        "nonfinger_hit_samples": 0,
+        "bilateral_lift_samples": 6
+      },
+      "rows": [
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            289.79,
+            -15.2,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            30.21002,
+            30.2143
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            294.73,
+            -14.39,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            26.61473,
+            26.62314
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            299.66,
+            -13.58,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            23.25863,
+            23.25095
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            304.6,
+            -12.78,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            20.16132,
+            20.16959
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            309.53,
+            -11.97,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            17.40512,
+            17.4031
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            314.47,
+            -11.16,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.03014,
+            15.02571
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            319.4,
+            -10.35,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.10357,
+            13.10483
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            324.33,
+            -9.55,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.51552,
+            11.5164
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            329.27,
+            -8.74,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.47087,
+            10.4677
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            334.2,
+            -7.93,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.01776,
+            10.02128
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            339.14,
+            -7.12,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            344.07,
+            -6.32,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            349.01,
+            -5.51,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.75334,
+            9.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.50334,
+            9.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.25334,
+            9.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.00334,
+            9.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.75334,
+            8.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.50334,
+            8.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.25334,
+            8.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.00334,
+            8.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.75334,
+            7.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.50334,
+            7.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.25334,
+            7.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.00334,
+            7.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.75334,
+            6.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.50334,
+            6.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.25334,
+            6.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.00334,
+            6.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.75334,
+            5.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.50334,
+            5.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.25334,
+            5.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00334,
+            5.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.75334,
+            4.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.50334,
+            4.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.25334,
+            4.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.00334,
+            4.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.75334,
+            3.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.50334,
+            3.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.25334,
+            3.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.00334,
+            3.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.75334,
+            2.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.50334,
+            2.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.25334,
+            2.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.00334,
+            2.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.75334,
+            1.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.50334,
+            1.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.25334,
+            1.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.00334,
+            1.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.75334,
+            0.75334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.50334,
+            0.50334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.25334,
+            0.25334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.00334,
+            0.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            136.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 5.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            141.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 10.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            146.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 15.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            151.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 20.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            156.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 25.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            161.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 30.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            156.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 25.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            151.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 20.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            146.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 15.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            141.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 10.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            136.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 5.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.775,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.77834,
+            0.77834
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.8,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.80334,
+            1.80334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.825,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.82834,
+            2.82834
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.85,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.85334,
+            3.85334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.875,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.87834,
+            4.87834
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.9,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.90334,
+            5.90334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.925,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.92834,
+            6.92834
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.95,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.95334,
+            7.95334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.975,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.97834,
+            8.97834
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            353.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            349.01,
+            -5.51,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            344.07,
+            -6.32,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            339.14,
+            -7.12,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00334,
+            10.00334
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            334.2,
+            -7.93,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.01776,
+            10.02128
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            329.27,
+            -8.74,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.47087,
+            10.4677
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            324.33,
+            -9.55,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.51552,
+            11.5164
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            319.4,
+            -10.35,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.10357,
+            13.10483
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            314.47,
+            -11.16,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.03014,
+            15.02571
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            309.53,
+            -11.97,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            17.40512,
+            17.4031
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            304.6,
+            -12.78,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            20.16132,
+            20.16959
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            299.66,
+            -13.58,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            23.25863,
+            23.25095
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            294.73,
+            -14.39,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            26.61473,
+            26.62314
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            289.79,
+            -15.2,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            30.21002,
+            30.2143
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "assumed_diameter_mm": 50,
+        "stages": [
+          "insert",
+          "close",
+          "lift_attached",
+          "lower_attached",
+          "release",
+          "retract"
+        ],
+        "samples": 110,
+        "first_bilateral_slide_mm": 3.75,
+        "max_assumed_lift_mm": 30.0,
+        "insert_min_gap_mm": 15.00375,
+        "body_hit_samples": 0,
+        "nonfinger_hit_samples": 0,
+        "bilateral_lift_samples": 6
+      },
+      "rows": [
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            284.82,
+            -15.35,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            35.21022,
+            35.21346
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            289.75,
+            -14.53,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            31.61492,
+            31.62084
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            294.68,
+            -13.71,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            28.25609,
+            28.25088
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            299.62,
+            -12.89,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            25.16175,
+            25.16784
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            304.55,
+            -12.08,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            22.40432,
+            22.4028
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            309.48,
+            -11.26,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            20.02898,
+            20.02566
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            314.41,
+            -10.44,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            18.10309,
+            18.10403
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            319.35,
+            -9.62,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            16.5129,
+            16.51354
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            324.28,
+            -8.8,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.46978,
+            15.4674
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            329.21,
+            -7.98,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.01573,
+            15.01852
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            334.14,
+            -7.16,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            339.08,
+            -6.34,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            344.01,
+            -5.52,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            14.75375,
+            14.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            14.50375,
+            14.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            14.25375,
+            14.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            14.00375,
+            14.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.75375,
+            13.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.50375,
+            13.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.25375,
+            13.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.00375,
+            13.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            12.75375,
+            12.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            12.50375,
+            12.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            12.25375,
+            12.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            12.00375,
+            12.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.75375,
+            11.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.50375,
+            11.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.25375,
+            11.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.00375,
+            11.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.75375,
+            10.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.50375,
+            10.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.25375,
+            10.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.00375,
+            10.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.75375,
+            9.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.50375,
+            9.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.25375,
+            9.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            9.00375,
+            9.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.75375,
+            8.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.50375,
+            8.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.25375,
+            8.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.00375,
+            8.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.75375,
+            7.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.50375,
+            7.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.25375,
+            7.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.00375,
+            7.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.75375,
+            6.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.50375,
+            6.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.25375,
+            6.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 10.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.00375,
+            6.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.75375,
+            5.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.50375,
+            5.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.25375,
+            5.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00375,
+            5.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.75375,
+            4.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.50375,
+            4.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.25375,
+            4.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.00375,
+            4.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 7.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.75375,
+            3.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 7.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.50375,
+            3.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 7.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.25375,
+            3.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 7.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.00375,
+            3.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 6.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.75375,
+            2.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 6.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.50375,
+            2.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 6.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.25375,
+            2.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 6.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.00375,
+            2.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 5.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.75375,
+            1.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 5.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.50375,
+            1.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 5.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.25375,
+            1.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 5.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.00375,
+            1.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 4.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.75375,
+            0.75375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 4.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.50375,
+            0.50375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 4.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.25375,
+            0.25375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 4.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.00375,
+            0.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            136.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 5.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            141.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 10.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            146.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 15.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            151.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 20.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            156.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 25.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            161.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 30.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            156.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 25.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            151.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 20.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            146.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 15.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            141.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 10.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            136.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 5.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 3.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 5.275,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.27875,
+            1.27875
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 6.8,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.80375,
+            2.80375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 8.325,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.32875,
+            4.32875
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 9.85,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.85375,
+            5.85375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 11.375,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            7.37875,
+            7.37875
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 12.9,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.90375,
+            8.90375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.425,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.42875,
+            10.42875
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.95,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            11.95375,
+            11.95375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.475,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            13.47875,
+            13.47875
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            348.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            344.01,
+            -5.52,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            339.08,
+            -6.34,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            334.14,
+            -7.16,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.00375,
+            15.00375
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            329.21,
+            -7.98,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.01573,
+            15.01852
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            324.28,
+            -8.8,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.46978,
+            15.4674
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            319.35,
+            -9.62,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            16.5129,
+            16.51354
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            314.41,
+            -10.44,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            18.10309,
+            18.10403
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            309.48,
+            -11.26,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            20.02898,
+            20.02566
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            304.55,
+            -12.08,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            22.40432,
+            22.4028
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            299.62,
+            -12.89,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            25.16175,
+            25.16784
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            294.68,
+            -13.71,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            28.25609,
+            28.25088
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            289.75,
+            -14.53,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            31.61492,
+            31.62084
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            284.82,
+            -15.35,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            35.21022,
+            35.21346
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "assumed_diameter_mm": 70,
+        "stages": [
+          "insert",
+          "close",
+          "lift_attached",
+          "lower_attached",
+          "release",
+          "retract"
+        ],
+        "samples": 70,
+        "first_bilateral_slide_mm": 13.75,
+        "max_assumed_lift_mm": 30.0,
+        "insert_min_gap_mm": 5.00278,
+        "body_hit_samples": 0,
+        "nonfinger_hit_samples": 0,
+        "bilateral_lift_samples": 6
+      },
+      "rows": [
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            294.77,
+            -15.05,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            25.20956,
+            25.21483
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            299.71,
+            -14.25,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            21.61484,
+            21.6251
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            304.64,
+            -13.46,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            18.26085,
+            18.25164
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            309.58,
+            -12.66,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.16084,
+            15.17106
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            314.51,
+            -11.87,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            12.40568,
+            12.40318
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            319.45,
+            -11.07,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.03105,
+            10.02555
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            324.39,
+            -10.27,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.10384,
+            8.10541
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            329.32,
+            -9.48,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.51843,
+            6.51917
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            334.26,
+            -8.68,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.47174,
+            5.46781
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            339.2,
+            -7.89,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.02082,
+            5.0238
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            344.13,
+            -7.09,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            349.07,
+            -6.29,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            354.0,
+            -5.5,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "insert",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.75278,
+            4.75278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.50278,
+            4.50278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.25278,
+            4.25278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.00278,
+            4.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.75278,
+            3.75278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.50278,
+            3.50278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.25278,
+            3.25278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.00278,
+            3.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.75278,
+            2.75278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.50278,
+            2.50278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.25278,
+            2.25278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.00278,
+            2.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.75278,
+            1.75278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.50278,
+            1.50278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.25278,
+            1.25278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.00278,
+            1.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.75278,
+            0.75278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.5,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.50278,
+            0.50278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.25,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.25278,
+            0.25278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.00278,
+            0.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "close",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            136.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 5.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            141.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 10.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            146.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 15.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            151.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 20.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            156.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 25.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lift_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            161.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 30.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            156.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 25.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            151.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 20.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            146.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 15.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            141.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 10.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            136.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 5.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "lower_attached",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 13.75,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.0,
+            0.0
+          ],
+          "finger_contacts": [
+            "omx_gripper_link",
+            "omx_gripper_link_sub"
+          ],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.275,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.27778,
+            0.27778
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 14.8,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            0.80278,
+            0.80278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.325,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.32778,
+            1.32778
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 15.85,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            1.85278,
+            1.85278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.375,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.37778,
+            2.37778
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 16.9,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            2.90278,
+            2.90278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.425,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.42778,
+            3.42778
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 17.95,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            3.95278,
+            3.95278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 18.475,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            4.47778,
+            4.47778
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "release",
+          "modeled_tcp_mm": [
+            358.94,
+            -4.7,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            354.0,
+            -5.5,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            349.07,
+            -6.29,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            344.13,
+            -7.09,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.00278,
+            5.00278
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            339.2,
+            -7.89,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.02082,
+            5.0238
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            334.26,
+            -8.68,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            5.47174,
+            5.46781
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            329.32,
+            -9.48,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            6.51843,
+            6.51917
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            324.39,
+            -10.27,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            8.10384,
+            8.10541
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            319.45,
+            -11.07,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            10.03105,
+            10.02555
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            314.51,
+            -11.87,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            12.40568,
+            12.40318
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            309.58,
+            -12.66,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            15.16084,
+            15.17106
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            304.64,
+            -13.46,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            18.26085,
+            18.25164
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            299.71,
+            -14.25,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            21.61484,
+            21.6251
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        },
+        {
+          "stage": "retract",
+          "modeled_tcp_mm": [
+            294.77,
+            -15.05,
+            131.5
+          ],
+          "slide_mm": 19.0,
+          "lift_mm": 0.0,
+          "finger_clearance_mm": [
+            25.20956,
+            25.21483
+          ],
+          "finger_contacts": [],
+          "other_bottle_contacts": [],
+          "body_contacts": []
+        }
+      ]
+    }
+  ]
+}

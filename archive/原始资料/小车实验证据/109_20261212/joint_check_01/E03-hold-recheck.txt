@@ -1,0 +1,6 @@
+jaw set current 65
+2026-12-12T07:10:15.835401+00:00 usb-FTDI_FT232R_USB_UART_AL02B9AW-if00-port0
+jaw {'mode': 5, 'drive': 0, 'limit_lo': 0, 'limit_hi': 4095, 'offset': 0, 'current_limit': 1193}
+{"11": {"torque": 1, "error": 0, "goal": 1476, "pos": 1477, "current_ticks": 0, "voltage": 11.1, "temp": 36}, "12": {"torque": 1, "error": 0, "goal": 2210, "pos": 2211, "current_ticks": 0, "voltage": 11.1, "temp": 33}, "13": {"torque": 1, "error": 0, "goal": 1079, "pos": 1078, "current_ticks": 2, "voltage": 11.1, "temp": 30}, "14": {"torque": 1, "error": 0, "goal": 2515, "pos": 2516, "current_ticks": -1, "voltage": 11.0, "temp": 32}, "15": {"torque": 1, "error": 0, "goal": 4075, "pos": 4075, "current_ticks": 0, "voltage": 11.1, "temp": 32}}
+640 480 builtin_interfaces.msg.Time(sec=1797059418, nanosec=906903462)
+True
