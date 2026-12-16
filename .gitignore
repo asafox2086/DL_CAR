@@ -19,3 +19,6 @@ id_ed25519*
 /code/turtlebot/mission_evidence/
 /.local/turtlebot/AtlasTrial/
 /.local/turtlebot/mission_evidence/
+
+# Keep archived original logs in the group kit
+!/.local/组内原件/**/*.log
