@@ -18,6 +18,8 @@
 
 ## 新组员从这里开始
 
+**同步实验进度**　已有仓库的成员在根目录运行 `git pull --ff-only`，随后查看[六关进度](docs/progress.md)和[交班记录](docs/session.md)。[历史资料索引](archive/README.md)可查原版上手说明、旧报告、原始视频、制作脚本及 4,098 项交接清单。
+
 **直接开始**　本仓库是第 3 组私有仓库，已包含设备配置 `.local/team.json`、本机控制工具 `.local/turtlebot` 和私密课程原件 `.local/组内原件`，不需要再另行索取完整 ZIP 或解锁文件。接入实验室网络后，在仓库根目录双击 [Login.cmd](Login.cmd)，按提示输入小车课堂口令和验证信息。登录后按[交接指南](docs/README.md)用 `.\tools\team.ps1 -Action Enroll` 登记本机公钥，再用 `-Action Check` 检查部署。
 
 **[交接指南](docs/README.md)** 提供新电脑配置、实车连接、识别与示教流程、录像导出和中断接续。按 [任务书与操作手册](docs/course/) 查验收要求，按 [随车说明和识别指南](docs/kit/) 查具体模块。

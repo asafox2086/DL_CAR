@@ -1,5 +1,7 @@
 # 第 3 组小车交接指南
 
+[原始资料与旧版报告](../archive/README.md) · [4,098 项交接清单](../archive/资料清单.csv) · [历史文件还原工具](../tools/restore_materials.py)
+
 **先选入口。** 看结果用[14 页报告](../report/report.pdf)、[六关进度](progress.md)和[视频与实测记录](../README.md)。现场操作从下方第 1 节开始。每位组员在自己的电脑上接入同一台车，沿用车上的配置和六步示教。
 
 [修订任务书与手册](course/) · [随车说明](kit/) · [车端及控制程序](../code/turtlebot/) · [交班记录](session.md)

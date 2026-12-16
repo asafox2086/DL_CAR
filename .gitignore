@@ -22,3 +22,8 @@ id_ed25519*
 
 # Keep archived original logs in the group kit
 !/.local/组内原件/**/*.log
+
+# Local workstation mirror and expanded handover files
+/本机留档/
+/还原资料/
+/.restore-*/

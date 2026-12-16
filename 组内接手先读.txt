@@ -1,4 +1,5 @@
 第 3 组小车实验交接
+组员同步可在仓库根目录执行 git pull --ff-only。当前进度看 docs/progress.md，历史原件、视频、报告和还原方式看 archive/README.md。
 版本：main 分支（用 git log -1 查看当前提交）
 仅供获授权组员使用。本私有仓库已包含全部接入资料与实测分卷：
 .local/team.json、.local/turtlebot、.local/组内原件。
