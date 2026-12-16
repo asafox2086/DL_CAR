@@ -18,7 +18,7 @@
 
 ## 新组员从这里开始
 
-**密码登录**　使用[组内接入包](access/)时，先按[第一节](docs/README.md)还原课程资料，然后运行 `.\tools\team.ps1 -Action Login`。后续用 `Enroll` 登记本机公钥，`Check` 检查部署。
+**密码登录**　拿到组内完整 ZIP 的成员解压后双击 [Login.cmd](Login.cmd)。使用[组内接入包](access/)时，先按[第一节](docs/README.md)还原课程资料，然后运行 `.\tools\team.ps1 -Action Login`。后续用 `Enroll` 登记本机公钥，`Check` 检查部署。
 
 **[交接指南](docs/README.md)** 提供新电脑配置、实车连接、识别与示教流程、录像导出和中断接续。按 [任务书与操作手册](docs/course/) 查验收要求，按 [随车说明和识别指南](docs/kit/) 查具体模块。
 

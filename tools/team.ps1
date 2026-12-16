@@ -13,10 +13,28 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $localFolder = Join-Path $root '.local'
 $kit = Join-Path $localFolder 'turtlebot'
-$python = (Get-Command python.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-& $python -B (Join-Path $PSScriptRoot 'prepare_team.py') --check
-if ($LASTEXITCODE -ne 0) { throw '请在仓库根目录先运行 python tools/prepare_team.py。' }
-$cfg = Get-Content -LiteralPath (Join-Path $localFolder 'team.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$loginOnly = $PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Login'
+$cfgFile = Join-Path $localFolder 'team.json'
+if (-not (Test-Path -LiteralPath $cfgFile -PathType Leaf)) {
+    throw '请先使用组内完整 ZIP，或按 docs/README.md 用组内解锁文件还原资料。'
+}
+$cfg = Get-Content -LiteralPath $cfgFile -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($loginOnly) {
+    # The private ZIP supports password login on a stock Windows OpenSSH client.
+    $ip = $null
+    $address = [string]$cfg.robot_address
+    if ($address -cnotmatch '\A(?:10\.|172\.(?:1[6-9]|2[0-9]|3[01])\.|192\.168\.)[0-9.]+\z' -or
+        -not [Net.IPAddress]::TryParse($address, [ref]$ip) -or $ip.ToString() -cne $address) {
+        throw '请核对组内资料中的小车 IPv4 地址。'
+    }
+    if ($cfg.robot_ed25519 -isnot [string] -or $cfg.robot_ed25519 -cnotmatch '\Assh-ed25519\x20AAAAC3NzaC1lZDI1NTE5AAAAI[A-Za-z0-9+/]{43}\z') {
+        throw '请核对组内资料中的小车主机公钥。'
+    }
+} else {
+    $python = (Get-Command python.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+    & $python -B (Join-Path $PSScriptRoot 'prepare_team.py') --check
+    if ($LASTEXITCODE -ne 0) { throw '请在仓库根目录先运行 python tools/prepare_team.py。' }
+}
 $env:TB4_ROBOT_IP = $cfg.robot_address
 $env:TB4_ATLAS_IP = $cfg.atlas_address
 $env:TB4_ATLAS_USER = $cfg.atlas_user
@@ -28,12 +46,13 @@ if ($PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Info') {
     Write-Host "工具 $kit"
     return
 }
-foreach ($name in 'ssh.exe','scp.exe','ssh-keygen.exe') {
+$required = @('ssh.exe','ssh-keygen.exe')
+if (-not $loginOnly) { $required += 'scp.exe' }
+foreach ($name in $required) {
     [void](Get-Command $name -CommandType Application -ErrorAction Stop)
 }
 $knownHosts = Join-Path $env:USERPROFILE '.ssh\known_hosts'
 $enroll = $PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Enroll'
-$loginOnly = $PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Login'
 $lines = @()
 if (Test-Path -LiteralPath $knownHosts -PathType Leaf) {
     $lines = @(& ssh-keygen.exe -F $env:TB4_ROBOT_IP -f $knownHosts)
@@ -54,7 +73,11 @@ if ($hostKeys.Count -ne 1 -or $hostKeys[0] -cne ($cfg.robot_ed25519 -split ' ')[
     throw '本机 known_hosts 与小车登记公钥不符，请先核查设备身份和登记信息。'
 }
 if ($loginOnly) {
-    & ssh.exe -o HostKeyAlgorithms=ssh-ed25519 -o StrictHostKeyChecking=yes -o ConnectTimeout=8 -o PreferredAuthentications=keyboard-interactive,password,publickey $target
+    $loginArgs = @('-o','HostKeyAlgorithms=ssh-ed25519','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=8',
+        '-o','PreferredAuthentications=keyboard-interactive,password,publickey')
+    if (Test-Path -LiteralPath $key -PathType Leaf) { $loginArgs += @('-i',$key) }
+    Write-Host "登录 $target 。按提示输入课程口令或验证码。输入 exit 回到 Windows。"
+    & ssh.exe @loginArgs $target
     if ($LASTEXITCODE -ne 0) { throw '小车 SSH 登录或会话中断，请核对网络、账号和课堂登录方式。' }
     return
 }

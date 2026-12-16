@@ -29,7 +29,7 @@ def decrypt(blob: bytes, unlock: bytes, part=None):
     out = {}
     with zipfile.ZipFile(io.BytesIO(data)) as source:
         for entry in source.infolist():
-            path = entry.filename
+            path = entry.orig_filename
             parts = path.split("/")
             if (path != "team.json" and (len(parts) < 2 or parts[0] != "组内原件")
                     or any(not p or p in (".", "..") or p.endswith((" ", "."))

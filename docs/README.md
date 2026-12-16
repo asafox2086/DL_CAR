@@ -6,7 +6,9 @@
 
 ## 1　从解压到第一次登录
 
-准备一台装有 Windows PowerShell、Windows OpenSSH 客户端和 Python 3.12 的电脑。将项目解压到本机可写目录，在包含 `tools`、`code`、`report` 的 **DL_CAR 根目录**打开 PowerShell。每个窗口都从这个位置执行命令。建议选较短的目录名，避免旧版解压程序截断路径。
+**组内完整 ZIP 的快速入口**　连接实验室网络，解压后双击 [Login.cmd](../Login.cmd)，按提示输入小车课堂口令和验证信息。这个入口只用 Windows PowerShell 和系统 OpenSSH 客户端。口令位置见下方“密码登录小车”。
+
+从 GitHub 还原或使用实验模块时，再准备 Python 3.12。将项目解压到本机可写目录，在包含 `tools`、`code`、`report` 的 **DL_CAR 根目录**打开 PowerShell。每个窗口都从这个位置执行命令。建议选较短的目录名，避免旧版解压程序截断路径。
 
 ~~~powershell
 Get-Command python.exe,ssh.exe,scp.exe,ssh-keygen.exe
@@ -16,7 +18,7 @@ python -m pip install cryptography Pillow imageio-ffmpeg numpy
 
 | 手上的资料 | 接入方法 |
 |---|---|
-| 组内完整 ZIP，已含 `.local/team.json` | 运行 `python tools/prepare_team.py --check`，然后直接登录。 |
+| 组内完整 ZIP，已含 `.local/team.json` | 双击 Login.cmd 登录。运行实验模块前用 `python tools/prepare_team.py --check` 核对工具。 |
 | GitHub 下载或克隆的仓库 | 从组内单独取得 `DL_CAR_组内解锁.key`，保存在 **DL_CAR 文件夹外**。下例按它与 DL_CAR 文件夹同级编写。 |
 | 只复核结果 | 直接运行 `python code/verify.py`。报告、照片、录像、测量数据及代码均能独立查阅。 |
 
