@@ -18,6 +18,6 @@ python tools/open_team.py "..\DL_CAR_组内解锁.key" --records
 .\tools\team.ps1 -Action Login
 ~~~
 
-只需接车可省去 `--records`。组内解锁文件只用于打开资料，不会进入仓库；私有仓库已经包含还原后的 `.local`，组员直接克隆即可。小车按当前课堂账号认证，个人 SSH 私钥由每台电脑自行生成，推理令牌由车端按需向课堂板卡申请。
+只需接车可省去 `--records`。组内解锁文件只用于打开资料，已归档在 GitHub Release 的 `DL_CAR_group3_unlock.key`，不会进入 Git 工作树；私有仓库已经包含还原后的 `.local`，组员直接克隆即可。小车按当前课堂账号认证，个人 SSH 私钥由每台电脑自行生成，推理令牌由车端按需向课堂板卡申请。
 
 可运行 `python tools/test_team.py`，用临时数据复核解锁失败、配置冲突、分卷路径、现场录像留存及文件校验。测试完全在本机运行。

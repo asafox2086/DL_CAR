@@ -21,7 +21,7 @@ python -m pip install cryptography Pillow imageio-ffmpeg numpy
 | 手上的资料 | 接入方法 |
 |---|---|
 | 本组私有仓库，已含 `.local/team.json`、`.local/turtlebot`、`.local/组内原件` | 直接双击 `Login.cmd` 登录。运行实验模块前用 `python tools/prepare_team.py --check` 核对工具。 |
-| 公开镜像或只拿到 ZIP 的旧副本 | 从组内单独取得 `DL_CAR_组内解锁.key`，保存在 **DL_CAR 文件夹外**。下例按它与 DL_CAR 文件夹同级编写。 |
+| 公开镜像或只拿到 ZIP 的旧副本 | 从 GitHub Release 的 `DL_CAR_group3_unlock.key` 取得解锁文件，保存在 **DL_CAR 文件夹外**。下例按它与 DL_CAR 文件夹同级编写。 |
 | 只复核结果 | 直接运行 `python code/verify.py`。报告、照片、录像、测量数据及代码均能独立查阅。 |
 
 **公开镜像或只拿到 ZIP 的旧副本运行一次。** 如解锁文件放在别处，把命令最后一项换成其完整路径。
@@ -151,4 +151,4 @@ exit
 - `.local/turtlebot/AtlasTrial/<场次>/` 含 `Atlas.mp4`、`frames.csv`、`detections.jsonl`、`complete.json` 和 `rgb/`。`seq` 对应源帧，`source_ns` 对应拍摄时刻。巡航导出见 `mission_evidence`，车端报告见 `~/tb4_start/reports/`。
 - 既有小车交接使用 `Login`、`Enroll` 和 `Check` 即可。重新部署属于设备维护。先备份车端 `identity.json`、`arm_config.json`、示教、场景、任务区域、地图和报告。检查 `prepare.sh` 的开机归位安装逻辑与服务状态，避免启动时改变机械臂行为。`fixtures`、`随车配置留档` 和历史脚本用于对照。
 - 既有板卡使用课堂 YOLO 服务。`PrepareAtlas.ps1`、`DeployAtlas.ps1` 属于其他安装环境，详见[原包说明](kit/)。单次工位工具 `WristTeach.ps1`、`station_keys.py` 的条件取决于旧版本和姿态，日常接手统一走 `BottleGuide`。
-- 更新项目时保留 `.local`，成员私钥在当前 Windows 账户目录。本仓库为组内私有仓库，`.local` 已纳入版本管理；不要修改为公开仓库或转发到公开位置。组内解锁文件仍可单独分发，个人私钥、令牌不进入 Git。
+- 更新项目时保留 `.local`，成员私钥在当前 Windows 账户目录。本仓库为组内私有仓库，`.local` 已纳入版本管理；不要修改为公开仓库或转发到公开位置。组内解锁文件已归档在 GitHub Release，个人私钥、令牌不进入 Git。
