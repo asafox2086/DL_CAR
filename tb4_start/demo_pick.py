@@ -38,11 +38,13 @@ class Camera:
         x, y = self.origin = tuple(origin)
         if not (110 <= x <= 188 and 185 <= y <= 208):
             raise ValueError("瓶身参考图坐标超出可用区域")
-        self.template = self.reference[y:y + 37, x:x + 48]
-        self.cap = self.reference[y - 57:y - 36, x + 11:x + 39]
+        self.template = self.reference[y : y + 37, x : x + 48]
+        self.cap = self.reference[y - 57 : y - 36, x + 11 : x + 39]
         self.station.node.create_subscription(
-            CompressedImage, "/oakd/rgb/preview/image_raw/compressed",
-            self.receive, qos_profile_sensor_data,
+            CompressedImage,
+            "/oakd/rgb/preview/image_raw/compressed",
+            self.receive,
+            qos_profile_sensor_data,
         )
 
     def receive(self, message):
@@ -53,9 +55,9 @@ class Camera:
     def frames(self, count=3):
         images = []
         stamp = time.monotonic()
-        deadline = stamp + 4.
+        deadline = stamp + 4.0
         while time.monotonic() < deadline and len(images) < count:
-            rclpy.spin_once(self.station.node, timeout_sec=.08)
+            rclpy.spin_once(self.station.node, timeout_sec=0.08)
             self.station.verify()
             if self.latest and self.latest[0] > stamp:
                 stamp, image = self.latest
@@ -68,42 +70,53 @@ class Camera:
         x0, y0 = self.origin
         top = y0 - (55 if lifted else 9)
         left = x0 - 10
-        area = image[top:249, left:x0 + 62]
+        area = image[top:249, left : x0 + 62]
         scores = cv2.matchTemplate(area, self.template, cv2.TM_CCOEFF_NORMED)
         _, quality, _, (x, y) = cv2.minMaxLoc(scores)
         return x + left, y + top, quality
 
-    def check(self, *, empty=False, lifted=False, cap=False, lift_min=.62):
+    def check(self, *, empty=False, lifted=False, cap=False, lift_min=0.62):
         failure = None
         for _ in range(4):
             try:
                 return self.check_once(empty=empty, lifted=lifted, cap=cap, lift_min=lift_min)
             except ValueError as error:
                 failure = error
-                time.sleep(.5)
+                time.sleep(0.5)
         raise RuntimeError(str(failure))
 
-    def check_once(self, *, empty=False, lifted=False, cap=False, lift_min=.62):
+    def check_once(self, *, empty=False, lifted=False, cap=False, lift_min=0.62):
         images = self.frames()
         x0, y0 = self.origin
         matched = [self.bottle_label(image, lifted=lifted) for image in images]
         if empty:
-            if any(score >= .70 for _, _, score in matched):
+            if any(score >= 0.70 for _, _, score in matched):
                 raise ValueError("参考抓取区域仍可见瓶身标签")
         elif lifted:
-            if any(not (abs(x-x0) <= 8 and y0-54 <= y <= y0-14 and score >= lift_min)
-                   for x, y, score in matched):
+            if any(
+                not (abs(x - x0) <= 8 and y0 - 54 <= y <= y0 - 14 and score >= lift_min)
+                for x, y, score in matched
+            ):
                 raise ValueError("没有从相机确认瓶身标签随夹爪抬升")
-        elif any(not (abs(x-x0) <= 7 and abs(y-y0) <= 9 and score >= .70) for x, y, score in matched):
+        elif any(
+            not (abs(x - x0) <= 7 and abs(y - y0) <= 9 and score >= 0.70)
+            for x, y, score in matched
+        ):
             raise ValueError("当前瓶身与示范时的像素位置、尺寸或外观不一致")
         if cap:
             for image in images:
-                score = cv2.matchTemplate(image[y0-64:y0-28, x0+2:x0+47], self.cap, cv2.TM_CCOEFF_NORMED)
+                score = cv2.matchTemplate(
+                    image[y0 - 64 : y0 - 28, x0 + 2 : x0 + 47], self.cap, cv2.TM_CCOEFF_NORMED
+                )
                 _, quality, _, (x, y) = cv2.minMaxLoc(score)
-                if not (3 <= x <= 15 and 2 <= y <= 16 and quality >= .67):
+                if not (3 <= x <= 15 and 2 <= y <= 16 and quality >= 0.67):
                     raise ValueError("瓶盖位置或比例与示范不符")
-        emit("【图像核对】", empty=empty, lifted=lifted,
-             labels=[(x, y, round(score, 3)) for x, y, score in matched])
+        emit(
+            "【图像核对】",
+            empty=empty,
+            lifted=lifted,
+            labels=[(x, y, round(score, 3)) for x, y, score in matched],
+        )
 
 
 class Replay:
@@ -124,7 +137,9 @@ class Replay:
     def sample(self):
         self.station.verify()
         state = self.arm.sample(require_torque=True)
-        self.minimum_voltage = min(self.minimum_voltage, *(m["voltage"] for m in state.values()))
+        self.minimum_voltage = min(
+            self.minimum_voltage, *(m["voltage"] for m in state.values())
+        )
         if any(not lo - 2 <= state[i]["pos"] <= hi + 2 for i, (lo, hi) in self.bounds.items()):
             raise RuntimeError("舵机离开回放行程")
         return state
@@ -158,7 +173,9 @@ class Replay:
                 return
             direction = 1 if error > 0 else -1
             compensation = lag if motor == 13 and direction > 0 and expected is None else 0
-            target = max(low, min(high, start + direction * min(step, abs(error) + compensation)))
+            target = max(
+                low, min(high, start + direction * min(step, abs(error) + compensation))
+            )
             self.written.add(motor)
             self.arm.write(motor, 116, 4, target)
             began = time.monotonic()
@@ -166,39 +183,56 @@ class Replay:
             at_endpoint = 0
             while time.monotonic() - began < 1.25:
                 state = self.sample()
-                if any(abs(state[i]["pos"] - reference[i - 11]) > 16 for i in IDS if i != motor):
+                if any(
+                    abs(state[i]["pos"] - reference[i - 11]) > 16 for i in IDS if i != motor
+                ):
                     raise RuntimeError("非动作关节偏离该段轨迹")
-                if self.contact is not None and motor != 15 and abs(state[15]["pos"] - self.contact) > 9:
+                if (
+                    self.contact is not None
+                    and motor != 15
+                    and abs(state[15]["pos"] - self.contact) > 9
+                ):
                     raise RuntimeError("抬升过程中夹爪位置偏移")
                 row = state[motor]
                 actual = row["pos"]
                 if not min(start, target) - 12 <= actual <= max(start, target) + 12:
                     raise RuntimeError(f"{motor} 号舵机越出当前短步")
                 elapsed = time.monotonic() - began
-                if clamp and elapsed >= .25:
+                if clamp and elapsed >= 0.25:
                     stable.append(actual)
                     stable = stable[-3:]
-                    if (len(stable) == 3 and max(stable) - min(stable) <= 4
-                            and 2460 <= actual <= 2504 and row["current_ticks"] <= -25):
+                    if (
+                        len(stable) == 3
+                        and max(stable) - min(stable) <= 4
+                        and 2460 <= actual <= 2504
+                        and row["current_ticks"] <= -25
+                    ):
                         self.contact = actual
                         emit("【夹持反馈】", jaw=actual, current_ticks=row["current_ticks"])
                         return
                 endpoint = position if expected is None else expected
                 at_endpoint = at_endpoint + 1 if abs(actual - endpoint) <= tolerance else 0
-                if elapsed >= .30 and at_endpoint >= 3:
+                if elapsed >= 0.30 and at_endpoint >= 3:
                     emit("【轨迹阶段】", name=label, id=motor, target=position, actual=actual)
                     return
-                if (expected is not None and target == position and elapsed >= .45
-                        and abs(actual - expected) <= 8):
+                if (
+                    expected is not None
+                    and target == position
+                    and elapsed >= 0.45
+                    and abs(actual - expected) <= 8
+                ):
                     emit("【轨迹阶段】", name=label, id=motor, target=position, actual=actual)
                     return
-                if elapsed >= .30 and abs(target - actual) <= 7:
+                if elapsed >= 0.30 and abs(target - actual) <= 7:
                     break
-                if (elapsed >= .60 and abs(target - actual) <= 18
-                        and direction * (actual - start) >= .50 * abs(target - start)):
+                if (
+                    elapsed >= 0.60
+                    and abs(target - actual) <= 18
+                    and direction * (actual - start) >= 0.50 * abs(target - start)
+                ):
                     lag = max(0, direction * (target - actual))
                     break
-                time.sleep(.045)
+                time.sleep(0.045)
             else:
                 if direction * (actual - start) >= 5:
                     lag = min(18, max(0, direction * (target - actual)))
@@ -207,11 +241,13 @@ class Replay:
                     continue
                 stalled += 1
                 if stalled > 2:
-                    raise RuntimeError(f"{label}连续跟随不足，{motor} 号目标 {target}，实际 {actual}")
+                    raise RuntimeError(
+                        f"{label}连续跟随不足，{motor} 号目标 {target}，实际 {actual}"
+                    )
                 self.arm.write(motor, 116, 4, actual)
                 step = max(12, step - 6)
                 emit("【保持后减步重试】", name=label, id=motor, position=actual, step=step)
-                time.sleep(.18)
+                time.sleep(0.18)
                 continue
             stalled = 0
         raise RuntimeError(f"{label}超出短步预算")
@@ -245,9 +281,11 @@ def place_bottle(replay, camera, cfg):
     expected = cfg["hover"][:2] + [cfg["lift_elbow"], cfg["aligned_wrist"]]
     if not near(current[:4], expected) or not 2460 <= current[4] <= 2504:
         raise RuntimeError("当前夹持姿态与已验证的抬升终点不符")
-    camera.check(lifted=True, lift_min=.55)
+    camera.check(lifted=True, lift_min=0.55)
     replay.contact = current[4]
-    replay.move("沿抬升路径缓慢放下", 13, cfg["jaw_plane_elbow"], expected=cfg["jaw_plane_elbow"])
+    replay.move(
+        "沿抬升路径缓慢放下", 13, cfg["jaw_plane_elbow"], expected=cfg["jaw_plane_elbow"]
+    )
     try:
         camera.check()
     except RuntimeError:
@@ -272,15 +310,23 @@ def operate(mode, plan_path, station, arm, binding):
         raise ValueError("示范记录与本车舵机总线或配置不符")
     fingerprint = hashlib.sha256(raw_plan).hexdigest()
     dry_report = plan_path.with_name("dry_run.json")
-    camera = Camera(station, plan_path.with_name("reference.jpg"), cfg.get("image_origin", (167, 198)))
+    camera = Camera(
+        station, plan_path.with_name("reference.jpg"), cfg.get("image_origin", (167, 198))
+    )
     replay = Replay(arm, station)
     success = False
     try:
         start = positions(replay.sample())
         if mode == "check":
             camera.frames()
-            emit("【回放预检】", actual=start, hover=cfg["hover"], release=cfg["release"],
-                 station_stationary=True, plan_sha256=fingerprint)
+            emit(
+                "【回放预检】",
+                actual=start,
+                hover=cfg["hover"],
+                release=cfg["release"],
+                station_stationary=True,
+                plan_sha256=fingerprint,
+            )
             return
         if mode == "place":
             place_bottle(replay, camera, cfg)
@@ -293,7 +339,8 @@ def operate(mode, plan_path, station, arm, binding):
                 and cfg["release"][4] - 12 <= start[4] <= cfg["hover"][4] + 12
             )
             at_air_plane = (
-                mode == "air-dry" and near(start[:2], cfg["hover"][:2])
+                mode == "air-dry"
+                and near(start[:2], cfg["hover"][:2])
                 and cfg["air_elbow"] - 12 <= start[2] <= cfg["hover"][2] + 12
                 and abs(start[3] - cfg["aligned_wrist"]) <= 12
                 and cfg["jaw_trial_target"] - 7 <= start[4] <= cfg["hover"][4] + 7
@@ -311,7 +358,10 @@ def operate(mode, plan_path, station, arm, binding):
                 replay.move("腕部回到接近起点", 14, cfg["hover"][3])
                 replay.move("张开夹爪", 15, cfg["hover"][4])
         else:
-            if not dry_report.is_file() or json.loads(dry_report.read_text())["plan_sha256"] != fingerprint:
+            if (
+                not dry_report.is_file()
+                or json.loads(dry_report.read_text())["plan_sha256"] != fingerprint
+            ):
                 raise RuntimeError("本轨迹尚未通过空载测试")
             if not near(start, cfg["hover"]):
                 recoverable = (
@@ -329,7 +379,7 @@ def operate(mode, plan_path, station, arm, binding):
             reference = cfg.get("bottle_xyz")
             if reference:
                 target = observe(station)
-                if sum((target[k] - reference[k]) ** 2 for k in "xyz") ** .5 > .020:
+                if sum((target[k] - reference[k]) ** 2 for k in "xyz") ** 0.5 > 0.020:
                     raise RuntimeError("瓶身深度位置与本车示范位置不一致")
         if not near(positions(replay.sample()), cfg["hover"]):
             raise RuntimeError("开爪高位反馈与示范不符")
@@ -356,14 +406,31 @@ def operate(mode, plan_path, station, arm, binding):
             final = positions(replay.sample())
             if not near(final, cfg["hover"]):
                 raise RuntimeError("空载回放结束姿态未回到起点")
-            save_record(dry_report, {"plan_sha256": fingerprint, "mode": mode,
-                                    "lift": measured, "final": final,
-                                    "minimum_voltage": replay.minimum_voltage})
-            emit("【空载通过】", mode=mode, lift=measured, final=final, min_voltage=replay.minimum_voltage)
+            save_record(
+                dry_report,
+                {
+                    "plan_sha256": fingerprint,
+                    "mode": mode,
+                    "lift": measured,
+                    "final": final,
+                    "minimum_voltage": replay.minimum_voltage,
+                },
+            )
+            emit(
+                "【空载通过】",
+                mode=mode,
+                lift=measured,
+                final=final,
+                min_voltage=replay.minimum_voltage,
+            )
         else:
             camera.check(lifted=True)
-            emit("【抓瓶通过】", state=positions(replay.sample()), jaw_contact=replay.contact,
-                 min_voltage=replay.minimum_voltage)
+            emit(
+                "【抓瓶通过】",
+                state=positions(replay.sample()),
+                jaw_contact=replay.contact,
+                min_voltage=replay.minimum_voltage,
+            )
         success = True
     finally:
         replay.finish(success=success)

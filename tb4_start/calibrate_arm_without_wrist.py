@@ -44,13 +44,16 @@ class Calibration:
         self.wrist_max = max(self.wrist_max, wrist["pos"])
         self.wrist_current_peak = max(self.wrist_current_peak, abs(wrist["current_ticks"]))
         self.voltage_min = min(self.voltage_min, *(row["voltage"] for row in state.values()))
-        if wrist["goal"] != self.reference[WRIST]["goal"] or abs(wrist["pos"]-self.reference[WRIST]["pos"]) > 4:
+        if (
+            wrist["goal"] != self.reference[WRIST]["goal"]
+            or abs(wrist["pos"] - self.reference[WRIST]["pos"]) > 4
+        ):
             raise RuntimeError("14 号腕关节偏离参考位置")
         for axis, (lo, hi) in WINDOWS.items():
             pos = state[axis]["pos"]
-            if not lo-2 <= pos <= hi+2:
+            if not lo - 2 <= pos <= hi + 2:
                 raise RuntimeError(f"{axis} 号离开此前实测范围")
-            if axis != self.active and abs(pos-self.reference[axis]["pos"]) > 5:
+            if axis != self.active and abs(pos - self.reference[axis]["pos"]) > 5:
                 raise RuntimeError(f"非动作关节 {axis} 号出现位移")
         return state
 
@@ -63,11 +66,11 @@ class Calibration:
         self.write_target(axis, commanded)
         settled = []
         start = time.monotonic()
-        while time.monotonic()-start < 1.65:
+        while time.monotonic() - start < 1.65:
             state = self.read()
-            if time.monotonic()-start >= .85:
+            if time.monotonic() - start >= 0.85:
                 settled.append(state[axis]["pos"])
-            time.sleep(.04)
+            time.sleep(0.04)
         if len(settled) < 3:
             raise RuntimeError("位置反馈不足，无法确认末端稳定")
         return round(median(settled[-5:]))
@@ -76,20 +79,24 @@ class Calibration:
         self.active = axis
         self.read()
         attempts = [(goal, self.settle(axis, goal))]
-        gap = goal-attempts[0][1]
+        gap = goal - attempts[0][1]
         if abs(gap) > 5:
             if abs(gap) > 14:
                 raise RuntimeError(f"{axis} 号目标跟随不足且差距过大，不做反向补偿")
             # Backlash compensation: command past the goal by the observed gap,
             # clamped to this car's verified window.
-            corrected = max(WINDOWS[axis][0], min(WINDOWS[axis][1], goal+gap))
+            corrected = max(WINDOWS[axis][0], min(WINDOWS[axis][1], goal + gap))
             attempts.append((corrected, self.settle(axis, corrected)))
         actual = attempts[-1][1]
-        if abs(actual-goal) > 5:
+        if abs(actual - goal) > 5:
             raise RuntimeError(f"{axis} 号反向补偿后仍跟随不足")
-        sample = dict(goal=goal, position=actual, error=actual-goal,
-                      attempts=[dict(commanded=commanded, position=pos) for commanded, pos in attempts],
-                      compensated=len(attempts) > 1)
+        sample = dict(
+            goal=goal,
+            position=actual,
+            error=actual - goal,
+            attempts=[dict(commanded=commanded, position=pos) for commanded, pos in attempts],
+            compensated=len(attempts) > 1,
+        )
         self.waypoints.setdefault(str(axis), []).append(sample)
         emit("waypoint", axis=axis, **sample)
         return actual
@@ -100,7 +107,11 @@ class Calibration:
             return
         try:
             current = self.arm.read(axis, 132, 4)
-            if WINDOWS[axis][0] <= current <= WINDOWS[axis][1] and self.arm.read(axis, 64, 1) and not self.arm.read(axis, 70, 1):
+            if (
+                WINDOWS[axis][0] <= current <= WINDOWS[axis][1]
+                and self.arm.read(axis, 64, 1)
+                and not self.arm.read(axis, 70, 1)
+            ):
                 self.write_target(axis, current)
         except RuntimeError:
             pass
@@ -108,7 +119,7 @@ class Calibration:
     def calibrate(self, recover_elbow=False):
         if recover_elbow:
             elbow_home = 3047
-            if abs(self.reference[13]["pos"]-elbow_home)>5:
+            if abs(self.reference[13]["pos"] - elbow_home) > 5:
                 raise RuntimeError("13 号已离开上次停止位置附近，无法自动回到参考位")
             self.measure(13, elbow_home)
             self.reference[13] = self.read()[13]
@@ -116,39 +127,58 @@ class Calibration:
         goals = {i: self.reference[i]["goal"] for i in WINDOWS}
         if any(not WINDOWS[i][0] <= home <= WINDOWS[i][1] for i, home in goals.items()):
             raise RuntimeError("目前参考位不在此前已验证的范围")
-        if any(abs(row["pos"]-row["goal"]) > 4 for row in self.reference.values()):
+        if any(abs(row["pos"] - row["goal"]) > 4 for row in self.reference.values()):
             raise RuntimeError("关节尚未停稳")
         for _ in range(5):
             self.read()
-            time.sleep(.08)
+            time.sleep(0.08)
         axes = {}
         for axis in (15, 11, 13, 12):
             home = goals[axis]
             low, high = WINDOWS[axis]
-            positive = self.measure(axis, min(high, home+STEP[axis]))
+            positive = self.measure(axis, min(high, home + STEP[axis]))
             first_return = self.measure(axis, home)
-            negative = self.measure(axis, max(low, home-STEP[axis]))
+            negative = self.measure(axis, max(low, home - STEP[axis]))
             returned = self.measure(axis, home)
             self.active = None
-            resolved = positive-first_return >= 3 and first_return-negative >= 2
-            axes[axis] = dict(reference=returned, goal=home, positive=positive, negative=negative,
-                              return_error=returned-home, bidirectional_response=resolved)
+            resolved = positive - first_return >= 3 and first_return - negative >= 2
+            axes[axis] = dict(
+                reference=returned,
+                goal=home,
+                positive=positive,
+                negative=negative,
+                return_error=returned - home,
+                bidirectional_response=resolved,
+            )
             emit("axis_finished", axis=axis, **axes[axis])
         self.read()
         return axes
 
     def wrist_summary(self):
         origin = self.reference[WRIST]["pos"]
-        return dict(reference_ticks=origin, goal=self.reference[WRIST]["goal"],
-                    encoder_min=self.wrist_min, encoder_max=self.wrist_max,
-                    relative_degrees=[round(360*(v-origin)/4096,4) for v in (self.wrist_min,self.wrist_max)],
-                    peak_current_ticks=self.wrist_current_peak, torque=self.reference[WRIST]["torque"])
+        return dict(
+            reference_ticks=origin,
+            goal=self.reference[WRIST]["goal"],
+            encoder_min=self.wrist_min,
+            encoder_max=self.wrist_max,
+            relative_degrees=[
+                round(360 * (v - origin) / 4096, 4) for v in (self.wrist_min, self.wrist_max)
+            ],
+            peak_current_ticks=self.wrist_current_peak,
+            torque=self.reference[WRIST]["torque"],
+        )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="Run only the measured local motion window")
-    parser.add_argument("--recover-elbow", action="store_true", help="Return axis 13 to the measured reference after a local interruption")
+    parser.add_argument(
+        "--apply", action="store_true", help="Run only the measured local motion window"
+    )
+    parser.add_argument(
+        "--recover-elbow",
+        action="store_true",
+        help="Return axis 13 to the measured reference after a local interruption",
+    )
     args = parser.parse_args()
     if not args.apply:
         parser.error("--apply is required to perform the local calibration")
@@ -173,21 +203,43 @@ def main():
             calibration = Calibration(arm, station)
             try:
                 axes = calibration.calibrate(args.recover_elbow)
-                result = dict(version=1, kind="local_encoder_reference", recorded_at=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
-                              mac=mac, serial=device.name, drive_modes=arm.drive_modes,
-                              offsets={i:arm.read(i,20,4) for i in calibration.reference},
-                              axes=axes, wrist=calibration.wrist_summary(), waypoints=calibration.waypoints,
-                              samples=calibration.samples, minimum_voltage=calibration.voltage_min,
-                              cartesian_mapping_verified=False, full_grasp_verified=False)
+                result = dict(
+                    version=1,
+                    kind="local_encoder_reference",
+                    recorded_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    mac=mac,
+                    serial=device.name,
+                    drive_modes=arm.drive_modes,
+                    offsets={i: arm.read(i, 20, 4) for i in calibration.reference},
+                    axes=axes,
+                    wrist=calibration.wrist_summary(),
+                    waypoints=calibration.waypoints,
+                    samples=calibration.samples,
+                    minimum_voltage=calibration.voltage_min,
+                    cartesian_mapping_verified=False,
+                    full_grasp_verified=False,
+                )
                 with RECORD.open("x", encoding="utf-8") as stream:
                     json.dump(result, stream, ensure_ascii=False, indent=2)
                     stream.write("\n")
-                emit("saved", path=str(RECORD), axes=axes, wrist=result["wrist"], samples=result["samples"],
-                     minimum_voltage=result["minimum_voltage"], cartesian_mapping_verified=False)
+                emit(
+                    "saved",
+                    path=str(RECORD),
+                    axes=axes,
+                    wrist=result["wrist"],
+                    samples=result["samples"],
+                    minimum_voltage=result["minimum_voltage"],
+                    cartesian_mapping_verified=False,
+                )
             except BaseException as error:
                 calibration.stop_active()
-                emit("stopped", reason=str(error) or type(error).__name__, wrist=calibration.wrist_summary(),
-                     waypoints=calibration.waypoints, minimum_voltage=calibration.voltage_min)
+                emit(
+                    "stopped",
+                    reason=str(error) or type(error).__name__,
+                    wrist=calibration.wrist_summary(),
+                    waypoints=calibration.waypoints,
+                    minimum_voltage=calibration.voltage_min,
+                )
                 raise
     finally:
         if arm:

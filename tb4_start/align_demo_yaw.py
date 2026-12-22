@@ -11,7 +11,19 @@ import numpy as np
 import rclpy
 from rclpy.signals import SignalHandlerOptions
 
-from demo_pick import Arm, Camera, IDS, ROOT, Replay, Station, emit, identity, near, port, positions
+from demo_pick import (
+    Arm,
+    Camera,
+    IDS,
+    ROOT,
+    Replay,
+    Station,
+    emit,
+    identity,
+    near,
+    port,
+    positions,
+)
 
 
 def track_gripper(before, after):
@@ -49,8 +61,11 @@ def main():
         with (ROOT / "keyboard.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             arm = Arm(device)
-            binding = {"serial": device.name, "modes": {str(i): arm.drive_modes[i] for i in IDS},
-                       "offsets": {str(i): arm.read(i, 20, 4) for i in IDS}}
+            binding = {
+                "serial": device.name,
+                "modes": {str(i): arm.drive_modes[i] for i in IDS},
+                "offsets": {str(i): arm.read(i, 20, 4) for i in IDS},
+            }
             if binding != cfg["binding"]:
                 raise RuntimeError("机械臂身份和示范标定不匹配")
             replay = Replay(arm, station)
@@ -68,8 +83,13 @@ def main():
             cv2.imwrite(str(args.output / "after.jpg"), after_img)
             after = positions(replay.sample())
             dx, dy, score = track_gripper(before_img, after_img)
-            result = {"before": before, "after": after, "tip_dx_pixels": dx,
-                      "tip_dy_pixels": dy, "image_match": score}
+            result = {
+                "before": before,
+                "after": after,
+                "tip_dx_pixels": dx,
+                "tip_dy_pixels": dy,
+                "image_match": score,
+            }
             (args.output / "alignment.json").write_text(json.dumps(result, indent=2) + "\n")
             emit("【底座调整记录】", **result)
             completed = True

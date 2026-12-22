@@ -190,9 +190,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if (
-            not self.valid_host() or self.path != "/api/control"
+            not self.valid_host()
+            or self.path != "/api/control"
             or self.headers.get("Origin") != f"http://{self.server.host}"
-            or not secrets.compare_digest(self.headers.get("X-Arm-Token", ""), self.server.token)
+            or not secrets.compare_digest(
+                self.headers.get("X-Arm-Token", ""), self.server.token
+            )
         ):
             return self.reply(403, {"error": "控制请求被拒绝"})
         try:
@@ -230,13 +233,17 @@ def serve(port_number):
     try:
         station.ready()
         station.node.create_subscription(
-            CompressedImage, "/oakd/rgb/preview/image_raw/compressed",
-            operator.image, qos_profile_sensor_data,
+            CompressedImage,
+            "/oakd/rgb/preview/image_raw/compressed",
+            operator.image,
+            qos_profile_sensor_data,
         )
         with (ROOT / "keyboard.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             arm = Arm(device)
-            directory = ROOT / "reports" / datetime.now(timezone.utc).strftime("arm_web_%Y%m%d_%H%M%S")
+            directory = (
+                ROOT / "reports" / datetime.now(timezone.utc).strftime("arm_web_%Y%m%d_%H%M%S")
+            )
             directory.mkdir(parents=True)
             capture = Capture(operator, directory)
             with Server(("127.0.0.1", port_number), Handler) as server:
@@ -244,7 +251,11 @@ def serve(port_number):
                 server.host = f"127.0.0.1:{port_number}"
                 server.token, server.nonce = secrets.token_hex(24), secrets.token_hex(24)
                 page = (ROOT / "arm_web.html").read_text(encoding="utf-8")
-                server.page = page.replace("__TOKEN__", server.token).replace("__NONCE__", server.nonce).encode()
+                server.page = (
+                    page.replace("__TOKEN__", server.token)
+                    .replace("__NONCE__", server.nonce)
+                    .encode()
+                )
                 thread = threading.Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 print(f"http://{server.host}/  {directory}", flush=True)

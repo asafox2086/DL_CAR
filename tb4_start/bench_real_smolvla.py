@@ -14,20 +14,36 @@ import numpy as np
 import rclpy
 from rclpy.signals import SignalHandlerOptions
 
-from demo_pick import Arm, Camera, IDS, ROOT, Replay, Station, emit, identity, near, port, positions
+from demo_pick import (
+    Arm,
+    Camera,
+    IDS,
+    ROOT,
+    Replay,
+    Station,
+    emit,
+    identity,
+    near,
+    port,
+    positions,
+)
 
 
 def localize(camera, image, *, lifted=False):
     anchor_x, anchor_y = camera.origin
     y0 = anchor_y - (61 if lifted else 22)
     x0 = anchor_x - 30
-    _, score, _, (x, y) = cv2.minMaxLoc(cv2.matchTemplate(
-        image[y0:249, x0:anchor_x+75], camera.template, cv2.TM_CCOEFF_NORMED,
-    ))
+    _, score, _, (x, y) = cv2.minMaxLoc(
+        cv2.matchTemplate(
+            image[y0:249, x0 : anchor_x + 75],
+            camera.template,
+            cv2.TM_CCOEFF_NORMED,
+        )
+    )
     x, y = x + x0, y + y0
-    if score < (.55 if lifted else .64):
+    if score < (0.55 if lifted else 0.64):
         raise ValueError(f"瓶身复核未通过，标签 {(x, y)} 匹配 {score:.3f}")
-    if abs(x-anchor_x) > 16 or (not lifted and not anchor_y-14 <= y <= anchor_y+10):
+    if abs(x - anchor_x) > 16 or (not lifted and not anchor_y - 14 <= y <= anchor_y + 10):
         raise ValueError(f"瓶身标签 {(x, y)} 超出本次可测范围")
     return (x, y, float(score))
 
@@ -39,7 +55,7 @@ def visible(camera, *, count=1, lifted=False):
             return frames, [localize(camera, frame, lifted=lifted) for frame in frames]
         except ValueError as error:
             reason = error
-            time.sleep(.4)
+            time.sleep(0.4)
     raise RuntimeError(str(reason))
 
 
@@ -55,11 +71,13 @@ def infer(image, ticks, cfg, url, seed):
         raise RuntimeError("没有取得模型的 RGB 图像")
     packet = json.dumps({"rgb": base64.b64encode(jpeg).decode(), "state": state, "seed": seed})
     request = Request(url, data=packet.encode(), headers={"Content-Type": "application/json"})
-    with urlopen(request, timeout=4.) as response:
+    with urlopen(request, timeout=4.0) as response:
         reply = np.asarray(json.loads(response.read(20_000))["actions"], dtype=np.float64)
     if reply.shape != (6, 6) or not np.isfinite(reply).all():
         raise ValueError("模型动作格式不匹配")
-    raw = np.column_stack((reply[:, :4] * scale + hover, reply[:, 4:].mean(axis=1) * jaw_width + jaw_min))
+    raw = np.column_stack(
+        (reply[:, :4] * scale + hover, reply[:, 4:].mean(axis=1) * jaw_width + jaw_min)
+    )
     return np.rint(raw).astype(int)
 
 
@@ -119,10 +137,18 @@ def execute(replay, camera, cfg, endpoint, output, *, probe=False):
             actual = np.asarray(positions(replay.sample()))
             actions = infer(frame, actual, cfg, endpoint, seed=1214)
             command = candidate(actual, actions, cfg)
-            log.write(json.dumps({
-                "step": step, "actual": actual.tolist(), "actions": actions.tolist(),
-                "issued_goal": None if probe else command, "label_xy": xy,
-            }) + "\n")
+            log.write(
+                json.dumps(
+                    {
+                        "step": step,
+                        "actual": actual.tolist(),
+                        "actions": actions.tolist(),
+                        "issued_goal": None if probe else command,
+                        "label_xy": xy,
+                    }
+                )
+                + "\n"
+            )
             log.flush()
             if probe:
                 emit("【模型只读预检】", proposed=command, actual=actual.tolist())
@@ -144,8 +170,11 @@ def execute(replay, camera, cfg, endpoint, output, *, probe=False):
     if grip_elbow is None:
         replay.move("退回时张开夹爪", 15, cfg["hover"][4])
         reset_hover(replay, cfg)
-        return {"result": "no_grip", "label_xy": reference_xy,
-                "elapsed_s": round(time.monotonic() - began, 1)}
+        return {
+            "result": "no_grip",
+            "label_xy": reference_xy,
+            "elapsed_s": round(time.monotonic() - began, 1),
+        }
 
     # As with replay, use a common bounded lift to verify the achieved grip.
     replay.move("统一验证抬升", 13, cfg["lift_elbow"])
@@ -153,10 +182,13 @@ def execute(replay, camera, cfg, endpoint, output, *, probe=False):
     if any(abs(x - reference_xy[0]) > 8 or reference_xy[1] - y < 22 for x, y, _ in measured):
         raise RuntimeError("夹持后未确认瓶身随夹爪上移")
     cv2.imwrite(str(output / "lift.jpg"), final[-1])
-    result = {"result": "success", "label_xy": reference_xy,
-              "lifted_label_xy": [list(p[:2]) for p in measured],
-              "elapsed_s": round(time.monotonic() - began, 1),
-              "minimum_voltage": replay.minimum_voltage}
+    result = {
+        "result": "success",
+        "label_xy": reference_xy,
+        "lifted_label_xy": [list(p[:2]) for p in measured],
+        "elapsed_s": round(time.monotonic() - began, 1),
+        "minimum_voltage": replay.minimum_voltage,
+    }
     (output / "result.json").write_text(json.dumps(result, indent=2))
     emit("【SmolVLA 实抓通过】", **result)
     replay.move("沿验证路径放下", 13, grip_elbow)
@@ -196,29 +228,44 @@ def main():
         with (ROOT / "keyboard.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             arm = Arm(device)
-            binding = {"serial": device.name, "modes": {str(i): arm.drive_modes[i] for i in IDS},
-                       "offsets": {str(i): arm.read(i, 20, 4) for i in IDS}}
+            binding = {
+                "serial": device.name,
+                "modes": {str(i): arm.drive_modes[i] for i in IDS},
+                "offsets": {str(i): arm.read(i, 20, 4) for i in IDS},
+            }
             if binding != cfg["binding"]:
                 raise RuntimeError("机械臂身份和标定不匹配")
-            camera = Camera(station, args.plan.with_name("reference.jpg"), cfg.get("image_origin", (167, 198)))
+            camera = Camera(
+                station,
+                args.plan.with_name("reference.jpg"),
+                cfg.get("image_origin", (167, 198)),
+            )
             replay = Replay(arm, station)
             if args.recover_open:
                 state = replay.sample()
                 current = positions(state)
                 hover = cfg["hover"]
-                if (not near(current[:2], hover[:2])
-                        or not cfg["release_low_elbow"] - 8 <= current[2] <= hover[2] + 12
-                        or not hover[3] - 12 <= current[3] <= cfg["aligned_wrist"] + 12
-                        or not 2800 <= current[4] <= hover[4] + 12
-                        or abs(state[15]["current_ticks"]) > 12):
+                if (
+                    not near(current[:2], hover[:2])
+                    or not cfg["release_low_elbow"] - 8 <= current[2] <= hover[2] + 12
+                    or not hover[3] - 12 <= current[3] <= cfg["aligned_wrist"] + 12
+                    or not 2800 <= current[4] <= hover[4] + 12
+                    or abs(state[15]["current_ticks"]) > 12
+                ):
                     raise RuntimeError("无法确认当前处于录制过的开爪接近区")
                 visible(camera, count=3)
                 replay.move("先张开夹爪", 15, hover[4])
                 reset_hover(replay, cfg)
                 result = {"result": "recovered", "state": positions(replay.sample())}
             else:
-                result = execute(replay, camera, cfg, "http://127.0.0.1:19072/predict",
-                                 args.output, probe=args.probe)
+                result = execute(
+                    replay,
+                    camera,
+                    cfg,
+                    "http://127.0.0.1:19072/predict",
+                    args.output,
+                    probe=args.probe,
+                )
             (args.output / "result.json").write_text(json.dumps(result, indent=2))
             completed = True
             emit("【试次结果】", **result)
@@ -226,7 +273,9 @@ def main():
         emit("【试次停止】", reason=str(error))
         result_file = args.output / "result.json"
         if not result_file.exists():
-            result_file.write_text(json.dumps({"result": "stopped", "reason": str(error)}, ensure_ascii=False))
+            result_file.write_text(
+                json.dumps({"result": "stopped", "reason": str(error)}, ensure_ascii=False)
+            )
         raise SystemExit(2) from None
     finally:
         if replay:
