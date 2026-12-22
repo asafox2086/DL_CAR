@@ -1,5 +1,7 @@
 # 第 3 组小车交接指南
 
+> **当前使用 5 号车**　请先看[专用连接指南](car5.md)，双击根目录的 `5号车.cmd`。以下 Login.cmd、旧配置与六步示教对应原车。
+
 [原始资料与旧版报告](../archive/README.md) · [4,098 项交接清单](../archive/资料清单.csv) · [历史文件还原工具](../tools/restore_materials.py)
 
 **先选入口。** 看结果用[14 页报告](../report/report.pdf)、[六关进度](progress.md)和[视频与实测记录](../README.md)。现场操作从下方第 1 节开始。每位组员在自己的电脑上接入同一台车，沿用车上的配置和六步示教。
@@ -8,7 +10,7 @@
 
 ## 1　从解压到第一次登录
 
-**本组私有仓库的快速入口**　仓库已包含 `.local/team.json`、`.local/turtlebot` 和 `.local/组内原件`。连接实验室网络，克隆到本机可写目录后在仓库根目录双击 [Login.cmd](../Login.cmd)，按提示输入小车课堂口令和验证信息。这个入口只用 Windows PowerShell 和系统 OpenSSH 客户端。口令位置见下方“密码登录小车”。
+**旧车的快速入口**　仓库已包含 `.local/team.json`、`.local/turtlebot` 和 `.local/组内原件`。连接实验室网络，克隆到本机可写目录后在仓库根目录双击 [Login.cmd](../Login.cmd)，按提示输入小车课堂口令和验证信息。这个入口只用 Windows PowerShell 和系统 OpenSSH 客户端。口令位置见下方“密码登录小车”。
 
 使用实验模块时，再准备 Python 3.9 及以上（建议 3.12）。在包含 `tools`、`code`、`report` 的 **DL_CAR 根目录**打开 PowerShell。每个窗口都从这个位置执行命令。建议选较短的目录名，避免旧版解压程序截断路径。
 
@@ -20,7 +22,7 @@ python -m pip install cryptography Pillow imageio-ffmpeg numpy
 
 | 手上的资料 | 接入方法 |
 |---|---|
-| 本组私有仓库，已含 `.local/team.json`、`.local/turtlebot`、`.local/组内原件` | 直接双击 `Login.cmd` 登录。运行实验模块前用 `python tools/prepare_team.py --check` 核对工具。 |
+| 旧车交接目录，已含 `.local/team.json`、`.local/turtlebot`、`.local/组内原件` | 直接双击 `Login.cmd` 登录。运行实验模块前用 `python tools/prepare_team.py --check` 核对工具。 |
 | 公开镜像或只拿到 ZIP 的旧副本 | 从 GitHub Release 的 `DL_CAR_group3_unlock.key` 取得解锁文件，保存在 **DL_CAR 文件夹外**。下例按它与 DL_CAR 文件夹同级编写。 |
 | 只复核结果 | 直接运行 `python code/verify.py`。报告、照片、录像、测量数据及代码均能独立查阅。 |
 
@@ -151,4 +153,4 @@ exit
 - `.local/turtlebot/AtlasTrial/<场次>/` 含 `Atlas.mp4`、`frames.csv`、`detections.jsonl`、`complete.json` 和 `rgb/`。`seq` 对应源帧，`source_ns` 对应拍摄时刻。巡航导出见 `mission_evidence`，车端报告见 `~/tb4_start/reports/`。
 - 既有小车交接使用 `Login`、`Enroll` 和 `Check` 即可。重新部署属于设备维护。先备份车端 `identity.json`、`arm_config.json`、示教、场景、任务区域、地图和报告。检查 `prepare.sh` 的开机归位安装逻辑与服务状态，避免启动时改变机械臂行为。`fixtures`、`随车配置留档` 和历史脚本用于对照。
 - 既有板卡使用课堂 YOLO 服务。`PrepareAtlas.ps1`、`DeployAtlas.ps1` 属于其他安装环境，详见[原包说明](kit/)。单次工位工具 `WristTeach.ps1`、`station_keys.py` 的条件取决于旧版本和姿态，日常接手统一走 `BottleGuide`。
-- 更新项目时保留 `.local`，成员私钥在当前 Windows 账户目录。本仓库为组内私有仓库，`.local` 已纳入版本管理；不要修改为公开仓库或转发到公开位置。组内解锁文件已归档在 GitHub Release，个人私钥、令牌不进入 Git。
+- 更新项目时保留个人录像，成员私钥存放在当前 Windows 账户目录。设备授权资料由获授权的组员单独管理。

@@ -16,11 +16,23 @@
 
 2026 年 12 月，第 3 组用 TurtleBot 4、OAK-D、机械臂和 Atlas 200I DK A2 做了空瓶识别与定点抓放实验。车载相机提供彩色图和深度图，Atlas 标出瓶子，车端把瓶壁上的测量点换算到底盘坐标系。停车后，机械臂按本车示教的六步路径下探、夹持、抬升，再把瓶子放回原处。
 
+## 当前使用 5 号车（资产编号 23009403）
+
+**[5 号车连接、识别及原车示教接续](docs/car5.md)**　接入实验室内网后，在 Windows 双击 [5号车.cmd](5号车.cmd)。新电脑先选 **1 登记公钥**，再选 **2 登录** 或 **3 综合自检**。无线地址为 `ubuntu@10.255.0.248`。组内 Atlas 为 `lab_c1g03@10.254.30.107`，端口 2222。根目录的 `Login.cmd` 对应旧车。
+
+| 入口 | 用途 |
+| --- | --- |
+| 4 | 检查 Atlas 识别 |
+| 5、6 | 比对 5 号车原有的定点示教，取回原工位参考图 |
+| 7、8 | 查看巡航配置文件及完整实验菜单 |
+
+12 月 22 日无线复测通过雷达、RGB-D、五轴通信和 Atlas 推理。5 号车原有定点抓放成功记录。自动巡航另需本车配置，详见[靠近、抓取和投放](docs/car5.md#自动靠近抓取和投放)。
+
 ## 新组员从这里开始
 
 **同步实验进度**　已有仓库的成员在根目录运行 `git pull --ff-only`，随后查看[六关进度](docs/progress.md)和[交班记录](docs/session.md)。[历史资料索引](archive/README.md)可查原版上手说明、旧报告、原始视频、制作脚本及 4,098 项交接清单。
 
-**直接开始**　本仓库是第 3 组私有仓库，已包含设备配置 `.local/team.json`、本机控制工具 `.local/turtlebot` 和私密课程原件 `.local/组内原件`，不需要再另行索取完整 ZIP 或解锁文件。接入实验室网络后，在仓库根目录双击 [Login.cmd](Login.cmd)，按提示输入小车课堂口令和验证信息。登录后按[交接指南](docs/README.md)用 `.\tools\team.ps1 -Action Enroll` 登记本机公钥，再用 `-Action Check` 检查部署。
+**选择车辆**　使用 5 号车请按[新车指南](docs/car5.md)操作。复核第 3 组原有实验时使用[旧车交接指南](docs/README.md)和原始记录。
 
 **[交接指南](docs/README.md)** 提供新电脑配置、实车连接、识别与示教流程、录像导出和中断接续。按 [任务书与操作手册](docs/course/) 查验收要求，按 [随车说明和识别指南](docs/kit/) 查具体模块。
 
@@ -37,7 +49,7 @@
 
 [按手册和报告页码查源码](code/)　·　[车端与机械臂](code/turtlebot/)　·　[采集和仿真](code/experiments/)　·　[复现四段录像](code/media/)
 
-要跟一遍空瓶抓放，可依次查看 [Atlas 推理桥](code/turtlebot/robot/atlas_bridge.py)、[三维定位](code/turtlebot/robot/bottle_localize.py)、[示教记录](code/turtlebot/fixtures/teaching/bottle_pick_profile.json)、[抓放程序](code/turtlebot/robot/bottle_pick.py)和[逐帧结果](data/trial/)。仓库根目录运行 `python code/verify.py`，可在电脑上复核报告数据、程序摘要和示教记录。车载检测使用本组 Atlas 服务上的 YOLOv5s-COCO，后端为 AscendCL。本组私有仓库已包含实际设备配置和 `.local/turtlebot`；个人 SSH 私钥由每台电脑自行生成，不进入仓库。
+要跟一遍空瓶抓放，可依次查看 [Atlas 推理桥](code/turtlebot/robot/atlas_bridge.py)、[三维定位](code/turtlebot/robot/bottle_localize.py)、[示教记录](code/turtlebot/fixtures/teaching/bottle_pick_profile.json)、[抓放程序](code/turtlebot/robot/bottle_pick.py)和[逐帧结果](data/trial/)。仓库根目录运行 `python code/verify.py`，可在电脑上复核报告数据、程序摘要和示教记录。车载检测使用本组 Atlas 服务上的 YOLOv5s-COCO，后端为 AscendCL。5 号车工具单独生成在 .car5 目录。个人 SSH 私钥由每台电脑自行生成。
 
 ## 先看识别
 

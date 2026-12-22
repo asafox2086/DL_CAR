@@ -20,3 +20,5 @@
 /access/*.bin binary
 /tools/*.py text eol=lf
 /Login.cmd text eol=crlf
+/5号车.cmd text eol=crlf
+/tools/car5/** text eol=lf

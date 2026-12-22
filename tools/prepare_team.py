@@ -54,10 +54,11 @@ def validate(cfg):
     return template
 
 
-def build_files(cfg):
+def build_files(cfg, *, robot_overlay=None):
     template = validate(cfg)
     subst = {template[k].encode(): cfg[k].encode() for k in template if k != "robot_ed25519"}
-    manifest = json.loads((KIT / "robot/SHA256.json").read_bytes())
+    robot_dir = robot_overlay or KIT / "robot"
+    manifest = json.loads((robot_dir / "SHA256.json").read_bytes())
     scripts = [p.name for p in KIT.iterdir() if p.is_file()
                and p.suffix in {".py", ".cmd", ".ps1", ".service"}
                and not p.name.startswith("test_")
@@ -67,7 +68,14 @@ def build_files(cfg):
     result = {}
     for path in names:
         source = KIT / path
-        if source.is_symlink() or not source.resolve().is_relative_to(KIT.resolve()):
+        allowed = KIT
+        if path.startswith("robot/") and robot_overlay is not None:
+            if Path(path).name != path[len("robot/"):]:
+                raise ValueError("车端清单只接受文件名。")
+            override = robot_overlay / source.name
+            if override.is_file():
+                source, allowed = override, robot_overlay
+        if source.is_symlink() or not source.resolve().is_relative_to(allowed.resolve()):
             raise ValueError("源文件路径超出工具包。")
         data = source.read_bytes()
         if path.startswith("robot/") and digest(data) != manifest[source.name]:
@@ -94,12 +102,12 @@ def build_files(cfg):
     return result
 
 
-def prepare(local=LOCAL, check=False):
+def prepare(local=LOCAL, check=False, *, robot_overlay=None):
     config = local / "team.json"
     if not config.is_file():
         raise ValueError("缺少 .local/team.json，请从组内交接包取得本组登记表。")
     cfg = json.loads(config.read_bytes())
-    files = build_files(cfg)
+    files = build_files(cfg, robot_overlay=robot_overlay)
     target = local / "turtlebot"
     if target.is_symlink():
         raise ValueError("工具目录不能是符号链接。")
@@ -119,7 +127,7 @@ def prepare(local=LOCAL, check=False):
     for label in ("robot", "atlas"):
         raw = public_key(cfg[label + "_ed25519"])
         print(label, "SHA256:" + base64.b64encode(sha256(raw).digest()).decode().rstrip("="))
-    print(f"本地工具已核对，共 {len(files)} 份文件。现场数据目录为 .local/turtlebot/。")
+    print(f"本地工具已核对，共 {len(files)} 份文件。现场数据目录为 {target}。")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 ﻿[CmdletBinding(DefaultParameterSetName='Setup')]
 param(
+    [string]$Car5Address,
     [Parameter(ParameterSetName='Setup')]
     [ValidateSet('Info','Login','Enroll','Check')]
     [string]$Action = 'Info',
@@ -12,6 +13,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $localFolder = Join-Path $root '.local'
+if ($Car5Address) {
+    & python.exe -B (Join-Path $PSScriptRoot 'car5\prepare.py') --address $Car5Address
+    if ($LASTEXITCODE -ne 0) { throw '5 号车工具准备失败，请检查配置和源码。' }
+    $localFolder = Join-Path $root ".car5\$Car5Address"
+}
 $kit = Join-Path $localFolder 'turtlebot'
 $loginOnly = $PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Login'
 $cfgFile = Join-Path $localFolder 'team.json'
@@ -30,7 +36,7 @@ if ($loginOnly) {
     if ($cfg.robot_ed25519 -isnot [string] -or $cfg.robot_ed25519 -cnotmatch '\Assh-ed25519\x20AAAAC3NzaC1lZDI1NTE5AAAAI[A-Za-z0-9+/]{43}\z') {
         throw '请核对组内资料中的小车主机公钥。'
     }
-} else {
+} elseif (!$Car5Address) {
     $python = (Get-Command python.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     & $python -B (Join-Path $PSScriptRoot 'prepare_team.py') --check
     if ($LASTEXITCODE -ne 0) { throw '请在仓库根目录先运行 python tools/prepare_team.py。' }
@@ -66,6 +72,7 @@ if ($lines.Count -eq 0 -and ($enroll -or $loginOnly)) {
     $lines = @(& ssh-keygen.exe -F $env:TB4_ROBOT_IP -f $knownHosts)
     if ($LASTEXITCODE -ne 0) { throw '小车公钥登记失败。' }
 }
+if (-not $lines.Count -and $Car5Address) { throw '请先双击 5号车.cmd 选择 1 登记本机公钥。' }
 if (-not $lines.Count) { throw '首次使用请运行 .\tools\team.ps1 -Action Enroll。' }
 $hostKeys = @($lines | Where-Object { $_ -match '^\S+\s+ssh-ed25519\s+' } |
     ForEach-Object { ($_ -split '\s+')[2] } | Select-Object -Unique)
@@ -77,7 +84,12 @@ if ($loginOnly) {
         '-o','PreferredAuthentications=keyboard-interactive,password,publickey')
     if (Test-Path -LiteralPath $key -PathType Leaf) { $loginArgs += @('-i',$key) }
     Write-Host "登录 $target 。按提示输入课程口令或验证码。输入 exit 回到 Windows。"
-    & ssh.exe @loginArgs $target
+    if ($Car5Address) {
+        $check = "grep -Fxq '$($cfg.wlan_mac)' /sys/class/net/wlan0/address && test -s ~/tb4_start/car_arm_status.py || exit 92; exec bash -l"
+        & ssh.exe @loginArgs -tt $target $check
+    } else {
+        & ssh.exe @loginArgs $target
+    }
     if ($LASTEXITCODE -ne 0) { throw '小车 SSH 登录或会话中断，请核对网络、账号和课堂登录方式。' }
     return
 }
@@ -98,7 +110,11 @@ if ($enroll) {
     if ($LASTEXITCODE -ne 0) { throw '请核对课堂账号、车身登记和已有部署，公钥登记中断。' }
     & ssh.exe @login -o PasswordAuthentication=no -o PreferredAuthentications=publickey -T $target 'echo SSH_KEY_OK'
     if ($LASTEXITCODE -ne 0) { throw '请核对本机公私钥配对和密钥口令。' }
-    Write-Host '本机密钥登录已验证。设置了密钥口令时，请先用 ssh-add 加载。下一步运行 .\tools\team.ps1 -Action Check。'
+    if ($Car5Address) {
+        Write-Host '5 号车公钥登录已验证。设置了密钥口令时请用 ssh-add 加载，下一步选择 3 综合自检。'
+    } else {
+        Write-Host '本机密钥登录已验证。设置了密钥口令时，请先用 ssh-add 加载。下一步运行 .\tools\team.ps1 -Action Check。'
+    }
     return
 }
 if (-not (Test-Path -LiteralPath $key -PathType Leaf)) { throw '请先用 Enroll 登记本机公钥。' }
