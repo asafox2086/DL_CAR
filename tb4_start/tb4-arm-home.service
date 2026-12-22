@@ -1,0 +1,17 @@
+[Unit]
+Description=TurtleBot4 commissioned arm start position
+After=turtlebot4.service discovery.service
+Wants=turtlebot4.service discovery.service
+ConditionPathExists=/home/ubuntu/tb4_start/arm_config.json
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/tb4_start
+ExecStart=/bin/bash /home/ubuntu/tb4_start/run.sh arm-home-wait
+RemainAfterExit=yes
+TimeoutStartSec=120
+TimeoutStopSec=8
+
+[Install]
+WantedBy=multi-user.target

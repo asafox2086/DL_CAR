@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="arm-token" content="__TOKEN__">
+<title>TurtleBot 4 底盘控制</title>
+<style nonce="__NONCE__">
+  *{box-sizing:border-box}body{margin:0;background:#13191c;color:#e9eff2;font:16px system-ui,sans-serif}
+  main{max-width:1020px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}h1{font-size:25px;margin:0}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:#20292e;border:1px solid #3e5058;border-radius:12px;padding:16px}
+  h2{font-size:18px;margin:0 0 12px}img{width:100%;aspect-ratio:1;object-fit:contain;background:#101618;border-radius:7px}
+  #status{color:#a1e1c8;font-weight:600}#notice{color:#f1cca0;min-height:48px}
+  .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px auto;max-width:340px}
+  button{font:inherit;padding:12px;min-height:55px;border:1px solid #526771;border-radius:8px;background:#2a404a;color:#f0f5f6;touch-action:none;user-select:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+  button[data-held=true]{background:#256f61;border-color:#9be2d2}#stop{background:#733b3b}#start{background:#92dfbd;color:#122821;font-weight:650;width:100%}
+  #up{grid-column:2}#left{grid-column:1;grid-row:2}#stop{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}#down{grid-column:2;grid-row:3}
+  .meta{font-variant-numeric:tabular-nums;color:#c7d1d6;margin:10px 0}label{display:flex;gap:8px;align-items:flex-start}input{margin-top:4px;accent-color:#8ed3be}
+  @media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:12px}img{aspect-ratio:4/3}}
+</style>
+</head>
+<body><main>
+<header><h1>TurtleBot 4 底盘控制</h1><span id="status">连接中</span></header>
+<div class="layout">
+  <section><h2>实时相机</h2><img id="camera" alt="实时相机画面"></section>
+  <section><h2>手动驾驶</h2><div class="meta" id="battery">电量等待反馈</div>
+    <label><input type="checkbox" id="onsite">我在现场观察，车身及机械臂四周净空，线缆安全</label>
+    <p>保持按住按钮或 WASD 移动，松手即停。空格或 Esc 停止。</p>
+    <button id="start" disabled>启用操作</button>
+    <div class="pad">
+      <button id="up" disabled>↑ 前进</button>
+      <button id="left" disabled>← 左转</button>
+      <button id="stop">停止</button>
+      <button id="right" disabled>右转 →</button>
+      <button id="down" disabled>↓ 后退</button>
+    </div>
+    <div id="notice" role="status"></div>
+    <div class="meta">记录相机与底盘、机械臂反馈</div>
+  </section>
+</div></main>
+<script nonce="__NONCE__">
+const $=id=>document.getElementById(id), token=document.querySelector('meta[name=arm-token]').content;
+const client=crypto.randomUUID(), slots={1:$('up'),2:$('down'),3:$('left'),4:$('right')};
+let state=null, seq=0, held=null, timer=null, busy=false, owned=false;
+async function send(action,extra={},keepalive=false){
+  const result=await fetch('/api/control',{method:'POST',keepalive,headers:{'Content-Type':'application/json','X-Arm-Token':token},
+    body:JSON.stringify({action,client,sequence:++seq,issued:state?.issued,...extra})});
+  if(!result.ok)throw new Error((await result.json()).error);
+}
+async function pulse(){
+  if(!held||busy||!state?.ready||!owned)return;
+  busy=true;try{await send('jog',{key:held})}catch{release()}finally{busy=false}
+}
+function begin(key){
+  if(held||!owned||!state?.ready||!state.enabled)return;
+  held=key; slots[key].dataset.held='true'; pulse();timer=setInterval(pulse,65)
+}
+function release(){
+  if(!held)return;
+  slots[held].dataset.held='false'; held=null;clearInterval(timer);send('release',{},true).catch(()=>{})
+}
+function stop(){release();owned=false;send('disable',{},true).catch(()=>{});render()}
+for(const [key,button] of Object.entries(slots)){
+  button.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();button.setPointerCapture(event.pointerId);begin(key)});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>{if(held===key)release()})
+}
+const keys={w:'1',s:'2',a:'3',d:'4',ArrowUp:'1',ArrowDown:'2',ArrowLeft:'3',ArrowRight:'4'};
+document.addEventListener('keydown',event=>{
+  if(event.key===' '||event.key==='Escape'){event.preventDefault();stop();return}
+  if(!event.repeat&&keys[event.key]&&!event.target.matches('input,button')){event.preventDefault();begin(keys[event.key])}
+});
+document.addEventListener('keyup',event=>{if(keys[event.key]===held)release()});
+window.addEventListener('blur',release);window.addEventListener('pagehide',release);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+$('stop').onclick=stop;
+$('onsite').onchange=()=>{if(!$('onsite').checked)stop();render()};
+$('start').onclick=async()=>{try{await send('enable',{onsite:$('onsite').checked});owned=true;render()}catch(e){$('notice').textContent=e.message}};
+function render(){
+  $('status').textContent=state?.ready?(state.enabled?'可操作':'已连接'):'等待预检';
+  $('start').disabled=!state?.ready||state.enabled||!$('onsite').checked;
+  for(const button of Object.values(slots))button.disabled=!state?.ready||!state.enabled||!owned;
+  const b=state?.base?.battery, o=state?.base?.odom;
+  $('battery').textContent=b?('电量 '+b.percent.toFixed(0)+'%　'+b.voltage.toFixed(2)+' V'+(o?'　速度 '+o.linear.toFixed(2)+' m/s':'')):'电量等待反馈';
+  $('notice').textContent=state?.blocker||state?.notice||'';
+}
+async function refresh(){
+  try{const res=await fetch('/api/state',{signal:AbortSignal.timeout(700)});state=await res.json();if(!state.ready||!state.enabled)release()}
+  catch{release();state=null}
+  render();setTimeout(refresh,120)
+}
+function camera(){
+  const next=new Image();
+  next.onload=()=>{$('camera').src=next.src;setTimeout(camera,200)};
+  next.onerror=()=>setTimeout(camera,500);
+  next.src='/api/camera.jpg?'+Date.now();
+}
+refresh();camera();
+</script></body></html>
