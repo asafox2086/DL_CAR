@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import time
 
-DEMO = Path.home() / "tb4_group3_23009403/previous_install/reports/demo_pick_20261221"
+DEMO = Path.home() / "tb4_start/reports/demo_pick_20261221"
 PLAN_HASH = "fcb85bea4c6e855df4c1ec0c63464f3aa607bd6e15df838b34f2b6dde966e88e"
 REF_HASH = "a3505e2f870f23d72c6102932783d48df134113600f06f0a23adce6f5ecd6913"
 AXES = (11, 12, 13, 14, 15)

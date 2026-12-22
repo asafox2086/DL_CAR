@@ -13,19 +13,24 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $localFolder = Join-Path $root '.local'
-if ($Car5Address) {
-    & python.exe -B (Join-Path $PSScriptRoot 'car5\prepare.py') --address $Car5Address
-    if ($LASTEXITCODE -ne 0) { throw '5 号车工具准备失败，请检查配置和源码。' }
-    $localFolder = Join-Path $root ".car5\$Car5Address"
-}
 $kit = Join-Path $localFolder 'turtlebot'
 $loginOnly = $PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Login'
 $cfgFile = Join-Path $localFolder 'team.json'
+if ($Car5Address) {
+    if ($PSCmdlet.ParameterSetName -ne 'Setup' -or $Action -eq 'Check') {
+        throw '5 号车已恢复原版程序，请从 5号车.cmd 选择登录或自检。'
+    }
+    $cfgFile = Join-Path $PSScriptRoot 'car5\profile.json'
+}
 if (-not (Test-Path -LiteralPath $cfgFile -PathType Leaf)) {
     throw '请先使用组内完整 ZIP，或按 docs/README.md 用组内解锁文件还原资料。'
 }
 $cfg = Get-Content -LiteralPath $cfgFile -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($loginOnly) {
+if ($Car5Address) {
+    if ($cfg.wlan_mac -cne 'e4:5f:01:ce:fc:f7') { throw '5 号车身份不符。' }
+    $cfg.robot_address = $Car5Address
+}
+if ($loginOnly -or $Car5Address) {
     # The private ZIP supports password login on a stock Windows OpenSSH client.
     $ip = $null
     $address = [string]$cfg.robot_address
@@ -49,7 +54,8 @@ $key = Join-Path $env:USERPROFILE '.ssh\id_ed25519_tb4_start'
 if ($PSCmdlet.ParameterSetName -eq 'Setup' -and $Action -eq 'Info') {
     Write-Host '当前 PowerShell 已载入 TB4_ROBOT_IP、TB4_ATLAS_IP 和 TB4_ATLAS_USER。'
     Write-Host "小车 $target    板卡 $($cfg.atlas_user)@$($cfg.atlas_address)"
-    Write-Host "工具 $kit"
+    if ($Car5Address) { Write-Host '5 号车原车程序 ~/tb4_start' }
+    else { Write-Host "工具 $kit" }
     return
 }
 $required = @('ssh.exe','ssh-keygen.exe')
@@ -85,7 +91,7 @@ if ($loginOnly) {
     if (Test-Path -LiteralPath $key -PathType Leaf) { $loginArgs += @('-i',$key) }
     Write-Host "登录 $target 。按提示输入课程口令或验证码。输入 exit 回到 Windows。"
     if ($Car5Address) {
-        $check = "grep -Fxq '$($cfg.wlan_mac)' /sys/class/net/wlan0/address && test -s ~/tb4_start/car_arm_status.py || exit 92; exec bash -l"
+        $check = "grep -Fxq '$($cfg.wlan_mac)' /sys/class/net/wlan0/address && test -s ~/tb4_start/run.sh && test -s ~/tb4_start/demo_pick.py || exit 92; exec bash -l"
         & ssh.exe @loginArgs -tt $target $check
     } else {
         & ssh.exe @loginArgs $target
