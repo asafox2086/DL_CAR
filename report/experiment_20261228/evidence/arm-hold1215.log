@@ -1,0 +1,2 @@
+PARTIAL_HOLD {"11": {"pos": 5312, "goal": 5312, "torque": 0, "v": 12.0, "err": 0}, "12": {"pos": 1801, "goal": 1801, "torque": 1, "v": 11.8, "err": 0}, "13": {"pos": 692, "goal": 691, "torque": 1, "v": 11.9, "err": 0}, "14": {"pos": 1782, "goal": 1782, "torque": 1, "v": 11.9, "err": 0}, "15": {"pos": 3064, "goal": 3064, "torque": 1, "v": 11.9, "err": 0}}
+HOLD1215_OK

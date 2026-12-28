@@ -1,0 +1,6 @@
+SHOULDER_ENABLE_START 1196
+SHOULDER_STEP 4 1120 11.6 5
+SHOULDER_STEP 8 1041 11.7 -5
+SHOULDER_STEP 12 958 11.7 14
+SHOULDER_STEP 16 877 11.7 22
+SHOULDER_DONE {"11": {"pos": 2743, "goal": 2745, "torque": 1, "error": 0, "v": 12.0, "cur": 16}, "12": {"pos": 837, "goal": 835, "torque": 1, "error": 0, "v": 11.7, "cur": 7}, "13": {"pos": 1188, "goal": 1189, "torque": 1, "error": 0, "v": 11.8, "cur": 1}, "14": {"pos": 1197, "goal": 1197, "torque": 1, "error": 0, "v": 11.8, "cur": 0}, "15": {"pos": 3064, "goal": 3064, "torque": 1, "error": 0, "v": 11.8, "cur": 0}}

@@ -1,0 +1,37 @@
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 453, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 66.00000262260437, "voltage": 14.86400032043457}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "scan": {"valid_returns": 457, "frame": "rplidar_link"}, "dock": {"docked": false}, "hazards": {"count": 0, "types": [], "events": []}, "wheels": {"enabled": true}, "battery": {"percent": 66.00000262260437, "voltage": 14.86400032043457}}, "ready": true}
+【定位】{"x": 0.8819402895639039, "y": -0.0295371153582982, "z": 0.014136265199284681, "stamp_ns": 1798460560489466213, "bbox": [119, 134, 145, 200], "valid_points": 202, "pair_ms": 8.8, "method": "aligned_depth", "frames": 3, "spread_mm": 4.0, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【接近】本段 0.182 米。停车后重新定位 {"x": 0.6859402499864197, "y": -0.03499387968508641, "z": 0.006823104873751928, "stamp_ns": 1798460566901037520, "bbox": [119, 139, 152, 220], "valid_points": 190, "pair_ms": 13.2, "method": "aligned_depth", "frames": 3, "spread_mm": 4.2, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【接近】本段 0.106 米。停车后重新定位 {"x": 0.5699402533242798, "y": -0.03279699446089601, "z": 0.01450289391331605, "stamp_ns": 1798460571708717617, "bbox": [116, 146, 158, 239], "valid_points": 162, "pair_ms": 4.7, "method": "aligned_depth", "frames": 3, "spread_mm": 3.0, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【接近】远处阶段完成，累计 0.288 米，进入最后对准。
+【停车】瓶子在近处缺少雷达回波，停车后改用深度确认最终位置。
+ssh.exe : Traceback (most recent call last):
+所在位置 行:9 字符: 74
++ ... ytes($py)); & ssh.exe -i $key -o UserKnownHostsFile=$kh -o Identities ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "/home/ubuntu/tb4_start/bottle_approach.py", line 97, in finish_approach
+    _,_,final_x,final_y = track_bottle(drive,x,y,travelled)
+  File "/home/ubuntu/tb4_start/bottle_approach.py", line 46, in track_bottle
+    raise BottleEchoLost('目标回波不足，已停车')
+bottle_approach.BottleEchoLost: 目标回波不足，已停车
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/ubuntu/tb4_start/bottle_approach.py", line 144, in run
+    finish_approach(drive,observer,estimate)
+  File "<stdin>", line 5, in finish
+  File "/home/ubuntu/tb4_start/bottle_approach.py", line 102, in finish_approach
+    result = observe(drive,observer,since)
+  File "/home/ubuntu/tb4_start/bottle_approach.py", line 36, in observe
+    raise RuntimeError(observer.problem or f'未收到三帧一致的定位，最近观测：{list(observer.result)[-4:]}')
+RuntimeError: 画面中需要一个清楚的瓶子

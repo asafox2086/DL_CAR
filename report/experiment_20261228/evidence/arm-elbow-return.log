@@ -1,0 +1,10 @@
+BEFORE 13 691 691
+ssh.exe : Traceback (most recent call last):
+所在位置 行:38 字符: 74
++ ... ytes($py)); & ssh.exe -i $key -o UserKnownHostsFile=$kh -o Identities ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<stdin>", line 28, in <module>
+RuntimeError: elbow did not settle at 715, last 701

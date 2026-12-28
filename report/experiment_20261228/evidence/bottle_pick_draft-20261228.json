@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "binding": {
+    "mac": "e4:5f:01:ce:fc:f7",
+    "serial": "usb-FTDI_FT232R_USB_UART_AL02B92Q-if00-port0",
+    "modes": {
+      "11": 4,
+      "12": 4,
+      "13": 4,
+      "14": 4,
+      "15": 0
+    },
+    "offsets": {
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0
+    }
+  },
+  "jaw_open": 3056,
+  "jaw_closed": 2433,
+  "target": {
+    "x": 0.44194026214576726,
+    "y": -0.009062142939285284,
+    "z": 0.05426741113214839,
+    "stamp_ns": 1798466941359928626,
+    "bbox": [
+      105,
+      147,
+      156,
+      249
+    ],
+    "valid_points": 117,
+    "pair_ms": 20.6,
+    "method": "aligned_depth",
+    "frames": 3,
+    "spread_mm": 1.2,
+    "frame": "base_link",
+    "units": "m",
+    "point_type": "bottle_surface"
+  },
+  "poses": [
+    {
+      "11": 2747,
+      "12": 806,
+      "13": 1185,
+      "14": 1198,
+      "15": 3048
+    }
+  ]
+}

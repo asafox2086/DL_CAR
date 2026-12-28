@@ -1,0 +1,17 @@
+{
+  "method": "aligned_depth from /oakd/rgb/preview/image_raw + /oakd/stereo/image_raw",
+  "bbox_px": [
+    65,
+    145,
+    185,
+    249
+  ],
+  "x_m": 0.3249402485559082,
+  "y_m": -0.009828007017810725,
+  "z_m": 0.0760186491587519,
+  "valid_points": 66,
+  "pair_ms": 80.2,
+  "acceptance": "0.267 < x < 0.330 and |y - (-0.005)| <= 0.045",
+  "within_acceptance": true,
+  "note": "PICK_Y runtime calibration -0.005 m for measured camera/lidar lateral offset; source files unchanged and SHA256 manifest still 52/52."
+}

@@ -1,0 +1,19 @@
+{
+  "map_saved": "20261228_210303",
+  "map_size": [
+    96,
+    155
+  ],
+  "resolution_m": 0.14,
+  "map_fresh": true,
+  "camera_frame_revision": 85,
+  "scan_points": 356,
+  "scan_nearest_m": 0.18,
+  "atlas_status": "ok",
+  "atlas_model": "YOLOv5s-COCO",
+  "atlas_backend": "AscendCL",
+  "atlas_detections": 0,
+  "battery_percent": 39.0,
+  "battery_voltage": 14.28,
+  "docked": false
+}

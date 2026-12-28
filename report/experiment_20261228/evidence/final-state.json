@@ -1,0 +1,16 @@
+{
+  "time_local": "2026-12-28T20:53+08:00",
+  "odom_xy_yaw": [
+    0.548,
+    -0.828,
+    -1.365
+  ],
+  "linear_velocity": 0.0,
+  "angular_velocity": -0.0,
+  "battery_percent": 45.0,
+  "battery_voltage": 14.41,
+  "docked": false,
+  "latest_saved_map": "20261228_205043",
+  "velocity_zero": true,
+  "helper_processes_stopped": true
+}

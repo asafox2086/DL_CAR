@@ -1,0 +1,2 @@
+【检测】等待 Atlas 瓶子识别、配对深度及相机到底盘的坐标。
+【通过】瓶子相对底盘的三维位置（米） {"x": 0.8819402895639039, "y": -0.03169231774769643, "z": 0.009996186094452852, "stamp_ns": 1798460523629956729, "bbox": [119, 134, 146, 199], "valid_points": 204, "pair_ms": 10.3, "method": "aligned_depth", "frames": 3, "spread_mm": 6.8, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}

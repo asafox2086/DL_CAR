@@ -1,0 +1,2 @@
+SINGLE_START 697 target 733
+SINGLE_RESULT {'start': 697, 'target': 733, 'last': 719, 'moved': False, 'peak_current': 96, 'current_ticks': 95, 'voltage': 11.7, 'error': 0}

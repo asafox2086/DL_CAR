@@ -1,0 +1,9 @@
+{"text": "底盘状态发布配置", "settings": {"publish_hazard_msgs": true, "hazards_pub_fixed_period_ms": 250}}
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 504, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 61.000001430511475, "voltage": 14.690999984741211}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"scan": {"valid_returns": 501, "frame": "rplidar_link"}, "odom": {"linear": 0.0, "angular": 0.0}, "hazards": {"count": 0, "types": [], "events": []}, "wheels": {"enabled": true}, "dock": {"docked": false}, "battery": {"percent": 61.000001430511475, "voltage": 14.690999984741211}}, "ready": true}
+【停止】当前地图和雷达没有共同验证到可安全前进的探索点

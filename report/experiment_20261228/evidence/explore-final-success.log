@@ -1,0 +1,19 @@
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 500, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 46.99999988079071, "voltage": 14.413000106811523}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"scan": {"valid_returns": 492, "frame": "rplidar_link"}, "odom": {"linear": 0.0, "angular": 0.0}, "dock": {"docked": false}, "hazards": {"count": 0, "types": [], "events": []}, "wheels": {"enabled": true}, "battery": {"percent": 46.99999988079071, "voltage": 14.413000106811523}}, "ready": true}
+SPIN_DONE 6.315
+PLAN (0.0, 0.24)
+EXPLORE_SEGMENT 0.241 pose (0.408, -0.103, -1.38)
+NEXT_PLAN (0.0, 0.24)
+EXPLORE_SEGMENT 0.485 pose (0.475, -0.374, -1.388)
+NEXT_PLAN (0.0, 0.24)
+EXPLORE_SEGMENT 0.729 pose (0.532, -0.635, -1.389)
+NEXT_PLAN (0.0, 0.24)
+EXPLORE_SEGMENT 0.969 pose (0.576, -0.895, -1.384)
+EXPLORE_DONE total_m= 0.969
+【保存】等待实时 /map 消息。请保持 SLAM 运行。
+【完成】已保存 89×119 地图：/home/ubuntu/tb4_start/maps/20261228_205043

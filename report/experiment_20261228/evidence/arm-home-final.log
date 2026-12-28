@@ -1,0 +1,6 @@
+【检测】五个舵机 {"serial": "usb-FTDI_FT232R_USB_UART_AL02B92Q-if00-port0", "motors": {"11": {"torque": 1, "error": 0, "goal": 2745, "pos": 2743, "current_ticks": 17, "voltage": 12.0, "temp": 31}, "12": {"torque": 1, "error": 0, "goal": 835, "pos": 834, "current_ticks": 9, "voltage": 11.7, "temp": 29}, "13": {"torque": 1, "error": 0, "goal": 1189, "pos": 1190, "current_ticks": -3, "voltage": 11.8, "temp": 31}, "14": {"torque": 1, "error": 0, "goal": 1197, "pos": 1196, "current_ticks": 2, "voltage": 11.8, "temp": 29}, "15": {"torque": 1, "error": 0, "goal": 3064, "pos": 3064, "current_ticks": 0, "voltage": 11.8, "temp": 28}}}
+【通过】本车归位条件可用 {"home": {"11": 2745, "12": 806, "13": 1183, "14": 1197, "15": 3056}}
+【反馈】 {"id": 12, "before": 833, "target": 806, "actual": 807, "error": -1}
+【反馈】 {"id": 13, "before": 1190, "target": 1183, "actual": 1186, "error": -3}
+【反馈】 {"id": 15, "before": 3064, "target": 3056, "actual": 3056, "error": 0}
+【归位完成】 {"actual": {"11": 2742, "12": 807, "13": 1186, "14": 1196, "15": 3056}}
