@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T11:20:30.639409+00:00",
+  "status": "stopped",
+  "last_phase": "bottle_locked",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.417
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 11.544
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 12.837
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 12.851,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 14.971
+    }
+  ],
+  "finished_utc": "2026-12-29T11:21:00.970179+00:00",
+  "reason": "cannot unpack non-iterable NoneType object"
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T14:11:14.432741+00:00",
+  "status": "running",
+  "last_phase": "retry",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.43
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 12.093
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 12.629
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 12.645,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 25.296
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 31.21,
+      "reason": "too many values to unpack (expected 2)"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 31.807
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 42.518
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 43.266
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 43.276,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 44.227
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 49.245,
+      "reason": "too many values to unpack (expected 2)"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 49.845
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 62.483
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 63.146
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 63.163,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 64.181
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 68.463,
+      "reason": "too many values to unpack (expected 2)"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T07:14:49.084466+00:00",
+  "status": "interrupted",
+  "last_phase": "bottle_locked",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.396
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 7.925
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 9.467
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 9.493,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 10.727
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 13.619,
+      "reason": "瓶子比抓取目标更近，无法后退对准"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 14.209
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 22.976
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 24.583
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 24.596,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 26.924
+    }
+  ],
+  "finished_utc": "2026-12-30T07:15:31.193089+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

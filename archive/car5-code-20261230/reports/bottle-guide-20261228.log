@@ -1,0 +1,135 @@
+【现场示教】请全程观察。state 读取，locate 核对近处瓶身，j 关节 刻度 点动，jaw-open/jaw-closed/hover/step 记录，trial 首次试夹，q 退出保持。 {}
+抓取示教> 【关节】 {"motors": {"11": {"torque": 1, "error": 0, "goal": 2745, "pos": 2746, "current_ticks": -3, "voltage": 11.8, "temp": 29}, "12": {"torque": 1, "error": 0, "goal": 806, "pos": 807, "current_ticks": -4, "voltage": 11.6, "temp": 27}, "13": {"torque": 1, "error": 0, "goal": 1183, "pos": 1185, "current_ticks": -21, "voltage": 11.7, "temp": 29}, "14": {"torque": 1, "error": 0, "goal": 1197, "pos": 1197, "current_ticks": -1, "voltage": 11.7, "temp": 27}, "15": {"torque": 1, "error": 0, "goal": 3056, "pos": 3056, "current_ticks": 0, "voltage": 11.7, "temp": 26}}}
+抓取示教> 【三维定位】近距瓶身深度通过 {"x": 0.4419402621457672, "y": -0.009070739636331676, "z": 0.05825749365327648, "stamp_ns": 1798466717002383846, "bbox": [105, 141, 156, 249], "valid_points": 138, "pair_ms": 16.2, "method": "aligned_depth", "frames": 3, "spread_mm": 7.8, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "jaw-open", "pose": {"11": 2746, "12": 807, "13": 1185, "14": 1198, "15": 3056}, "points": 0}
+抓取示教> 【反馈】 {"id": 15, "before": 3056, "target": 3032, "actual": 3032, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 3032}
+抓取示教> 【反馈】 {"id": 15, "before": 3032, "target": 3007, "actual": 3007, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 3007}
+抓取示教> 【反馈】 {"id": 15, "before": 3007, "target": 2983, "actual": 2983, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2983}
+抓取示教> 【反馈】 {"id": 15, "before": 2983, "target": 2959, "actual": 2959, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2959}
+抓取示教> 【反馈】 {"id": 15, "before": 2959, "target": 2935, "actual": 2935, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2935}
+抓取示教> 【反馈】 {"id": 15, "before": 2935, "target": 2911, "actual": 2911, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2911}
+抓取示教> 【反馈】 {"id": 15, "before": 2911, "target": 2887, "actual": 2887, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2887}
+抓取示教> 【反馈】 {"id": 15, "before": 2887, "target": 2863, "actual": 2863, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2863}
+抓取示教> 【反馈】 {"id": 15, "before": 2863, "target": 2839, "actual": 2839, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2839}
+抓取示教> 【反馈】 {"id": 15, "before": 2839, "target": 2815, "actual": 2815, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2815}
+抓取示教> 【反馈】 {"id": 15, "before": 2815, "target": 2791, "actual": 2791, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2791}
+抓取示教> 【反馈】 {"id": 15, "before": 2791, "target": 2767, "actual": 2767, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2767}
+抓取示教> 【反馈】 {"id": 15, "before": 2767, "target": 2743, "actual": 2743, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2743}
+抓取示教> 【反馈】 {"id": 15, "before": 2743, "target": 2719, "actual": 2719, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2719}
+抓取示教> 【反馈】 {"id": 15, "before": 2719, "target": 2695, "actual": 2695, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2695}
+抓取示教> 【反馈】 {"id": 15, "before": 2695, "target": 2671, "actual": 2671, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2671}
+抓取示教> 【反馈】 {"id": 15, "before": 2671, "target": 2647, "actual": 2647, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2647}
+抓取示教> 【反馈】 {"id": 15, "before": 2647, "target": 2623, "actual": 2623, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2623}
+抓取示教> 【反馈】 {"id": 15, "before": 2623, "target": 2599, "actual": 2599, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2599}
+抓取示教> 【反馈】 {"id": 15, "before": 2600, "target": 2576, "actual": 2576, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2576}
+抓取示教> 【反馈】 {"id": 15, "before": 2576, "target": 2552, "actual": 2552, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2552}
+抓取示教> 【反馈】 {"id": 15, "before": 2552, "target": 2528, "actual": 2529, "error": -1}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2529}
+抓取示教> 【反馈】 {"id": 15, "before": 2529, "target": 2505, "actual": 2505, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2505}
+抓取示教> 【反馈】 {"id": 15, "before": 2505, "target": 2481, "actual": 2481, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2481}
+抓取示教> 【反馈】 {"id": 15, "before": 2481, "target": 2457, "actual": 2457, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2457}
+抓取示教> 【反馈】 {"id": 15, "before": 2457, "target": 2433, "actual": 2433, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2433}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "jaw-closed", "pose": {"11": 2744, "12": 805, "13": 1186, "14": 1198, "15": 2433}, "points": 0}
+抓取示教> 【反馈】 {"id": 15, "before": 2433, "target": 2457, "actual": 2454, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2454}
+抓取示教> 【反馈】 {"id": 15, "before": 2454, "target": 2478, "actual": 2476, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2476}
+抓取示教> 【反馈】 {"id": 15, "before": 2475, "target": 2499, "actual": 2496, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2496}
+抓取示教> 【反馈】 {"id": 15, "before": 2497, "target": 2520, "actual": 2518, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2518}
+抓取示教> 【反馈】 {"id": 15, "before": 2517, "target": 2542, "actual": 2540, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2540}
+抓取示教> 【反馈】 {"id": 15, "before": 2539, "target": 2563, "actual": 2561, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2561}
+抓取示教> 【反馈】 {"id": 15, "before": 2561, "target": 2585, "actual": 2582, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2582}
+抓取示教> 【反馈】 {"id": 15, "before": 2582, "target": 2606, "actual": 2604, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2604}
+抓取示教> 【反馈】 {"id": 15, "before": 2604, "target": 2627, "actual": 2625, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2625}
+抓取示教> 【反馈】 {"id": 15, "before": 2624, "target": 2648, "actual": 2645, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2645}
+抓取示教> 【反馈】 {"id": 15, "before": 2645, "target": 2669, "actual": 2667, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2667}
+抓取示教> 【反馈】 {"id": 15, "before": 2667, "target": 2690, "actual": 2688, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2688}
+抓取示教> 【反馈】 {"id": 15, "before": 2687, "target": 2712, "actual": 2710, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2710}
+抓取示教> 【反馈】 {"id": 15, "before": 2709, "target": 2733, "actual": 2731, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2731}
+抓取示教> 【反馈】 {"id": 15, "before": 2730, "target": 2754, "actual": 2752, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2752}
+抓取示教> 【反馈】 {"id": 15, "before": 2752, "target": 2775, "actual": 2773, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2773}
+抓取示教> 【反馈】 {"id": 15, "before": 2773, "target": 2797, "actual": 2796, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2796}
+抓取示教> 【反馈】 {"id": 15, "before": 2795, "target": 2819, "actual": 2817, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2817}
+抓取示教> 【反馈】 {"id": 15, "before": 2818, "target": 2842, "actual": 2841, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2841}
+抓取示教> 【反馈】 {"id": 15, "before": 2841, "target": 2865, "actual": 2863, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2863}
+抓取示教> 【反馈】 {"id": 15, "before": 2863, "target": 2887, "actual": 2886, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2886}
+抓取示教> 【反馈】 {"id": 15, "before": 2886, "target": 2910, "actual": 2910, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2910}
+抓取示教> 【反馈】 {"id": 15, "before": 2909, "target": 2933, "actual": 2933, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2933}
+抓取示教> 【反馈】 {"id": 15, "before": 2932, "target": 2956, "actual": 2956, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2956}
+抓取示教> 【反馈】 {"id": 15, "before": 2956, "target": 2979, "actual": 2978, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 2978}
+抓取示教> 【反馈】 {"id": 15, "before": 2979, "target": 3002, "actual": 3002, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 3002}
+抓取示教> 【反馈】 {"id": 15, "before": 3001, "target": 3025, "actual": 3025, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 3025}
+抓取示教> 【反馈】 {"id": 15, "before": 3024, "target": 3048, "actual": 3048, "error": 0}
+【点动结束】观察位置后再发下一步 {"id": 15, "position": 3048}
+抓取示教> 【三维定位】近距瓶身深度通过 {"x": 0.44194026214576726, "y": -0.009062142939285284, "z": 0.05426741113214839, "stamp_ns": 1798466941359928626, "bbox": [105, 147, 156, 249], "valid_points": 117, "pair_ms": 20.6, "method": "aligned_depth", "frames": 3, "spread_mm": 1.2, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【示教记录】本步骤只读取位置 {"stage": "hover", "pose": {"11": 2747, "12": 807, "13": 1185, "14": 1198, "15": 3048}, "points": 1}
+抓取示教> 【反馈】 {"id": 13, "before": 1186, "target": 1209, "actual": 1208, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1208}
+抓取示教> 【反馈】 {"id": 13, "before": 1208, "target": 1232, "actual": 1231, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1231}
+抓取示教> 【反馈】 {"id": 13, "before": 1231, "target": 1255, "actual": 1254, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1254}
+抓取示教> 【反馈】 {"id": 13, "before": 1254, "target": 1278, "actual": 1277, "error": 1}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1277}
+抓取示教> 【反馈】 {"id": 13, "before": 1276, "target": 1301, "actual": 1299, "error": 2}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1299}
+抓取示教> 【反馈】 {"id": 13, "before": 1299, "target": 1323, "actual": 1320, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1320}
+抓取示教> 【反馈】 {"id": 13, "before": 1319, "target": 1344, "actual": 1337, "error": 7}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1337}
+抓取示教> 【反馈】 {"id": 13, "before": 1337, "target": 1361, "actual": 1351, "error": 10}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1351}
+抓取示教> 【反馈】 {"id": 13, "before": 1349, "target": 1373, "actual": 1360, "error": 13}
+【停止】 {"reason": "13 号点动跟随不足，先现场检查再继续"}
+【现场示教】请全程观察。state 读取，locate 核对近处瓶身，j 关节 刻度 点动，jaw-open/jaw-closed/hover/step 记录，trial 首次试夹，q 退出保持。 {}
+抓取示教> 【停止】 {"reason": "未取得连续三帧稳定瓶身深度：等待 Atlas 的实时瓶子识别结果"}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T13:42:30.038768+00:00",
+  "status": "running",
+  "last_phase": "retry",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.358
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 6.377
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 21.965
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 21.985,
+      "cycle": 1
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 59.725,
+      "reason": "Unable to convert call argument to Python object (compile in debug mode for details)"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 60.235,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 60.738,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 61.241,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 61.747,
+      "reason": "Context.init() must only be called once"
+    }
+  ]
+}

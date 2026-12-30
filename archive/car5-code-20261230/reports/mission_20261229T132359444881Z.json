@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T13:23:59.444881+00:00",
+  "status": "running",
+  "last_phase": "retry",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.354
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 8.098
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 9.22
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 9.236,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 10.406
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 17.2,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 19.283
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 27.5
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 28.545
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 28.558,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 29.645
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 36.46,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 38.56
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 47.532
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 48.673
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 48.692,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 49.856
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 56.608,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 58.711
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 67.569
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 68.719
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 68.732,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 70.019
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 77.17,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 79.262
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 87.617
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 88.713
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 88.724,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 89.723
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 96.844,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 99.018
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 111.061
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 112.181
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 112.189,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 113.12
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 120.033,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 122.267
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 131.068
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 132.206
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 132.212,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 133.269
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 140.067,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 142.158
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 151.094
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 152.22
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 152.229,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 153.455
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 160.553,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 162.66
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 171.144
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 172.406
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 172.415,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 173.491
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 197.987,
+      "reason": "Unable to convert call argument to Python object (compile in debug mode for details)"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 200.104
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 209.55
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 211.134
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 211.143,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 221.724
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 249.413,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 251.419,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 253.423,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 255.434,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 257.445,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 259.451,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 261.459,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 263.467,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 265.482,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 267.495,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 269.507,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 271.517,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 273.524,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 275.536,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 277.563,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 279.583,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 281.59,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 283.616,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 285.629,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 287.635,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 289.643,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 291.65,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 293.659,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 295.668,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 297.682,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 299.69,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 301.702,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 303.714,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 305.726,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 307.742,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 309.759,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 311.771,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 313.784,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 315.8,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 317.811,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 319.823,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 322.016
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 334.541
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 335.21
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 335.22,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 336.336
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 345.67,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 347.688,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 349.703,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 351.718,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 353.739,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 355.746,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 357.758,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 359.767,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 361.775,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 363.783,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 365.79,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 367.806,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 369.816,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 371.834,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 373.843,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 375.864,
+      "reason": "[Errno 11] Resource temporarily unavailable"
+    }
+  ]
+}

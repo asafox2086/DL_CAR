@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T13:30:45.921490+00:00",
+  "status": "interrupted",
+  "last_phase": "check_base_and_live_map",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.398
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 9.613
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 10.245
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 10.26,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 14.998
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 30.867,
+      "reason": "未取得连续三帧瓶子定位，停止伸臂"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 31.483
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 39.621
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 40.26
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 40.277,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 43.581
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 154.94,
+      "reason": "闭环对准超过尝试次数"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 155.552
+    }
+  ],
+  "finished_utc": "2026-12-29T13:33:23.821047+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

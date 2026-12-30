@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T08:23:41.874299+00:00",
+  "status": "running",
+  "last_phase": "bottle_locked",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.413
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 8.661
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 10.341
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 10.353,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 11.238
+    }
+  ]
+}

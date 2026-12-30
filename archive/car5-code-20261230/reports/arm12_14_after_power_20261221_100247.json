@@ -1,0 +1,104 @@
+{
+  "results": {
+    "12": {
+      "points": [
+        {
+          "target": 695,
+          "actual": 687,
+          "error": -8
+        },
+        {
+          "target": 684,
+          "actual": 685,
+          "error": 1
+        },
+        {
+          "target": 681,
+          "actual": 684,
+          "error": 3
+        },
+        {
+          "target": 684,
+          "actual": 684,
+          "error": 0
+        }
+      ],
+      "following_ok": false,
+      "bidirectional": false,
+      "return_error": 0
+    },
+    "14": {
+      "points": [
+        {
+          "target": 863,
+          "actual": 860,
+          "error": -3
+        },
+        {
+          "target": 852,
+          "actual": 852,
+          "error": 0
+        },
+        {
+          "target": 846,
+          "actual": 850,
+          "error": 4
+        },
+        {
+          "target": 852,
+          "actual": 851,
+          "error": -1
+        }
+      ],
+      "following_ok": true,
+      "bidirectional": true,
+      "return_error": -1
+    }
+  },
+  "min_v": {
+    "11": 12.1,
+    "12": 11.8,
+    "13": 11.9,
+    "14": 11.9,
+    "15": 11.9
+  },
+  "peak_current_ticks": {
+    "11": 0,
+    "12": 61,
+    "13": 0,
+    "14": 36,
+    "15": 3
+  },
+  "final": {
+    "11": {
+      "pos": 3062,
+      "goal": 3062,
+      "torque": 1,
+      "error": 0
+    },
+    "12": {
+      "pos": 685,
+      "goal": 684,
+      "torque": 1,
+      "error": 0
+    },
+    "13": {
+      "pos": 3048,
+      "goal": 3048,
+      "torque": 1,
+      "error": 0
+    },
+    "14": {
+      "pos": 851,
+      "goal": 852,
+      "torque": 1,
+      "error": 0
+    },
+    "15": {
+      "pos": 3063,
+      "goal": 3063,
+      "torque": 1,
+      "error": 0
+    }
+  }
+}

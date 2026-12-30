@@ -1,0 +1,85 @@
+【现场示教】请全程观察。state 读取，locate 核对近处瓶身，j 关节 刻度 点动，jaw-open/jaw-closed/hover/step 记录，trial 首次试夹，q 退出保持。 {}
+抓取示教> 【三维定位】近距瓶身深度通过 {"x": 0.4289402507016754, "y": -0.005159650135912172, "z": 0.06756230812262354, "stamp_ns": 1798532766233098251, "bbox": [103, 130, 155, 249], "valid_points": 154, "pair_ms": 59.9, "method": "aligned_depth", "frames": 3, "spread_mm": 4.8, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【示教记录】本步骤只读取位置 {"stage": "hover", "pose": {"11": 4083, "12": 794, "13": 1972, "14": 1195, "15": 3056}, "points": 1}
+抓取示教> 【反馈】 {"id": 14, "before": 1195, "target": 1227, "actual": 1223, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 14, "position": 1223}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1973, "14": 1222, "15": 3056}, "points": 2}
+抓取示教> 【反馈】 {"id": 14, "before": 1221, "target": 1254, "actual": 1249, "error": 5}
+【点动结束】观察位置后再发下一步 {"id": 14, "position": 1249}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1973, "14": 1247, "15": 3056}, "points": 3}
+抓取示教> 【反馈】 {"id": 14, "before": 1247, "target": 1279, "actual": 1275, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 14, "position": 1275}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1973, "14": 1273, "15": 3056}, "points": 4}
+抓取示教> 【反馈】 {"id": 14, "before": 1273, "target": 1305, "actual": 1301, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 14, "position": 1301}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1973, "14": 1299, "15": 3056}, "points": 5}
+抓取示教> 【反馈】 {"id": 14, "before": 1299, "target": 1327, "actual": 1323, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 14, "position": 1323}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1973, "14": 1321, "15": 3056}, "points": 6}
+抓取示教> 【反馈】 {"id": 14, "before": 1321, "target": 1349, "actual": 1345, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 14, "position": 1345}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1973, "14": 1342, "15": 3056}, "points": 7}
+抓取示教> 【反馈】 {"id": 13, "before": 1972, "target": 1941, "actual": 1938, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1938}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1935, "14": 1342, "15": 3056}, "points": 8}
+抓取示教> 【反馈】 {"id": 13, "before": 1935, "target": 1903, "actual": 1900, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1900}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1897, "14": 1343, "15": 3056}, "points": 9}
+抓取示教> 【反馈】 {"id": 13, "before": 1897, "target": 1865, "actual": 1862, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1862}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1859, "14": 1342, "15": 3056}, "points": 10}
+抓取示教> 【反馈】 {"id": 13, "before": 1859, "target": 1827, "actual": 1822, "error": 5}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1822}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 794, "13": 1818, "14": 1343, "15": 3056}, "points": 11}
+抓取示教> 【反馈】 {"id": 13, "before": 1819, "target": 1786, "actual": 1783, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1783}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1780, "14": 1342, "15": 3056}, "points": 12}
+抓取示教> 【反馈】 {"id": 13, "before": 1780, "target": 1748, "actual": 1744, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1744}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1743, "14": 1342, "15": 3056}, "points": 13}
+抓取示教> 【反馈】 {"id": 13, "before": 1742, "target": 1711, "actual": 1707, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1707}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1704, "14": 1343, "15": 3056}, "points": 14}
+抓取示教> 【反馈】 {"id": 13, "before": 1704, "target": 1672, "actual": 1668, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1668}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4082, "12": 794, "13": 1664, "14": 1342, "15": 3056}, "points": 15}
+抓取示教> 【反馈】 {"id": 13, "before": 1664, "target": 1633, "actual": 1629, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1629}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1626, "14": 1342, "15": 3056}, "points": 16}
+抓取示教> 【反馈】 {"id": 13, "before": 1626, "target": 1594, "actual": 1591, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1591}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4082, "12": 793, "13": 1588, "14": 1342, "15": 3056}, "points": 17}
+抓取示教> 【反馈】 {"id": 13, "before": 1587, "target": 1555, "actual": 1551, "error": 4}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1551}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4082, "12": 794, "13": 1547, "14": 1342, "15": 3056}, "points": 18}
+抓取示教> 【反馈】 {"id": 13, "before": 1547, "target": 1516, "actual": 1513, "error": 3}
+【点动结束】观察位置后再发下一步 {"id": 13, "position": 1513}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1511, "14": 1342, "15": 3056}, "points": 19}
+抓取示教> 【反馈】 {"id": 13, "before": 1511, "target": 1542, "actual": 1525, "error": 17}
+【停止】 {"reason": "13 号点动跟随不足，先现场检查再继续"}
+【现场示教】请全程观察。state 读取，locate 核对近处瓶身，j 关节 刻度 点动，jaw-open/jaw-closed/hover/step 记录，trial 首次试夹，q 退出保持。 {}
+抓取示教> 【示教记录】本步骤只读取位置 {"stage": "step", "pose": {"11": 4083, "12": 793, "13": 1521, "14": 1342, "15": 3056}, "points": 20}
+抓取示教> 【停止】 {"reason": "13 号在该方向未移动，目标 1536，实际 1521"}
+【现场示教】请全程观察。state 读取，locate 核对近处瓶身，j 关节 刻度 点动，jaw-open/jaw-closed/hover/step 记录，trial 首次试夹，q 退出保持。 {}
+抓取示教> 【三维定位】近距瓶身深度通过 {"x": 0.42894025070167546, "y": -0.0019756696136472296, "z": 0.06901459452547709, "stamp_ns": 1798533430494793155, "bbox": [103, 128, 156, 249], "valid_points": 145, "pair_ms": 0.6, "method": "aligned_depth", "frames": 3, "spread_mm": 1.6, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1222, "position": 1217, "current_ticks": 31}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1247, "position": 1243, "current_ticks": 33}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1273, "position": 1269, "current_ticks": 30}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1299, "position": 1295, "current_ticks": 36}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1321, "position": 1316, "current_ticks": 32}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1342, "position": 1336, "current_ticks": 37}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1935, "position": 1931, "current_ticks": 26}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1897, "position": 1894, "current_ticks": 21}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1859, "position": 1856, "current_ticks": 22}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1818, "position": 1815, "current_ticks": 22}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1780, "position": 1777, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1743, "position": 1739, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1704, "position": 1700, "current_ticks": 36}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1664, "position": 1660, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1626, "position": 1623, "current_ticks": 22}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1588, "position": 1584, "current_ticks": 27}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1547, "position": 1542, "current_ticks": 32}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1511, "position": 1508, "current_ticks": 25}
+【停止】 {"reason": "13 号未跟上本车示教段"}
+【现场示教】请全程观察。state 读取，locate 核对近处瓶身，j 关节 刻度 点动，jaw-open/jaw-closed/hover/step 记录，trial 首次试夹，q 退出保持。 {}
+抓取示教> 【停止】 {"reason": "相邻示教点需为一次单关节短步（6–64 刻度）。换轴前先记录。"}

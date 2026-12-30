@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "kind": "local_encoder_reference",
+  "recorded_at": "2026-12-21T10:23:49Z",
+  "mac": "e4:5f:01:ce:fc:f7",
+  "serial": "usb-FTDI_FT232R_USB_UART_AL02B92Q-if00-port0",
+  "drive_modes": {
+    "11": 4,
+    "12": 4,
+    "13": 4,
+    "14": 4,
+    "15": 0
+  },
+  "offsets": {
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0
+  },
+  "axes": {
+    "15": {
+      "reference": 3063,
+      "goal": 3063,
+      "positive": 3073,
+      "negative": 3055,
+      "return_error": 0,
+      "bidirectional_response": true
+    },
+    "11": {
+      "reference": 3061,
+      "goal": 3062,
+      "positive": 3071,
+      "negative": 3052,
+      "return_error": -1,
+      "bidirectional_response": true
+    },
+    "13": {
+      "reference": 3047,
+      "goal": 3048,
+      "positive": 3052,
+      "negative": 3045,
+      "return_error": -1,
+      "bidirectional_response": true
+    },
+    "12": {
+      "reference": 685,
+      "goal": 687,
+      "positive": 691,
+      "negative": 684,
+      "return_error": -2,
+      "bidirectional_response": true
+    }
+  },
+  "wrist": {
+    "reference_ticks": 851,
+    "goal": 852,
+    "encoder_min": 851,
+    "encoder_max": 852,
+    "relative_degrees": [
+      0.0,
+      0.0879
+    ],
+    "peak_current_ticks": 0,
+    "torque": 1
+  },
+  "waypoints": {
+    "15": [
+      {
+        "goal": 3073,
+        "position": 3073,
+        "error": 0,
+        "attempts": [
+          {
+            "commanded": 3073,
+            "position": 3073
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3063,
+        "position": 3063,
+        "error": 0,
+        "attempts": [
+          {
+            "commanded": 3063,
+            "position": 3063
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3053,
+        "position": 3055,
+        "error": 2,
+        "attempts": [
+          {
+            "commanded": 3053,
+            "position": 3055
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3063,
+        "position": 3063,
+        "error": 0,
+        "attempts": [
+          {
+            "commanded": 3063,
+            "position": 3063
+          }
+        ],
+        "compensated": false
+      }
+    ],
+    "11": [
+      {
+        "goal": 3072,
+        "position": 3071,
+        "error": -1,
+        "attempts": [
+          {
+            "commanded": 3072,
+            "position": 3071
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3062,
+        "position": 3062,
+        "error": 0,
+        "attempts": [
+          {
+            "commanded": 3062,
+            "position": 3062
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3052,
+        "position": 3052,
+        "error": 0,
+        "attempts": [
+          {
+            "commanded": 3052,
+            "position": 3052
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3062,
+        "position": 3061,
+        "error": -1,
+        "attempts": [
+          {
+            "commanded": 3062,
+            "position": 3061
+          }
+        ],
+        "compensated": false
+      }
+    ],
+    "13": [
+      {
+        "goal": 3054,
+        "position": 3052,
+        "error": -2,
+        "attempts": [
+          {
+            "commanded": 3054,
+            "position": 3052
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3048,
+        "position": 3049,
+        "error": 1,
+        "attempts": [
+          {
+            "commanded": 3048,
+            "position": 3049
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3042,
+        "position": 3045,
+        "error": 3,
+        "attempts": [
+          {
+            "commanded": 3042,
+            "position": 3045
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 3048,
+        "position": 3047,
+        "error": -1,
+        "attempts": [
+          {
+            "commanded": 3048,
+            "position": 3047
+          }
+        ],
+        "compensated": false
+      }
+    ],
+    "12": [
+      {
+        "goal": 695,
+        "position": 691,
+        "error": -4,
+        "attempts": [
+          {
+            "commanded": 695,
+            "position": 687
+          },
+          {
+            "commanded": 702,
+            "position": 691
+          }
+        ],
+        "compensated": true
+      },
+      {
+        "goal": 687,
+        "position": 686,
+        "error": -1,
+        "attempts": [
+          {
+            "commanded": 687,
+            "position": 686
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 681,
+        "position": 684,
+        "error": 3,
+        "attempts": [
+          {
+            "commanded": 681,
+            "position": 684
+          }
+        ],
+        "compensated": false
+      },
+      {
+        "goal": 687,
+        "position": 685,
+        "error": -2,
+        "attempts": [
+          {
+            "commanded": 687,
+            "position": 685
+          }
+        ],
+        "compensated": false
+      }
+    ]
+  },
+  "samples": 333,
+  "minimum_voltage": 11.5,
+  "cartesian_mapping_verified": false,
+  "full_grasp_verified": false
+}

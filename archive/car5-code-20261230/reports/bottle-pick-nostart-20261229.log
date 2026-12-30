@@ -1,0 +1,16 @@
+【抓取检查通过】 {"segments": 13, "apply": true}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1238, "position": 1234, "current_ticks": 30}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1283, "position": 1278, "current_ticks": 34}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1341, "position": 1335, "current_ticks": 32}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1928, "position": 1925, "current_ticks": 21}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1888, "position": 1884, "current_ticks": 25}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1849, "position": 1845, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1807, "position": 1803, "current_ticks": 27}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1768, "position": 1764, "current_ticks": 37}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1730, "position": 1726, "current_ticks": 25}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1691, "position": 1687, "current_ticks": 29}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1649, "position": 1645, "current_ticks": 26}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1613, "position": 1609, "current_ticks": 35}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1574, "position": 1570, "current_ticks": 33}
+【夹持反馈】 {"position": 2451, "current_ticks": 10}
+【停止】 {"reason": "13 号未跟上本车示教段"}

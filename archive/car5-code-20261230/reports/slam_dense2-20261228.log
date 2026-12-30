@@ -1,0 +1,20 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-28-12-47-21-905017-ubuntu-12443
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [12444]
+[async_slam_toolbox_node-1] [INFO] [1798462042.542861019] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1798462042.621696912] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1798462042.622256261] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[async_slam_toolbox_node-1] [INFO] [1798462044.440664175] [slam_toolbox]: Message Filter dropping message: frame 'rplidar_link' at time 1798462044.293 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[async_slam_toolbox_node-1] [INFO] [1798462207.021156415] [slam_toolbox]: Message Filter dropping message: frame 'rplidar_link' at time 1798462206.516 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1798462209.582878747] [slam_toolbox]: Message Filter dropping message: frame 'rplidar_link' at time 1798462209.418 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1798462234.870549579] [slam_toolbox]: Message Filter dropping message: frame 'rplidar_link' at time 1798462234.716 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1798462241.794755453] [slam_toolbox]: Message Filter dropping message: frame 'rplidar_link' at time 1798462241.631 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1798462261.999808254] [slam_toolbox]: Message Filter dropping message: frame 'rplidar_link' at time 1798462261.823 for reason 'discarding message because the queue is full'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ERROR] [async_slam_toolbox_node-1]: process[async_slam_toolbox_node-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [async_slam_toolbox_node-1]: sending signal 'SIGTERM' to process[async_slam_toolbox_node-1]
+[async_slam_toolbox_node-1] [INFO] [1798462304.890308737] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-1] terminate called after throwing an instance of 'karto::Exception'
+[ERROR] [async_slam_toolbox_node-1]: process has died [pid 12444, exit code -6, cmd '/opt/ros/humble/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/tmplbj44324 --params-file /tmp/launch_params_jn1j53l5 -r /tf:=tf -r /tf_static:=tf_static -r /scan:=scan -r /map:=map -r /map_metadata:=map_metadata'].
+【结束】SLAM 已停止。已保存的地图版本可继续使用。

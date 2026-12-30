@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T13:33:32.796062+00:00",
+  "status": "interrupted",
+  "last_phase": "bottle_locked",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.432
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 9.745
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 11.254
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 11.274,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 12.333
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 50.511,
+      "reason": "未取得连续三帧瓶子定位，停止伸臂"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 51.098
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 63.716
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 65.03
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 65.042,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 67.871
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 91.138,
+      "reason": "未取得连续三帧瓶子定位，停止伸臂"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 91.785
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 102.031
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 103.741
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 103.752,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 104.867
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 121.638,
+      "reason": "未取得连续三帧瓶子定位，停止伸臂"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 122.262
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 132.216
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 133.737
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 133.752,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 135.476
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 152.174,
+      "reason": "未取得连续三帧瓶子定位，停止伸臂"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 152.774
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 161.113
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 162.634
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 162.64,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 164.201
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 180.878,
+      "reason": "未取得连续三帧瓶子定位，停止伸臂"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 181.506
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 191.008
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 192.751
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 192.765,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 194.39
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 280.094,
+      "reason": "闭环对准超过尝试次数"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 280.704
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 289.317
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 291.074
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 291.082,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 292.079
+    }
+  ],
+  "finished_utc": "2026-12-29T13:39:15.540359+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

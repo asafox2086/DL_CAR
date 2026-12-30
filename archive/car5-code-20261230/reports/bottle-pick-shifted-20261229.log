@@ -1,0 +1,16 @@
+【三维定位】近距瓶身深度通过 {"x": 0.42894025070167546, "y": -0.007538432695540109, "z": 0.06796977567378137, "stamp_ns": 1798534696613910862, "bbox": [103, 133, 155, 249], "valid_points": 141, "pair_ms": 5.1, "method": "aligned_depth", "frames": 3, "spread_mm": 7.6, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【抓取检查通过】 {"segments": 13, "apply": true}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1238, "position": 1233, "current_ticks": 30}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1283, "position": 1278, "current_ticks": 32}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1341, "position": 1335, "current_ticks": 32}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1928, "position": 1925, "current_ticks": 20}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1888, "position": 1885, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1849, "position": 1845, "current_ticks": 29}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1807, "position": 1803, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1768, "position": 1764, "current_ticks": 29}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1730, "position": 1726, "current_ticks": 27}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1691, "position": 1687, "current_ticks": 29}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1649, "position": 1645, "current_ticks": 28}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1613, "position": 1608, "current_ticks": 33}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1574, "position": 1569, "current_ticks": 33}
+【停止】 {"reason": "未取得连续三帧稳定瓶身深度：深度不一致或识别过期"}

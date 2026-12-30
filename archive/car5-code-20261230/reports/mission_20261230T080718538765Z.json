@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T08:07:18.538765+00:00",
+  "status": "interrupted",
+  "last_phase": "check_zones_and_arm",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.406
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 9.846
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 11.643
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 11.658,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 12.379
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 66.131,
+      "reason": "闭环对准后目标仍未满足 x/y 范围"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 66.736
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 76.831
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 78.556
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 78.571,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 79.599
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 81.906,
+      "reason": "闭环对准后目标仍未满足 x/y 范围"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 82.53
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 92.691
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 94.093
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 94.124,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 95.43
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 98.423,
+      "reason": "闭环对准后目标仍未满足 x/y 范围"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 99.029
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 107.724
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 109.487
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 109.494,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 110.634
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 113.62,
+      "reason": "闭环对准后目标仍未满足 x/y 范围"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 114.279
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 122.725
+    }
+  ],
+  "finished_utc": "2026-12-30T08:09:21.491814+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

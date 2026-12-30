@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T07:27:22.968688+00:00",
+  "status": "running",
+  "last_phase": "check_base_and_live_map",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 1.254
+    }
+  ]
+}

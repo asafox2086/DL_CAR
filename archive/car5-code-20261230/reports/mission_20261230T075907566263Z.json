@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T07:59:07.566263+00:00",
+  "status": "running",
+  "last_phase": "carry_to_drop",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.58
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 11.703
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 13.177
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 13.197,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 16.094
+    },
+    {
+      "phase": "aligned_and_stopped",
+      "elapsed_sec": 156.578
+    },
+    {
+      "phase": "grasp_path_started",
+      "elapsed_sec": 158.194
+    },
+    {
+      "phase": "close_command_ack",
+      "elapsed_sec": 172.325
+    },
+    {
+      "phase": "grip_feedback",
+      "elapsed_sec": 176.869,
+      "position": 2446,
+      "current_ticks": 0
+    },
+    {
+      "phase": "raised_with_grip_feedback",
+      "elapsed_sec": 197.121,
+      "observer_confirmed_lift": true
+    },
+    {
+      "phase": "fold_with_bottle",
+      "elapsed_sec": 197.124
+    },
+    {
+      "phase": "carry_to_drop",
+      "elapsed_sec": 199.535,
+      "observer_confirmed_fold": true
+    }
+  ]
+}

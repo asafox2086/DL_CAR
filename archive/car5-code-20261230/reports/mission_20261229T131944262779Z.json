@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T13:19:44.262779+00:00",
+  "status": "interrupted",
+  "last_phase": "bottle_locked",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.334
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 12.283
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 12.849
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 12.861,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 14.069
+    }
+  ],
+  "finished_utc": "2026-12-29T13:20:00.990742+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

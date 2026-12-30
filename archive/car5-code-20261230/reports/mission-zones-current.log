@@ -1,0 +1,8 @@
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 482, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": -1.1957058632106055e-06}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 1, "types": [1], "events": [{"type": 1, "name": "BUMP", "sensor": "bump_front_center"}]}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": true}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 28.999999165534973, "voltage": 14.640000343322754}}
+{"text": "检测结果：仍在充电座上，请先手动离座", "values": {"scan": {"valid_returns": 476, "frame": "rplidar_link"}, "odom": {"linear": 0.0, "angular": 1.0932416444120463e-05}, "wheels": {"enabled": true}, "hazards": {"count": 1, "types": [1], "events": [{"type": 1, "name": "BUMP", "sensor": "bump_front_center"}]}, "dock": {"docked": true}, "battery": {"percent": 28.999999165534973, "voltage": 14.640000343322754}}, "ready": false}
+巡航范围（x1 y1 x2 y2，以空格隔开）> 投放区（x1 y1 x2 y2，以空格隔开）> 【已保存本次建图会话区域】 {"map_source": "010f2262f2209f4e00000100000018030000000000000000", "area": [0.2617, -6.1938, 6.2617, -0.1938], "drop": [3.7803, -3.8046, 4.4603, -3.1246]}

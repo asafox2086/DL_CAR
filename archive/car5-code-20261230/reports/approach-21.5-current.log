@@ -1,0 +1,10 @@
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 504, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": 0.0}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 28.999999165534973, "voltage": 14.11400032043457}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"odom": {"linear": 0.0, "angular": 0.0}, "wheels": {"enabled": true}, "hazards": {"count": 0, "types": [], "events": []}, "dock": {"docked": false}, "scan": {"valid_returns": 501, "frame": "rplidar_link"}, "battery": {"percent": 28.999999165534973, "voltage": 14.11400032043457}}, "ready": true}
+【定位】{"x": 0.5809402309129333, "y": 0.05427529969487621, "z": 0.012273822106129484, "stamp_ns": 1798542298549975053, "bbox": [95, 126, 120, 192], "valid_points": 91, "pair_ms": 79.8, "method": "aligned_depth", "frames": 7, "spread_mm": 0.0, "frame": "base_link", "units": "m", "point_type": "bottle_surface"}
+【接近】远处阶段完成，累计 0.000 米，进入最后对准。
+【完成最后靠近】里程 0.289 米，最终距离 x=0.292, y=0.054

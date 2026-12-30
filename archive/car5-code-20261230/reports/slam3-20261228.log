@@ -1,0 +1,13 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-28-12-39-56-418518-ubuntu-10773
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [10774]
+[async_slam_toolbox_node-1] [INFO] [1798461597.157087095] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1798461597.271169670] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1798461597.271954555] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ERROR] [async_slam_toolbox_node-1]: process[async_slam_toolbox_node-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [async_slam_toolbox_node-1]: sending signal 'SIGTERM' to process[async_slam_toolbox_node-1]
+[async_slam_toolbox_node-1] [INFO] [1798461755.508236515] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [async_slam_toolbox_node-1]: process has finished cleanly [pid 10774]
+【结束】SLAM 已停止。已保存的地图版本可继续使用。

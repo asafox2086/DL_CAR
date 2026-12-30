@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T07:19:11.968451+00:00",
+  "status": "interrupted",
+  "last_phase": "searching",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.376
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 7.598
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 8.959
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 8.987,
+      "cycle": 1
+    }
+  ],
+  "finished_utc": "2026-12-30T07:19:56.795353+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

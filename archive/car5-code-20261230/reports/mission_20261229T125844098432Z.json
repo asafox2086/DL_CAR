@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T12:58:44.098432+00:00",
+  "status": "interrupted",
+  "last_phase": "fold_with_bottle",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.489
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 11.278
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 13.332
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 13.348,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 13.975
+    },
+    {
+      "phase": "aligned_and_stopped",
+      "elapsed_sec": 30.958
+    },
+    {
+      "phase": "grasp_path_started",
+      "elapsed_sec": 170.786
+    },
+    {
+      "phase": "close_command_ack",
+      "elapsed_sec": 184.593
+    },
+    {
+      "phase": "grip_feedback",
+      "elapsed_sec": 188.986,
+      "position": 2446,
+      "current_ticks": 0
+    },
+    {
+      "phase": "raised_with_grip_feedback",
+      "elapsed_sec": 209.07,
+      "observer_confirmed_lift": true
+    },
+    {
+      "phase": "fold_with_bottle",
+      "elapsed_sec": 209.074
+    }
+  ],
+  "finished_utc": "2026-12-29T13:04:02.053761+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

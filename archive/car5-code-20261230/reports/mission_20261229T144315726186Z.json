@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T14:43:15.726186+00:00",
+  "status": "running",
+  "last_phase": "searching",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.429
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 9.885
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 10.766
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 10.778,
+      "cycle": 1
+    }
+  ]
+}

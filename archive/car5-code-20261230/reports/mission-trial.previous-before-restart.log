@@ -1,0 +1,47 @@
+{"text": "雷达：已收到持续更新的真实数据", "data": {"valid_returns": 521, "frame": "rplidar_link"}}
+{"text": "里程计：已收到持续更新的真实数据", "data": {"linear": 0.0, "angular": -1.1472859569039429e-06}}
+{"text": "车轮状态：已收到持续更新的真实数据", "data": {"enabled": true}}
+{"text": "危险状态：已收到持续更新的真实数据", "data": {"count": 0, "types": [], "events": []}}
+{"text": "停靠状态：已收到持续更新的真实数据", "data": {"docked": false}}
+{"text": "电量：已收到持续更新的真实数据", "data": {"percent": 38.999998569488525, "voltage": 14.23900032043457}}
+{"text": "检测结果：手动控制前置条件通过", "values": {"scan": {"valid_returns": 526, "frame": "rplidar_link"}, "odom": {"linear": 0.0, "angular": 8.3863624240621e-06}, "hazards": {"count": 0, "types": [], "events": []}, "wheels": {"enabled": true}, "dock": {"docked": false}, "battery": {"percent": 38.999998569488525, "voltage": 14.23900032043457}}, "ready": true}
+【任务前置检查通过】 {"map_source": "010f2262683b05ed00000100000018030000000000000000", "area": [-2.956726424396023, -3.0310844294727293, 3.043273575603977, 2.9689155705272707], "drop": [0.5648605274850051, -0.12135991151735864, 1.2448605274850053, 0.5586400884826415]}
+【已锁定瓶子】 {"map_xy": [0.25163769442151207, -0.8551534477727446]}
+【闭环对准】 {"attempt": 1, "x": 0.753, "y": 0.009, "ex": 0.424, "ey": 0.102}
+【闭环对准】 {"attempt": 2, "x": 0.727, "y": -0.094, "ex": 0.398, "ey": -0.001}
+【对准重试】 {"attempt": 3, "reason": "4秒内没有连续两帧瓶子定位", "problem": "画面中需要一个清楚的瓶子", "results": 0, "depths": 10, "atlas": 2}
+【对准重试】 {"attempt": 4, "reason": "4秒内没有连续两帧瓶子定位", "problem": "画面中需要一个清楚的瓶子", "results": 0, "depths": 10, "atlas": 2}
+【对准重试】 {"attempt": 5, "reason": "4秒内没有连续两帧瓶子定位", "problem": "画面中需要一个清楚的瓶子", "results": 0, "depths": 10, "atlas": 2}
+【闭环对准】 {"attempt": 6, "x": 0.678, "y": -0.137, "ex": 0.35, "ey": -0.044}
+【闭环对准】 {"attempt": 7, "x": 0.694, "y": -0.145, "ex": 0.365, "ey": -0.052}
+【闭环对准】 {"attempt": 8, "x": 0.581, "y": -0.132, "ex": 0.252, "ey": -0.039}
+【闭环对准】 {"attempt": 9, "x": 0.515, "y": -0.107, "ex": 0.186, "ey": -0.014}
+【闭环对准】 {"attempt": 10, "x": 0.532, "y": -0.108, "ex": 0.203, "ey": -0.016}
+【闭环对准】 {"attempt": 11, "x": 0.463, "y": -0.093, "ex": 0.134, "ey": -0.001}
+【闭环对准】 {"attempt": 12, "x": 0.399, "y": -0.086, "ex": 0.07, "ey": 0.007}
+【闭环对准】 {"attempt": 13, "x": 0.335, "y": -0.093, "ex": 0.006, "ey": -0.0}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1238, "position": 1230, "current_ticks": 30}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1283, "position": 1276, "current_ticks": 34}
+【分步完成】 {"phase": "进爪", "id": 14, "target": 1341, "position": 1331, "current_ticks": 29}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1928, "position": 1925, "current_ticks": 21}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1888, "position": 1895, "current_ticks": 24}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1849, "position": 1847, "current_ticks": 30}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1807, "position": 1809, "current_ticks": 7}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1768, "position": 1775, "current_ticks": 13}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1730, "position": 1733, "current_ticks": 0}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1691, "position": 1696, "current_ticks": -42}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1649, "position": 1655, "current_ticks": -47}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1613, "position": 1622, "current_ticks": -63}
+【分步完成】 {"phase": "进爪", "id": 13, "target": 1574, "position": 1584, "current_ticks": -62}
+【夹持反馈】 {"position": 2447, "current_ticks": -7}
+【分步完成】 {"phase": "抬升", "id": 13, "target": 1613, "position": 1610, "current_ticks": -13}
+【分步完成】 {"phase": "抬升", "id": 13, "target": 1649, "position": 1643, "current_ticks": -14}
+【分步完成】 {"phase": "抬升", "id": 13, "target": 1691, "position": 1679, "current_ticks": -11}
+【分步完成】 {"phase": "抬升", "id": 13, "target": 1730, "position": 1725, "current_ticks": 0}
+【分步完成】 {"phase": "抬升", "id": 13, "target": 1768, "position": 1761, "current_ticks": 38}
+【分步完成】 {"phase": "抬升", "id": 13, "target": 1807, "position": 1797, "current_ticks": 47}
+【分步完成】 {"phase": "抬升", "id": 14, "target": 1283, "position": 1282, "current_ticks": 4}
+【分步完成】 {"phase": "抬升", "id": 14, "target": 1238, "position": 1238, "current_ticks": 9}
+【分步完成】 {"phase": "抬升", "id": 14, "target": 1193, "position": 1195, "current_ticks": 8}
+【回到示教高位】电机反馈仍有夹持，请现场核对瓶底离地且无滑落 {"contact_position": 2447, "state": {"11": 4083, "12": 746, "13": 1952, "14": 1191, "15": 2446}}
+【持瓶前往投放区】 {"parking": [0.6502512728415102, -0.01311281790892238, 0.738438209709365]}

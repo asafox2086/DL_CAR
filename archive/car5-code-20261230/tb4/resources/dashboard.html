@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TurtleBot4 车载监控</title><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script></head>
+<body>
+<header><div><h1>TurtleBot4 车载监控</h1><p id="address"></p></div><span id="connection" role="status">等待车端连接</span></header>
+<main>
+<section class="stats" aria-label="底盘状态">
+<div><h2>电量</h2><p id="battery">等待数据</p></div>
+<div><h2>停靠</h2><p id="dock">等待数据</p></div>
+<div><h2>里程计</h2><p id="odom">等待数据</p></div>
+<div><h2>Atlas 识别</h2><p id="atlas">等待数据</p></div>
+</section>
+<div class="grid">
+<section><h2>相机</h2><p id="cameraNote">等待实时图像</p><div class="display"><img id="camera" alt="车载相机实时画面" hidden></div></section>
+<section><h2>雷达</h2><p id="scanNote">等待扫描</p><canvas id="scan" width="420" height="320" aria-label="雷达扫描，车头朝上"></canvas></section>
+<section><h2>地图</h2><p id="mapNote">运行开始建图后，实时地图会显示在这里。</p><div class="display map"><img id="map" alt="占用栅格地图" hidden><span id="pose" hidden></span></div><p>为巡航任务选区时，依次点击两个对角。把下方的坐标复制到 MissionZones。</p><output id="mapPoints" aria-live="polite"></output> <button id="clearMapPoints" type="button">清空坐标</button></section>
+</div></main>
+</body></html>

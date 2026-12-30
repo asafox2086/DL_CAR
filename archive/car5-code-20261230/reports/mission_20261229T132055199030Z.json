@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-29T13:20:55.199030+00:00",
+  "status": "interrupted",
+  "last_phase": "bottle_locked",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.352
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 12.835
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 13.528
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 13.537,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 14.832
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 26.323,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 28.414
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 37.858
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 38.532
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 38.543,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 40.102
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 48.109,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 50.203
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 62.909
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 63.906
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 63.913,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 65.122
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 73.611,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 75.703
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 87.325
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 87.872
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 87.888,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 90.232
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 103.479,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 105.577
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 117.393
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 118.713
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 118.72,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 122.29
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 130.456,
+      "reason": "最终抓取坐标仍未对齐"
+    },
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 132.551
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 142.28
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 143.625
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 143.635,
+      "cycle": 1
+    },
+    {
+      "phase": "bottle_locked",
+      "elapsed_sec": 144.73
+    }
+  ],
+  "finished_utc": "2026-12-29T13:23:20.979092+00:00",
+  "reason": "操作员发出停止信号或连接关闭"
+}

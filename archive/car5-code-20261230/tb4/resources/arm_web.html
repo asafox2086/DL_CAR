@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="arm-token" content="__TOKEN__">
+    <title>TurtleBot 4 机械臂</title>
+    <style nonce="__NONCE__">
+      :root {
+        color-scheme: dark;
+        font: 16px/1.5 system-ui, sans-serif;
+        color: #e8eef2;
+        background: #14191c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        max-width: 1140px;
+        margin: auto;
+        padding: 28px 20px;
+      }
+
+      header, .bar, .control, .heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      header {
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      small, output, .meta {
+        color: #aab8bf;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+        gap: 16px;
+      }
+
+      section {
+        border: 1px solid #3c494e;
+        border-radius: 12px;
+        background: #1d2529;
+        padding: 16px;
+      }
+
+      .view {
+        display: grid;
+        place-items: center;
+        margin-top: 12px;
+        aspect-ratio: 1;
+        background: #101518;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .view > * {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .status {
+        border: 1px solid #45545b;
+        padding: 4px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .status[data-enabled="true"] {
+        color: #b5f6e9;
+        border-color: #418d7d;
+      }
+
+      .heading {
+        margin-bottom: 12px;
+      }
+
+      .confirm {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-block: 12px;
+      }
+
+      input {
+        margin-top: .35em;
+        accent-color: #78d9c8;
+      }
+
+      button {
+        border: 1px solid #52656d;
+        border-radius: 7px;
+        background: #29363c;
+        color: inherit;
+        padding: 8px 12px;
+        min-height: 44px;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      button:disabled {
+        opacity: .48;
+        cursor: default;
+      }
+
+      button:focus-visible {
+        outline: 2px solid #a4f4e4;
+        outline-offset: 3px;
+      }
+
+      #enable {
+        color: #0c2924;
+        background: #8fe0d2;
+        border-color: #8fe0d2;
+        font-weight: 650;
+      }
+
+      #disable {
+        background: #42282a;
+        border-color: #925659;
+        color: #ffdedf;
+      }
+
+      #notice {
+        margin: 10px 0 4px;
+        min-height: 1.5em;
+        color: #e6d4a3;
+      }
+
+      .control {
+        border-bottom: 1px solid #35434a;
+        padding: 8px 0;
+      }
+
+      .control:last-child {
+        border-bottom: 0;
+      }
+
+      .motor {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .meta {
+        font-size: .78rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .jog {
+        display: flex;
+        gap: 8px;
+      }
+
+      .jog button {
+        min-width: 60px;
+        touch-action: none;
+        user-select: none;
+      }
+
+      .jog button[data-held="true"] {
+        background: #305f57;
+        border-color: #9ae4d7;
+      }
+
+      @media (max-width: 760px) {
+        main {
+          padding: 14px;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .view {
+          aspect-ratio: 4/3;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>TurtleBot 4 机械臂</h1>
+        <span class="status" id="status">连接中</span>
+      </header>
+      <div class="layout">
+        <section aria-labelledby="camera-title">
+          <h2 id="camera-title">本车相机</h2>
+          <div class="view">
+            <small id="camera-message">等待相机画面</small>
+            <img id="camera" alt="本车相机实时画面" hidden>
+          </div>
+        </section>
+        <section aria-labelledby="control-title">
+          <div class="heading">
+            <h2 id="control-title">逐轴点动</h2>
+            <output id="samples">已记录 0 组</output>
+          </div>
+          <p>请在现场直视机械臂，手离开关节和夹爪。按住移动，松手即停止点动。</p>
+          <label class="confirm"><input id="onsite" type="checkbox">我在现场，机械臂活动范围内无人、无障碍和线缆</label>
+          <div class="bar">
+            <button id="enable" disabled>启用点动</button>
+            <button id="disable">停止并禁用</button>
+          </div>
+          <p id="notice" role="status"></p>
+          <div id="controls"></div>
+        </section>
+      </div>
+    </main>
+    <script nonce="__NONCE__">
+      const pick = id => document.getElementById(id);
+      const token = document.querySelector('meta[name="arm-token"]').content;
+      const client = crypto.randomUUID();
+      const axes = [
+        [11, '底座', '1', '2'],
+        [12, '肩', '3', '4'],
+        [13, '肘', '5', '6'],
+        [14, '腕', '7', '8'],
+        [15, '夹爪', '9', '0']
+      ];
+      const buttons = new Map();
+      const mot = new Map();
+      let state = null;
+      let owned = false;
+      let seq = 0;
+      let held = null;
+      let pulse = null;
+      let inFlight = false;
+
+      for (const [id, name, plus, minus] of axes) {
+        const row = document.createElement('div');
+        row.className = 'control';
+        row.innerHTML = `<div class="motor"><strong>${id} · ${name}</strong><div class="meta"></div></div>
+        <div class="jog"><button disabled aria-label="${name}负向">−</button><button disabled aria-label="${name}正向">+</button></div>`;
+        pick('controls').appendChild(row);
+        mot.set(id, row.querySelector('.meta'));
+        const [negative, positive] = row.querySelectorAll('button');
+        for (const [key, button] of [
+          [minus, negative],
+          [plus, positive]
+        ]) {
+          buttons.set(key, button);
+          button.addEventListener('pointerdown', event => {
+            if (event.button !== 0 || held) return;
+            event.preventDefault();
+            button.setPointerCapture(event.pointerId);
+            begin(key);
+          });
+          for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+            button.addEventListener(type, () => {
+              if (held === key) release();
+            });
+          }
+        }
+      }
+
+      async function command(action, extra = {}, keepalive = false) {
+        const response = await fetch('/api/control', {
+          method: 'POST',
+          keepalive,
+          headers: { 'Content-Type': 'application/json', 'X-Arm-Token': token },
+          body: JSON.stringify({ action, client, sequence: ++seq, issued: state?.issued, ...extra })
+        });
+        if (!response.ok) throw new Error((await response.json()).error);
+      }
+
+      async function jog() {
+        if (!held || inFlight || !state?.ready || !owned) return;
+        inFlight = true;
+        try {
+          await command('jog', { key: held });
+        } catch (error) {
+          pick('notice').textContent = error.message;
+          release();
+        } finally {
+          inFlight = false;
+        }
+      }
+
+      function begin(key) {
+        if (held || !owned || !state?.enabled) return;
+        held = key;
+        buttons.get(key).dataset.held = 'true';
+        jog();
+        pulse = setInterval(jog, 75);
+      }
+
+      function release() {
+        if (!held) return;
+        buttons.get(held).dataset.held = 'false';
+        held = null;
+        clearInterval(pulse);
+        command('release', {}, true).catch(() => {});
+      }
+
+      async function disable() {
+        release();
+        owned = false;
+        render();
+        await command('disable', {}, true).catch(() => {});
+      }
+
+      function render() {
+        const enabled = Boolean(state?.enabled);
+        const ready = Boolean(state?.ready);
+        pick('status').dataset.enabled = String(enabled && ready);
+        pick('status').textContent = ready ? (enabled ? '点动已启用' : '已连接') : '等待本车反馈';
+        pick('enable').disabled = !ready || enabled || !pick('onsite').checked;
+        for (const button of buttons.values()) button.disabled = !ready || !enabled || !owned;
+        for (const [id, target] of mot) {
+          const m = state?.motors[id];
+          target.textContent = m
+            ? `位置 ${m.pos} · 目标 ${m.goal} · 电流 ${m.current_ticks} · ${m.voltage.toFixed(1)} V`
+            : '等待反馈';
+        }
+        if (state) {
+          pick('notice').textContent = state.notice;
+          pick('samples').textContent = `已记录 ${state.recorded} 组`;
+        }
+      }
+
+      pick('onsite').addEventListener('change', () => {
+        render();
+        if (!pick('onsite').checked && owned) disable();
+      });
+      pick('enable').addEventListener('click', async () => {
+        try {
+          await command('enable', { onsite: pick('onsite').checked });
+          owned = true;
+        } catch (error) {
+          pick('notice').textContent = error.message;
+        }
+      });
+      pick('disable').addEventListener('click', disable);
+      document.addEventListener('keydown', event => {
+        if (event.code === 'Escape') {
+          disable();
+          return;
+        }
+        if (event.target.matches('input, button') || !buttons.has(event.key) || !owned) return;
+        event.preventDefault();
+        if (!event.repeat) begin(event.key);
+      });
+      document.addEventListener('keyup', event => {
+        if (held === event.key) release();
+      });
+      window.addEventListener('blur', release);
+      window.addEventListener('pagehide', release);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) release();
+      });
+
+      async function refresh() {
+        try {
+          const response = await fetch('/api/state', { signal: AbortSignal.timeout(600) });
+          if (!response.ok) throw new Error('本车状态不可用');
+          state = await response.json();
+          if (!state.ready || !state.enabled) release();
+        } catch {
+          release();
+          state = null;
+        }
+        render();
+        setTimeout(refresh, 105);
+      }
+      function camera() {
+        const img = pick('camera');
+        const next = new Image();
+        next.onload = () => {
+          img.src = next.src;
+          img.hidden = false;
+          pick('camera-message').hidden = true;
+          setTimeout(camera, 180);
+        };
+        next.onerror = () => {
+          img.hidden = true;
+          pick('camera-message').hidden = false;
+          setTimeout(camera, 500);
+        };
+        next.src = '/api/camera.jpg?' + Date.now();
+      }
+      refresh();
+      camera();
+    </script>
+  </body>
+</html>

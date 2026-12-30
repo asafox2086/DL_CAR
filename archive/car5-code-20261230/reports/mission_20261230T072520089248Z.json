@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "mode": "trial",
+  "started_utc": "2026-12-30T07:25:20.089248+00:00",
+  "status": "blocked",
+  "last_phase": "retry",
+  "events": [
+    {
+      "phase": "check_base_and_live_map",
+      "elapsed_sec": 0.684
+    },
+    {
+      "phase": "check_zones_and_arm",
+      "elapsed_sec": 12.082
+    },
+    {
+      "phase": "readiness_passed",
+      "elapsed_sec": 13.801
+    },
+    {
+      "phase": "searching",
+      "elapsed_sec": 13.821,
+      "cycle": 1
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 111.926,
+      "reason": "Unable to convert call argument to Python object (compile in debug mode for details)"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 112.431,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 112.935,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 113.44,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 113.944,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 114.452,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 114.962,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 115.471,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 115.974,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 116.477,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 116.982,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 117.499,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 118.003,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 118.507,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 119.012,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 119.524,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 120.028,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 120.532,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 121.04,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 121.544,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 122.053,
+      "reason": "Context.init() must only be called once"
+    },
+    {
+      "phase": "retry",
+      "elapsed_sec": 122.571,
+      "reason": "Context.init() must only be called once"
+    }
+  ],
+  "finished_utc": "2026-12-30T07:27:23.165722+00:00",
+  "reason": "[Errno 11] Resource temporarily unavailable"
+}
