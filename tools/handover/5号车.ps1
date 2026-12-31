@@ -18,10 +18,11 @@ try {
         Write-Host "5 号车 23009403    ubuntu@$hostip"
         Write-Host '1 登记本机公钥    2 登录    3 综合自检    4 Atlas 识别检查'
         Write-Host '5 比对原车示教    6 取回参考图    7 巡航配置清单    8 机械臂状态'
-        $choices=@{'1'='Enroll';'2'='Login';'3'='Ready';'4'='AtlasCheck';'5'='CompareDemo';'6'='DemoReference';'7'='MissionStatus';'8'='ArmStatus'}
+        Write-Host '9 恢复本车定点抓取标定    10 补测原工位瓶身三维坐标'
+        $choices=@{'1'='Enroll';'2'='Login';'3'='Ready';'4'='AtlasCheck';'5'='CompareDemo';'6'='DemoReference';'7'='MissionStatus';'8'='ArmStatus';'9'='RestorePick';'10'='BottleTarget'}
         $answer=Read-Host '选择编号，直接回车退出'
         if(!$answer){return}
-        if(!$choices.ContainsKey($answer)){throw '请选择 1～8。'}
+        if(!$choices.ContainsKey($answer)){throw '请选择 1～10。'}
         $Module=$choices[$answer]
     }
     if($Module -in @('Info','Login','Enroll')){
@@ -30,6 +31,7 @@ try {
         if($Module -eq 'Info'){
             Write-Host '5 号车 23009403   Enroll 首次公钥登记   Login 登录   Ready 静态检查与相机准备'
             Write-Host 'Menu 原车菜单   ArmStatus 五轴状态   CompareDemo 原车记录比对   AtlasCheck 识别复测'
+            Write-Host 'RestorePick 原车定点标定    BottleTarget 补采原工位三维坐标'
             Write-Host '本车已使用原车程序。登录后进入 ~/tb4_start，详见 docs/car5.md'
         }
         return
@@ -66,6 +68,11 @@ try {
                 }
                 Write-Host "5 号车原示教参考图 $(Join-Path $folder $file)"
             } finally {Pop-Location}
+        }
+        {$_ -in @('RestorePick','BottleTarget')} {
+            $stage=if($Module -eq 'RestorePick'){'restore'}else{'target'}
+            $reader=Get-Content -LiteralPath (Join-Path $root 'tools\car5\restore_demo.py') -Encoding UTF8 -Raw
+            $reader | & ssh.exe @sshOpts -T $target ($guard+"source /opt/ros/humble/setup.bash && source /etc/turtlebot4/setup.bash && export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 && exec python3 -B -u - $stage")
         }
         'CompareDemo' {
             $diag=Get-Content -LiteralPath (Join-Path $root 'tools\car5\compare_demo.py') -Encoding UTF8 -Raw
