@@ -1,0 +1,910 @@
+﻿{
+  "device": "第3组 TurtleBot 4",
+  "frame": "rplidar_link",
+  "valid_m": [
+    0.15,
+    12
+  ],
+  "driver": "ros-humble-rplidar-ros 2.1.4",
+  "port": "/dev/RPLIDAR",
+  "baud": 115200,
+  "prior": {
+    "day": "2026-12-15",
+    "docked": 520,
+    "undocked": [
+      530,
+      533,
+      534,
+      532
+    ]
+  },
+  "passive_before": {
+    "time_utc": "2026-12-22T00:28:58.412129+00:00",
+    "bytes": 53592,
+    "valid_capsules": 406,
+    "bad_checksum": 0,
+    "internal_dropped_bytes": 0,
+    "wraparounds": 37,
+    "angles": [
+      0.921875,
+      357.8125
+    ],
+    "total_groups": 12992,
+    "major_zero": 12987,
+    "common_codes": [
+      [
+        "0x7fdff000",
+        12986
+      ],
+      [
+        "0x7fdff52f",
+        1
+      ],
+      [
+        "0x5ff000",
+        1
+      ],
+      [
+        "0x7fdff070",
+        1
+      ],
+      [
+        "0x7fdff071",
+        1
+      ],
+      [
+        "0x7fdff134",
+        1
+      ],
+      [
+        "0x7fdff074",
+        1
+      ]
+    ],
+    "non_zero_major": [
+      [
+        1327,
+        1
+      ],
+      [
+        112,
+        1
+      ],
+      [
+        113,
+        1
+      ],
+      [
+        308,
+        1
+      ],
+      [
+        116,
+        1
+      ]
+    ]
+  },
+  "reset_attempt": {
+    "time_utc": "2026-12-22T00:31:06.578401+00:00",
+    "model_fw_minor_major_hw": [
+      24,
+      29,
+      1,
+      7
+    ],
+    "health_before": [
+      0,
+      0
+    ],
+    "mode_id": 3,
+    "name": "Sensitivity",
+    "standard_before": {
+      "seconds": 3,
+      "bytes": 0,
+      "records": 0,
+      "resync_bytes": 0,
+      "rotation_markers": 0,
+      "zero_mm": 0,
+      "nonzero_below_150": 0,
+      "valid": 0,
+      "above_12m": 0,
+      "valid_per_full_turn": [],
+      "nonzero_quality": 0,
+      "angle_range_deg": [
+        null,
+        null
+      ],
+      "valid_examples": [],
+      "nonzero_examples": []
+    },
+    "soft_reset": true,
+    "health_after": [
+      0,
+      0
+    ],
+    "standard_after": {
+      "seconds": 5,
+      "bytes": 0,
+      "records": 0,
+      "resync_bytes": 0,
+      "rotation_markers": 0,
+      "zero_mm": 0,
+      "nonzero_below_150": 0,
+      "valid": 0,
+      "above_12m": 0,
+      "valid_per_full_turn": [],
+      "nonzero_quality": 0,
+      "angle_range_deg": [
+        null,
+        null
+      ],
+      "valid_examples": [],
+      "nonzero_examples": []
+    },
+    "resume_notes": [
+      "lidar response 0/132",
+      "lidar response 0/132"
+    ],
+    "driver_resumed": true
+  },
+  "standard_readout": {
+    "time_utc": "2026-12-22T00:31:50.318390+00:00",
+    "model_fw_minor_major_hw": [
+      24,
+      29,
+      1,
+      7
+    ],
+    "health_before": [
+      0,
+      0
+    ],
+    "mode_id": 3,
+    "name": "Sensitivity",
+    "dtr_after": [
+      0,
+      0,
+      0
+    ],
+    "standard_after_first_reset": {
+      "seconds": 4,
+      "bytes": 27246,
+      "records": 5449,
+      "resync_bytes": 0,
+      "rotation_markers": 22,
+      "zero_mm": 5449,
+      "nonzero_below_150": 0,
+      "valid": 0,
+      "above_12m": 0,
+      "valid_per_full_turn": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_quality": 12,
+      "angle_range_deg": [
+        0.015625,
+        359.9375
+      ],
+      "valid_examples": [],
+      "nonzero_examples": []
+    },
+    "resume_notes": [
+      "lidar response 0/132",
+      "lidar response 0/132"
+    ],
+    "driver_resumed": true
+  },
+  "first_retest": {
+    "fin_utc": "2026-12-22T00:32:50.770388+00:00",
+    "samples_s": 18.015,
+    "docked": {
+      "True": 18
+    },
+    "battery": [
+      [
+        20,
+        14.43,
+        0
+      ]
+    ],
+    "max_abs_vel": [
+      0,
+      0
+    ],
+    "topics": [
+      [
+        "/cleanup/mapping_scan",
+        1
+      ],
+      [
+        "/cleanup/slam_scan",
+        1
+      ],
+      [
+        "/diagnostics",
+        3
+      ],
+      [
+        "/diagnostics_agg",
+        1
+      ],
+      [
+        "/diagnostics_toplevel_state",
+        1
+      ],
+      [
+        "/oakd/rgb/image_raw",
+        1
+      ],
+      [
+        "/oakd/rgb/preview/image_raw",
+        1
+      ],
+      [
+        "/oakd/stereo/image_raw",
+        1
+      ],
+      [
+        "/scan",
+        1
+      ],
+      [
+        "/stereo/depth",
+        0
+      ]
+    ],
+    "pub": [
+      "rplidar_composition"
+    ],
+    "sub": [
+      "turtlebot4_diagnostics",
+      "whu_cleanup_manager",
+      "group3_readonly_scan_sample"
+    ],
+    "diag": {
+      "turtlebot4_diagnostics: /scan topic status": [
+        0,
+        "Desired frequency met",
+        {
+          "Actual frequency (Hz)": "7.599946",
+          "Minimum acceptable frequency (Hz)": "4.500000",
+          "Maximum acceptable frequency (Hz)": "11.000000"
+        }
+      ]
+    },
+    "transforms": [
+      [
+        "base_link",
+        "rplidar_link",
+        true
+      ],
+      [
+        "odom",
+        "base_link",
+        true
+      ]
+    ],
+    "frames": 137,
+    "unique": 137,
+    "scan_count": {
+      "inf": 140762,
+      "intensities": 140801,
+      "intensity_nonzero": 39,
+      "bins": 140801,
+      "valid": 27,
+      "below": 12
+    },
+    "time_ns": [
+      1797899552766338000,
+      1797899570588795600
+    ],
+    "frame": "rplidar_link",
+    "range_m": [
+      0.15,
+      12
+    ],
+    "angles_rad": [
+      -3.1241,
+      3.1416
+    ],
+    "bin_count": [
+      1021,
+      1024,
+      1080
+    ],
+    "valid_pts": [
+      0,
+      0,
+      7
+    ],
+    "age_s": [
+      0.113061,
+      0.134172,
+      0.140285
+    ],
+    "gap_s": [
+      0.115567,
+      0.133948,
+      0.145068
+    ],
+    "frequency_hz": 7.631,
+    "raw_first5": [
+      "inf",
+      "inf",
+      "inf",
+      "inf",
+      "inf"
+    ],
+    "bad_ages": 0,
+    "samples": [
+      {
+        "stamp_ns": 1797899552766338000,
+        "age": 0.136112,
+        "inf": 1027,
+        "intensities": 1027,
+        "intensity_nonzero": 0,
+        "bins": 1027
+      },
+      {
+        "stamp_ns": 1797899561670423600,
+        "age": 0.13572,
+        "inf": 1025,
+        "intensities": 1025,
+        "intensity_nonzero": 0,
+        "bins": 1025
+      },
+      {
+        "stamp_ns": 1797899570588795600,
+        "age": 0.134419,
+        "inf": 1025,
+        "intensities": 1025,
+        "intensity_nonzero": 0,
+        "bins": 1025
+      }
+    ],
+    "mm_valid": {
+      "count": 27,
+      "frames": 5,
+      "mm": [
+        161,
+        212,
+        1524
+      ],
+      "examples": [
+        [
+          24,
+          -13.97,
+          167
+        ],
+        [
+          24,
+          -13.64,
+          167
+        ],
+        [
+          24,
+          -13.31,
+          167
+        ],
+        [
+          24,
+          -12.97,
+          164
+        ],
+        [
+          24,
+          -12.64,
+          164
+        ],
+        [
+          24,
+          -12.31,
+          164
+        ],
+        [
+          77,
+          -15.64,
+          261
+        ],
+        [
+          77,
+          -15.3,
+          261
+        ],
+        [
+          77,
+          -14.97,
+          261
+        ],
+        [
+          77,
+          -14.64,
+          261
+        ],
+        [
+          77,
+          -14.31,
+          261
+        ],
+        [
+          77,
+          -13.97,
+          259
+        ],
+        [
+          85,
+          -18.3,
+          1524
+        ],
+        [
+          85,
+          -17.97,
+          1524
+        ],
+        [
+          85,
+          -17.63,
+          1524
+        ],
+        [
+          100,
+          -12.97,
+          162
+        ],
+        [
+          100,
+          -12.64,
+          162
+        ],
+        [
+          100,
+          -12.31,
+          162
+        ]
+      ],
+      "angle_buckets_10deg": [
+        [
+          16,
+          27
+        ]
+      ]
+    },
+    "mm_near": {
+      "count": 12,
+      "frames": 4,
+      "mm": [
+        114,
+        116,
+        120
+      ],
+      "examples": [
+        [
+          27,
+          -162.36,
+          117
+        ],
+        [
+          27,
+          -162.03,
+          117
+        ],
+        [
+          27,
+          -161.7,
+          117
+        ],
+        [
+          63,
+          -68.87,
+          114
+        ],
+        [
+          63,
+          -68.54,
+          114
+        ],
+        [
+          63,
+          -68.21,
+          114
+        ],
+        [
+          70,
+          -41.26,
+          120
+        ],
+        [
+          70,
+          -40.92,
+          120
+        ],
+        [
+          70,
+          -40.59,
+          120
+        ],
+        [
+          78,
+          -61.88,
+          115
+        ],
+        [
+          78,
+          -61.55,
+          115
+        ],
+        [
+          78,
+          -61.22,
+          115
+        ]
+      ],
+      "angle_buckets_10deg": [
+        [
+          11,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          13,
+          3
+        ]
+      ]
+    }
+  },
+  "modes": {
+    "time_utc": "2026-12-22T00:33:57.542494+00:00",
+    "model_fw_minor_major_hw": [
+      24,
+      29,
+      1,
+      7
+    ],
+    "health_before": [
+      0,
+      0
+    ],
+    "mode_id": 3,
+    "name": "Sensitivity",
+    "supported": [
+      [
+        0,
+        "Standard",
+        129
+      ],
+      [
+        1,
+        "Express",
+        130
+      ],
+      [
+        2,
+        "Boost",
+        132
+      ],
+      [
+        3,
+        "Sensitivity",
+        132
+      ]
+    ],
+    "dtr_after": [
+      0,
+      0,
+      0
+    ],
+    "Express": {
+      "valid_packets": 398,
+      "bad_packets": 0,
+      "turns": 25,
+      "samples": "all",
+      "total": 12736,
+      "valid": 0,
+      "zero": 12735,
+      "sample_nonzero_mm": [
+        118
+      ]
+    },
+    "Boost": {
+      "valid_packets": 266,
+      "bad_packets": 0,
+      "turns": 25,
+      "samples": "major_only",
+      "total": 8512,
+      "valid": 0,
+      "zero": 8512,
+      "sample_nonzero_mm": []
+    },
+    "health_after": [
+      0,
+      0
+    ],
+    "restored_ultra_mode_id": 3,
+    "driver_resumed": true
+  },
+  "final_verify": {
+    "fin_utc": "2026-12-22T00:34:32.316434+00:00",
+    "samples_s": 10.005,
+    "docked": {
+      "True": 10
+    },
+    "battery": [
+      [
+        21,
+        14.45,
+        0
+      ]
+    ],
+    "max_abs_vel": [
+      0,
+      0
+    ],
+    "topics": [
+      [
+        "/cleanup/mapping_scan",
+        1
+      ],
+      [
+        "/cleanup/slam_scan",
+        1
+      ],
+      [
+        "/diagnostics",
+        3
+      ],
+      [
+        "/diagnostics_agg",
+        1
+      ],
+      [
+        "/diagnostics_toplevel_state",
+        1
+      ],
+      [
+        "/oakd/rgb/image_raw",
+        1
+      ],
+      [
+        "/oakd/rgb/preview/image_raw",
+        1
+      ],
+      [
+        "/oakd/stereo/image_raw",
+        1
+      ],
+      [
+        "/scan",
+        1
+      ],
+      [
+        "/stereo/depth",
+        0
+      ]
+    ],
+    "pub": [
+      "rplidar_composition"
+    ],
+    "sub": [
+      "turtlebot4_diagnostics",
+      "group3_readonly_scan_sample",
+      "whu_cleanup_manager"
+    ],
+    "diag": {
+      "turtlebot4_diagnostics: /scan topic status": [
+        0,
+        "Desired frequency met",
+        {
+          "Actual frequency (Hz)": "7.698763",
+          "Minimum acceptable frequency (Hz)": "4.500000",
+          "Maximum acceptable frequency (Hz)": "11.000000"
+        }
+      ]
+    },
+    "transforms": [
+      [
+        "base_link",
+        "rplidar_link",
+        true
+      ],
+      [
+        "odom",
+        "base_link",
+        true
+      ]
+    ],
+    "frames": 77,
+    "unique": 77,
+    "scan_count": {
+      "inf": 78766,
+      "intensities": 78778,
+      "intensity_nonzero": 12,
+      "bins": 78778,
+      "below": 9,
+      "valid": 3
+    },
+    "time_ns": [
+      1797899662264008700,
+      1797899672188461800
+    ],
+    "frame": "rplidar_link",
+    "range_m": [
+      0.15,
+      12
+    ],
+    "angles_rad": [
+      -3.1241,
+      3.1416
+    ],
+    "bin_count": [
+      1019,
+      1021,
+      1080
+    ],
+    "valid_pts": [
+      0,
+      0,
+      3
+    ],
+    "age_s": [
+      0.115691,
+      0.133963,
+      0.144081
+    ],
+    "gap_s": [
+      0.116297,
+      0.134131,
+      0.140912
+    ],
+    "frequency_hz": 7.658,
+    "raw_first5": [
+      "inf",
+      "inf",
+      "inf",
+      "inf",
+      "inf"
+    ],
+    "bad_ages": 0,
+    "samples": [
+      {
+        "stamp_ns": 1797899662264008700,
+        "age": 0.117132,
+        "inf": 1024,
+        "intensities": 1024,
+        "intensity_nonzero": 0,
+        "bins": 1024
+      },
+      {
+        "stamp_ns": 1797899667224692500,
+        "age": 0.120347,
+        "inf": 1019,
+        "intensities": 1019,
+        "intensity_nonzero": 0,
+        "bins": 1019
+      },
+      {
+        "stamp_ns": 1797899672188461800,
+        "age": 0.115691,
+        "inf": 1021,
+        "intensities": 1021,
+        "intensity_nonzero": 0,
+        "bins": 1021
+      }
+    ],
+    "mm_valid": {
+      "count": 3,
+      "frames": 1,
+      "mm": [
+        439,
+        439,
+        439
+      ],
+      "examples": [
+        [
+          56,
+          -16.97,
+          439
+        ],
+        [
+          56,
+          -16.63,
+          439
+        ],
+        [
+          56,
+          -16.3,
+          439
+        ]
+      ],
+      "angle_buckets_10deg": [
+        [
+          16,
+          3
+        ]
+      ]
+    },
+    "mm_near": {
+      "count": 9,
+      "frames": 2,
+      "mm": [
+        121,
+        122,
+        123
+      ],
+      "examples": [
+        [
+          41,
+          -41.26,
+          121
+        ],
+        [
+          41,
+          -40.92,
+          121
+        ],
+        [
+          41,
+          -40.59,
+          121
+        ],
+        [
+          72,
+          -42.92,
+          122
+        ],
+        [
+          72,
+          -42.59,
+          122
+        ],
+        [
+          72,
+          -42.25,
+          122
+        ],
+        [
+          72,
+          -41.92,
+          123
+        ],
+        [
+          72,
+          -41.59,
+          123
+        ],
+        [
+          72,
+          -41.26,
+          123
+        ]
+      ],
+      "angle_buckets_10deg": [
+        [
+          13,
+          9
+        ]
+      ]
+    }
+  }
+}

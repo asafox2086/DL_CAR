@@ -1,0 +1,310 @@
+﻿{
+  "fin_utc": "2026-12-22T00:37:33.763241+00:00",
+  "samples_s": 12.021,
+  "docked": {
+    "True": 12
+  },
+  "battery": [
+    [
+      22,
+      14.48,
+      0
+    ]
+  ],
+  "max_abs_vel": [
+    0,
+    0
+  ],
+  "topics": [
+    [
+      "/cleanup/mapping_scan",
+      1
+    ],
+    [
+      "/cleanup/slam_scan",
+      1
+    ],
+    [
+      "/diagnostics",
+      3
+    ],
+    [
+      "/diagnostics_agg",
+      1
+    ],
+    [
+      "/diagnostics_toplevel_state",
+      1
+    ],
+    [
+      "/oakd/rgb/image_raw",
+      1
+    ],
+    [
+      "/oakd/rgb/preview/image_raw",
+      1
+    ],
+    [
+      "/oakd/stereo/image_raw",
+      1
+    ],
+    [
+      "/scan",
+      1
+    ],
+    [
+      "/stereo/depth",
+      0
+    ]
+  ],
+  "pub": [
+    "rplidar_composition"
+  ],
+  "sub": [
+    "turtlebot4_diagnostics",
+    "group3_readonly_scan_sample",
+    "whu_cleanup_manager"
+  ],
+  "diag": {
+    "turtlebot4_diagnostics: /scan topic status": [
+      0,
+      "Desired frequency met",
+      {
+        "Actual frequency (Hz)": "7.700021",
+        "Minimum acceptable frequency (Hz)": "4.500000",
+        "Maximum acceptable frequency (Hz)": "11.000000"
+      }
+    ]
+  },
+  "transforms": [
+    [
+      "base_link",
+      "rplidar_link",
+      true
+    ],
+    [
+      "odom",
+      "base_link",
+      true
+    ]
+  ],
+  "frames": 92,
+  "unique": 92,
+  "scan_count": {
+    "inf": 94320,
+    "intensities": 94341,
+    "intensity_nonzero": 21,
+    "bins": 94341,
+    "below": 21
+  },
+  "time_ns": [
+    1797899841638771700,
+    1797899853526958600
+  ],
+  "frame": "rplidar_link",
+  "range_m": [
+    0.15,
+    12
+  ],
+  "angles_rad": [
+    -3.1241,
+    3.1416
+  ],
+  "bin_count": [
+    1020,
+    1022,
+    1080
+  ],
+  "valid_pts": [
+    0,
+    0,
+    0
+  ],
+  "age_s": [
+    0.114893,
+    0.134197,
+    0.157245
+  ],
+  "gap_s": [
+    0.114524,
+    0.133247,
+    0.14813
+  ],
+  "frequency_hz": 7.655,
+  "raw_first5": [
+    "inf",
+    "inf",
+    "inf",
+    "inf",
+    "inf"
+  ],
+  "bad_ages": 0,
+  "samples": [
+    {
+      "stamp_ns": 1797899841638771700,
+      "age": 0.157245,
+      "inf": 1027,
+      "intensities": 1027,
+      "intensity_nonzero": 0,
+      "bins": 1027
+    },
+    {
+      "stamp_ns": 1797899847643367200,
+      "age": 0.137017,
+      "inf": 1021,
+      "intensities": 1021,
+      "intensity_nonzero": 0,
+      "bins": 1021
+    },
+    {
+      "stamp_ns": 1797899853526958600,
+      "age": 0.136537,
+      "inf": 1023,
+      "intensities": 1023,
+      "intensity_nonzero": 0,
+      "bins": 1023
+    }
+  ],
+  "mm_valid": {
+    "count": 0,
+    "frames": 0,
+    "mm": null,
+    "examples": [],
+    "angle_buckets_10deg": []
+  },
+  "mm_near": {
+    "count": 21,
+    "frames": 6,
+    "mm": [
+      107,
+      113,
+      136
+    ],
+    "examples": [
+      [
+        5,
+        82.18,
+        136
+      ],
+      [
+        5,
+        82.51,
+        136
+      ],
+      [
+        5,
+        82.85,
+        136
+      ],
+      [
+        29,
+        -99.15,
+        111
+      ],
+      [
+        29,
+        -98.82,
+        111
+      ],
+      [
+        29,
+        -98.48,
+        111
+      ],
+      [
+        29,
+        -96.82,
+        113
+      ],
+      [
+        29,
+        -96.49,
+        113
+      ],
+      [
+        29,
+        -96.15,
+        113
+      ],
+      [
+        36,
+        -61.88,
+        113
+      ],
+      [
+        36,
+        -61.55,
+        113
+      ],
+      [
+        36,
+        -61.22,
+        113
+      ],
+      [
+        54,
+        -59.56,
+        115
+      ],
+      [
+        54,
+        -59.22,
+        115
+      ],
+      [
+        54,
+        -58.89,
+        115
+      ],
+      [
+        71,
+        -53.9,
+        107
+      ],
+      [
+        71,
+        -53.57,
+        107
+      ],
+      [
+        71,
+        -53.23,
+        107
+      ]
+    ],
+    "angle_buckets_10deg": [
+      [
+        8,
+        6
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        26,
+        3
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        13,
+        3
+      ]
+    ]
+  },
+  "target_400_600_mm": {
+    "points": 0,
+    "frames": 0,
+    "max_consecutive_frames": 0,
+    "examples": []
+  },
+  "wide_300_800_mm": {
+    "points": 0,
+    "frames": 0,
+    "max_consecutive_frames": 0,
+    "examples": []
+  }
+}

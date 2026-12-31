@@ -1,0 +1,249 @@
+﻿{
+  "device": "第3组 TurtleBot 4",
+  "topic": "/scan",
+  "measure": "逐帧统计有限且在消息声明的 range_min 到 range_max 范围内的距离值",
+  "history_20261215": {
+    "file": "archive/原始资料/小车实验证据/109_20261215/check-102040.json",
+    "utc": "2026-12-15T02:20:37.847900+00:00",
+    "docked": false,
+    "scan": 532
+  },
+  "history_20261221": {
+    "source": "车载 ~/tb4_start/reports/ 诊断摘录",
+    "lines": [
+      "20261221_073450.json",
+      "雷达数据 False 新消息 0 条",
+      "里程计数据 True 新消息 461 条，速度 0.0",
+      "电量数据 True 新消息 4 条，电量 90.0%",
+      "停靠数据 True 新消息 23 条，在座=False",
+      "相机图像 False 未发现正在发布的图像话题",
+      "TF odom → base_link False 未连接",
+      "TF base_link → rplidar_link False 未连接",
+      "20261221_073641.json",
+      "雷达数据 False 新消息 177 条，有效回波 0",
+      "里程计数据 True 新消息 460 条，速度 0.0",
+      "电量数据 True 新消息 5 条，电量 89.0%",
+      "停靠数据 True 新消息 23 条，在座=False",
+      "雷达时钟 True 0.189",
+      "相机图像 True /oakd/rgb/preview/image_raw，新帧 200 条",
+      "TF odom → base_link False 未连接",
+      "TF base_link → rplidar_link True 已连接",
+      "20261221_074004.json",
+      "雷达数据 False 新消息 176 条，有效回波 0",
+      "里程计数据 True 新消息 460 条，速度 0.0",
+      "电量数据 True 新消息 5 条，电量 86.0%",
+      "停靠数据 True 新消息 23 条，在座=False",
+      "雷达时钟 True 0.242",
+      "相机图像 True /oakd/rgb/preview/image_raw，新帧 200 条",
+      "TF odom → base_link True 已连接",
+      "TF base_link → rplidar_link True 已连接"
+    ]
+  },
+  "round1_summary": {
+    "fin_utc": "2026-12-22T00:22:04.510857+00:00",
+    "samples_s": 17,
+    "docked": true,
+    "unique": 128,
+    "frequency_hz": 7.54,
+    "valid_pts_min_median_max": [
+      0,
+      0,
+      0
+    ]
+  },
+  "round2": {
+    "fin_utc": "2026-12-22T00:23:15.222743+00:00",
+    "samples_s": 24.014,
+    "docked": {
+      "True": 24
+    },
+    "battery": [
+      [
+        17,
+        14.29,
+        0
+      ]
+    ],
+    "max_abs_vel": [
+      0,
+      0
+    ],
+    "topics": [
+      [
+        "/cleanup/mapping_scan",
+        1
+      ],
+      [
+        "/cleanup/slam_scan",
+        1
+      ],
+      [
+        "/diagnostics",
+        3
+      ],
+      [
+        "/diagnostics_agg",
+        1
+      ],
+      [
+        "/diagnostics_toplevel_state",
+        1
+      ],
+      [
+        "/oakd/rgb/image_raw",
+        1
+      ],
+      [
+        "/oakd/rgb/preview/image_raw",
+        1
+      ],
+      [
+        "/oakd/stereo/image_raw",
+        1
+      ],
+      [
+        "/scan",
+        1
+      ],
+      [
+        "/stereo/depth",
+        0
+      ]
+    ],
+    "pub": [
+      "rplidar_composition"
+    ],
+    "sub": [
+      "turtlebot4_diagnostics",
+      "whu_cleanup_manager",
+      "group3_readonly_scan_sample"
+    ],
+    "diag": {
+      "turtlebot4_diagnostics: /scan topic status": [
+        0,
+        "Desired frequency met",
+        {
+          "Actual frequency (Hz)": "7.500140",
+          "Minimum acceptable frequency (Hz)": "4.500000",
+          "Maximum acceptable frequency (Hz)": "11.000000"
+        }
+      ]
+    },
+    "transforms": [
+      [
+        "base_link",
+        "rplidar_link",
+        true
+      ],
+      [
+        "odom",
+        "base_link",
+        true
+      ]
+    ],
+    "frames": 181,
+    "unique": 181,
+    "scan_count": {
+      "inf": 187952,
+      "intensities": 187977,
+      "intensity_nonzero": 25,
+      "bins": 187977,
+      "below": 25
+    },
+    "time_ns": [
+      1797898971138997000,
+      1797898995019749400
+    ],
+    "frame": "rplidar_link",
+    "range_m": [
+      0.15,
+      12
+    ],
+    "angles_rad": [
+      -3.1241,
+      3.1416
+    ],
+    "bin_count": [
+      1034,
+      1037,
+      1080
+    ],
+    "valid_pts": [
+      0,
+      0,
+      0
+    ],
+    "age_s": [
+      0.109546,
+      0.135168,
+      0.144243
+    ],
+    "gap_s": [
+      0.113335,
+      0.134702,
+      0.148797
+    ],
+    "frequency_hz": 7.537,
+    "raw_first5": [
+      "inf",
+      "inf",
+      "inf",
+      "inf",
+      "inf"
+    ],
+    "bad_ages": 0,
+    "samples": [
+      {
+        "stamp_ns": 1797898971138997000,
+        "age": 0.132607,
+        "inf": 1040,
+        "intensities": 1040,
+        "intensity_nonzero": 0,
+        "bins": 1040
+      },
+      {
+        "stamp_ns": 1797898983075718100,
+        "age": 0.136193,
+        "inf": 1077,
+        "below": 3,
+        "intensities": 1080,
+        "intensity_nonzero": 3,
+        "bins": 1080
+      },
+      {
+        "stamp_ns": 1797898995019749400,
+        "age": 0.131836,
+        "inf": 1036,
+        "intensities": 1036,
+        "intensity_nonzero": 0,
+        "bins": 1036
+      }
+    ]
+  },
+  "round3_sensor_compare": {
+    "samples_s": 7,
+    "fin_utc": "2026-12-22T00:25:18.460270+00:00",
+    "topics": {
+      "/oakd/rgb/preview/image_raw": {
+        "messages": 71,
+        "last_age_s": 0.091,
+        "width": 640,
+        "height": 480,
+        "encoding": "bgr8"
+      },
+      "/scan": {
+        "messages": 53,
+        "last_age_s": 0.135,
+        "max_valid": 0
+      },
+      "/oakd/stereo/image_raw": {
+        "messages": 70,
+        "last_age_s": 0.045,
+        "width": 640,
+        "height": 480,
+        "encoding": "16UC1",
+        "positive_pixels_last_sample": 152820
+      }
+    }
+  }
+}

@@ -1,0 +1,321 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[left=22mm,right=22mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,float,caption,subcaption,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\IfFontExistsTF{SimSun}{\IfFontExistsTF{SimHei}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{}}{}
+\hypersetup{pdftitle={校园垃圾捡拾机器人案例复现实践报告},pdfauthor={第 3 组}}
+\graphicspath{{figures/}}
+\ctexset{section={format=\zihao{4}\bfseries\raggedright,beforeskip=11pt,afterskip=5pt},subsection={format=\zihao{-4}\bfseries\raggedright,beforeskip=8pt,afterskip=3pt}}
+\captionsetup{font=small,labelsep=quad}
+\pagestyle{plain}
+\linespread{1.12}
+\setlength{\parskip}{3pt}
+\setlength{\intextsep}{8pt}
+\renewcommand{\arraystretch}{1.22}
+\setlist{nosep,leftmargin=2em}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\ev}[1]{\textsf{\small[#1]}}
+\newcommand{\video}[2]{\href{run:videos/#1}{\code{videos/#1}}（#2）}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{center}
+{\zihao{2}\bfseries 校园垃圾捡拾机器人案例复现实践报告}\par\vspace{4pt}
+{\zihao{5} 深度学习与强化学习\quad 机器人实践结课项目\quad 第 3 组：胡文锦、苏泓宇、陶赞宇}
+\end{center}
+
+\section{项目目标与分工}
+
+移动操作机器人完成校园可回收垃圾捡拾，本质上是将“二维视觉语义识别、三维几何空间估计、移动底盘安全控制与五轴机械臂柔顺抓取”耦合为一个闭环系统。本组以透明塑料饮料空瓶为典型目标物，基于 TurtleBot 4 移动底盘、OAK-D 双目深度相机、RPLIDAR 激光雷达、五轴总线舵机机械臂与昇腾 Atlas 200I DK A2 端侧推理平台，系统复现并重构了从设备接入、激光 SLAM 建图与自主探索、端侧实时目标检测与三维定位，到自动靠近对准、抓取抬升与平稳放下的完整工程链路，同时围绕检测置信度阈值在静止与动态遮挡场景下的表现开展了对照分析。
+
+\begin{figure}[H]\centering
+\includegraphics[height=38mm]{platform.jpg}
+\caption{机械臂安装于底盘上方，目标瓶位于夹爪前方的桌面工位。}\label{fig:platform}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{实验设备与软件环境}\label{tab:env}
+\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}\toprule
+组成 & 型号与配置 \\\midrule
+移动底盘 & TurtleBot 4（iRobot Create 3），RPLIDAR 激光雷达，OAK-D 双目深度相机 \\
+机械臂 & 五轴串联臂，总线舵机 ID 11--15 依次为底座、肩、肘、腕、夹爪，经 FTDI 串口连接车载电脑，独立电池供电 \\
+端侧推理 & Atlas 200I DK A2，YOLOv5s-COCO 离线模型（\code{.om}），AscendCL 后端 \\
+车端软件 & Ubuntu，ROS 2 Humble，\code{slam_toolbox}，车端工具包与重构后的 \code{tb4} 模块 \\
+控制电脑 & Windows，PowerShell 与 OpenSSH，组内入口 \code{Login.cmd}、\code{5号车.cmd} \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{小组工作模块与分工}\label{tab:division}
+\begin{tabularx}{\linewidth}{@{}p{32mm}Xp{22mm}@{}}\toprule
+工作模块 & 核心职责 & 负责人 \\\midrule
+环境、感知与定点抓放 & 3 号车部署、底盘键控与建图、Atlas 推理与深度配对调试、机械臂标定示教、定点抓放与阈值实验、雷达诊断及 5 号车接入工具 & 胡文锦 \\
+代码重构与全流程联调 & 5 号车 \code{tb4} 模块化重构、0.14 m 栅格自主探索、大消息订阅修复、机械臂硬件恢复、自动靠近与抓取放下全流程实机验证 & 苏泓宇 \\
+现场协作与材料整理 & 试验现场安全监护、夹口与瓶底承重人工核验、侧拍视频采集、实验过程记录与文档核对 & 陶赞宇 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{新知识学习}
+
+\subsection{SSH 加密认证与多车硬件身份绑定}
+SSH 协议将远程连接拆分为两个正交的信任环节：服务器主机密钥用于验证目标主机身份、防范中间人劫持，用户公私钥对用于无口令核验操作者权限。在多台同型号机器人并行的实验室环境中，由于车端系统通常由统一镜像克隆，仅凭主机密钥和动态分配的无线 IP 无法区分物理个体。本组在常规 SSH 认证之上叠加了无线网卡 MAC 地址与机械臂 FTDI 转接板芯片序列号的双重硬件指纹校验，将控制端 PowerShell 远程指令与具体物理车辆强绑定，从机制上杜绝跨车误操作。
+
+\subsection{ROS 2 通信模型、QoS 策略与坐标变换树}
+ROS 2 基于 DDS 中间件实现无中心节点的分布式发布/订阅通信，各传感器驱动与控制算法在独立进程中解耦运行。以激光雷达话题 \code{/scan} 为例，它由 \code{rplidar_composition} 节点按固定扫描周期发布 \code{sensor_msgs/}\allowbreak\code{msg/LaserScan} 消息，其中 \code{ranges} 数组按角分辨率依次记录各方位测距值。高频传感器流普遍采用 \code{qos_profile_sensor_data}（尽力而为、非持久化）策略，避免网络瞬时拥塞引发队头阻塞与陈旧帧堆积。因此，判断一条传感器链路是否健康，不能只看话题是否存在，而必须同时核查采样窗口内的新时间戳计数、末帧相对 ROS 系统时钟的消息龄，以及有效量程内的有限距离点比例。多传感器空间几何关系由 TF 变换树统一维护，系统通过 \code{map}$\to$\code{odom}$\to$\code{base_link} 追踪底盘位姿，再结合相机光学坐标系与激光雷达坐标系的外参，将像素反投影点准确变换到以车体为中心的 \code{base_link} 下，使视觉定位、雷达避障与机械臂工作空间处于同一参考基准 \ev{E02、E07}。
+
+\subsection{激光 SLAM 建图与局部自主探索}
+轮式里程计更新频率高、短时轨迹平滑，但受车轮打滑和积分误差影响会产生无界漂移；二维激光雷达能直接观测环境轮廓，却易受点云稀疏与走廊退化影响。\code{slam_toolbox} 以里程计位姿增量为运动先验，将新帧激光点云与已有局部子图进行扫描匹配，在修正位姿漂移的同时以对数几率更新二维占用栅格。\code{SaveMap} 导出的地图由 PGM 灰度图（编码占用、空闲与未知三态）和 YAML 元数据（记录栅格分辨率、世界原点与占用阈值）共同构成 \ev{E04}。在此基础上，局部探索程序 \code{auto_survey.py} 将当前栅格与实时雷达点云联合映射到车体局部坐标系，对候选转向角与前进段施加 0.32 m 车体安全圆盘碰撞检测，优先选择未知栅格占比高且通道净空的方向分段推进；任务调度脚本 \code{bottle_mission.py} 与 \code{runner.py} 则将巡航区、投放区与当前建图会话的发布者标识绑定，保证坐标规划始终建立在同一张地图基准上。
+
+\subsection{YOLO 单阶段检测与 Atlas 端侧 NPU 推理}
+YOLOv5s 属于单阶段锚框检测网络，兼顾检测精度与嵌入式实时性。\code{atlas_detector.py} 首先对车载相机帧执行等比例缩放与灰边填充（letterbox），在不引入瓶身长宽比畸变的前提下归一化为 FP16 精度的 $1\times3\times640\times640$ 张量，经 AscendCL 运行时调用由 ATC 编译生成的离线 \code{.om} 模型，在昇腾 NPU 上输出 $1\times25200\times85$ 的预测张量。该输出对应 $80\times80$、$40\times40$、$20\times20$ 三种尺度特征图（每格 3 个锚框），分别覆盖远距小目标与近距大目标；每个候选框包含 4 个几何回归量、1 个目标存在度与 80 个 COCO 类别概率。后处理将目标存在度与类别概率相乘得到综合置信度，经阈值过滤与按类非极大值抑制（NMS）后，再扣除填充偏移映射回原始图像坐标。值得注意的是，板端 NPU 纯推理耗时仅约 23 ms，而车端实测往返延迟约 185 ms，说明端侧视觉链路的延迟瓶颈主要位于图像编码、SSH 隧道转发与 HTTP 序列化等通信开销。
+
+\subsection{双目深度测量、畸变校正与空间反投影}
+OAK-D 通过左右双目图像的视差匹配计算场景深度，输出 16UC1 编码的毫米级深度图，\code{rgbd_check.py} 将其换算为米并剔除无效零值。由于彩色流与深度流在分辨率（如 $480\times480$ 与 $1280\times720$）和采样时刻上可能存在差异，定位前必须先以时间戳差值筛选同步帧，再利用两路相机内参的焦距与主点比例建立像素坐标映射。对去畸变后的像素 $(u,v)$ 与深度 $Z$，针孔模型给出相机光学坐标系下的三维点：
+\begin{equation}
+X_c=\frac{(u-c_x)\,Z}{f_x},\qquad Y_c=\frac{(v-c_y)\,Z}{f_y},\qquad Z_c=Z.
+\end{equation}
+实际实现中，程序调用 \code{undistortPoints} 结合径向与切向畸变系数求得归一化平面射线，再乘以有效深度 $Z$，并通过四元数刚体旋转 $p_b = p_c + 2\mathbf{q}_v \times (\mathbf{q}_v \times p_c + q_w p_c) + \mathbf{t}$ 转入 \code{base_link}。透明饮料瓶表面不符合朗伯漫反射假设，双目匹配易产生空洞或穿透至后方背景，因此必须在检测框内采用分位数近距深度聚类而非简单均值，才能稳健提取可见瓶壁表面点。
+
+\subsection{总线舵机闭环控制与电流感知夹持}
+五轴机械臂采用串联总线舵机，内置 12 位绝对编码器，单圈 4096 刻度对应约 $0.088^\circ$/刻度的角度分辨率。底座、肩、肘、腕四个关节（ID 11--14）运行在位置模式，运动前通过配置加速度与速度轮廓寄存器（108、112）实现梯形加减速，避免大惯量启停引起机械臂抖动或瓶身倾倒。夹爪（ID 15）则工作在基于电流的位置模式：闭合时由寄存器 102 设定电流上限，一旦两指接触瓶壁受阻，输出力矩被限幅在安全范围内且电机提前停在空载闭位之前。程序据此将“停止位置相对空载闭位的提前量”与“持续稳态电流读数”联合作为无外置触觉传感器条件下的可靠夹持判据；\code{arm_control.py} 与 \code{BottleGuide} 则通过人工点动示教记录关节安全边界与离散路径点，确保抓取轨迹在物理约束内可重复复现。
+
+\section{系统架构与代码理解}
+
+\subsection{系统架构与异步数据流协同}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=10mm,inner sep=3pt},
+  hw/.style={box,fill=gray!12},
+  ar/.style={-{Stealth[length=2mm]},thick},
+  lb/.style={font=\scriptsize,align=center}]
+\node[hw,text width=24mm] (cam) {OAK-D 相机\\RGB / 深度 / 内参};
+\node[hw,text width=24mm,below=7.5mm of cam] (lidar) {RPLIDAR\\\code{/scan}};
+\node[hw,text width=24mm,below=7.5mm of lidar] (base) {Create 3 底盘\\\code{/odom}、\code{/cmd_vel}};
+\node[box,text width=34mm,right=14mm of cam] (bridge) {识别桥\\\code{atlas_bridge.py}};
+\node[hw,text width=34mm,above=7.5mm of bridge] (atlas) {Atlas 200I DK A2\\YOLOv5s，AscendCL};
+\node[box,text width=34mm,below=7.5mm of bridge] (loc) {三维定位\\\code{bottle.py}};
+\node[box,text width=34mm,below=7.5mm of loc] (slam) {\code{slam_toolbox}\\地图与位姿};
+\node[box,text width=34mm,right=17mm of loc] (task) {接近与抓放任务\\\code{approach.py} / \code{pick.py}\\\code{runner.py}};
+\node[hw,text width=34mm,above=7.5mm of task] (arm) {五轴机械臂\\FTDI 串口，ID 11--15};
+\node[box,text width=34mm,below=7.5mm of task] (pc) {Windows 控制端\\SSH、日志与录像};
+\draw[ar] (cam) -- node[lb,above]{RGB} (bridge);
+\draw[ar,<->] (bridge.north) -- node[lb,right]{JPEG / JSON\\SSH 隧道 8765} (atlas.south);
+\draw[ar] (bridge) -- node[lb,right]{检测框\\置信度} (loc);
+\draw[ar] (cam.south east) -- node[lb,below,sloped]{深度+内参} (loc.west);
+\draw[ar] (lidar) -- (slam.north west);
+\draw[ar] (base.east) -- node[lb,below]{里程计} (slam.west);
+\draw[ar] (loc) -- node[lb,above]{瓶身 $(x,y,z)$\\\code{base_link}} (task);
+\draw[ar] (slam.east) -- node[lb,below,sloped]{地图、位姿} (task.south west);
+\draw[ar,<->] (task) -- node[lb,right]{目标 / 位置、电流} (arm);
+\draw[ar,<->] (task.south) -- node[lb,right]{命令 / 状态} (pc.north);
+\draw[ar] (task.south west) |- node[lb,pos=.75,below]{速度指令} (base.south east);
+\end{tikzpicture}
+\caption{模块接口与数据流；灰底为硬件，箭头标明传输内容。}\label{fig:arch}
+\end{figure}
+
+系统架构的核心设计在于将“高延迟的语义视觉链路”与“高频率的本地安全控制链路”解耦协同。如图~\ref{fig:arch} 所示，\code{atlas_bridge.py} 订阅 \code{/oakd/rgb/preview/image_raw}，将近距裁剪后的图像以 JPEG 质量 92 经本地 8765 端口 SSH 隧道提交给 Atlas \code{/detect} 接口，收到检测结果后补回裁剪偏移，并将原始图像的 \code{source_stamp} 原样透传至 \code{/atlas/yolo/detections}。下游定位节点并非拿当前最新深度图直接配对，而是依据 \code{source_stamp} 在深度缓存队列中检索时间差最小的对应帧，从而彻底消除约 185 ms 推理往返延迟引起的时空错位。与此同时，任务控制层以 20--25 Hz 周期轮询 \code{/scan}、\code{/odom}、\code{/dock_status}、\code{/hazard_detection} 与机械臂串口状态，保证任何安全异常都能在不等待视觉帧的情况下立即触发底盘急停或机械臂保持。
+
+\subsection{核心代码实现与 \code{tb4} 模块化重构理解}
+在 5 号车全流程联调阶段，组员将原本平铺耦合的车端脚本重构为职责清晰的分层 \code{tb4} 包：\code{hardware} 封装底层传感、Atlas 桥与舵机总线，\code{perception} 承担三维目标估计，\code{nav} 封装探索、路径规划与自动靠近，\code{arm} 管理标定、示教与抓放动作，\code{mission} 负责顶层状态机与日志归档，\code{apps} 提供网页监控。重构不仅提升了可维护性，更在四个核心模块中针对实机物理瓶颈落地了关键工程机制：
+\begin{itemize}
+\item \textbf{原始字节订阅与多级深度聚类（\code{bottle.py}）：} 针对 \code{rclpy} 直接将大尺寸 \code{Image} 消息转换为 Python 对象时偶发异常的问题，\code{BottleObserver} 对相机、雷达与检测话题统一开启 \code{raw=True} 订阅，在回调内显式调用 \code{deserialize_message} 并在异常时隔离降级。\code{bottle_point} 在检测框内实施三级 ROI 回退采样：优先取贴近标签的下瓶身核心区（宽 25\%--75\%、高 55\%--90\%），当瓶身位于图像边缘导致该区域落出对齐深度图时自动放宽至 5\%--95\% 乃至全框；对有效深度取 25\% 分位数作为近距代表值，以 $\pm 5.5$ cm 窗口聚类剔除透射背景，经 \code{undistortPoints} 与 \code{to_base} 转至 \code{base_link}，并辅以 200 ms 配对窗与连续帧一致性校验滤除单帧跳变。
+\item \textbf{两阶段视觉—雷达融合靠近（\code{approach.py}）：} 单一传感器无法覆盖从 1 m 到 0.3 m 的全量程接近。远距阶段在 \code{run} 中循环执行“停车视觉定位 $\to$ 计算偏航角与步进距离（单步上限 0.18--0.20 m）$\to$ 分段行驶”策略，平稳逼近 0.58 m 候停距离；进入近距 \code{finish_approach} 后，程序切换为 0.045 m/s 低速连续直行，由 \code{track_bottle} 在激光点云中围绕预测位置（$\pm 5.7$ cm 窗口）实时锁定瓶身回波中值直至 0.292 m 抓取位，同时排除瓶身点后监测周边非目标障碍。当瓶子进入雷达近距盲区触发 \code{BottleEchoLost} 时，系统自动停车并切换为纯深度模式确认最终停靠坐标。
+\item \textbf{单轴示教轨迹提取与中断保夹（\code{pick.py}）：} 多轴同时插值在无精确动力学标定时易产生末端路径偏移。为此，\code{validate_profile} 通过 \code{changed_axis} 自动识别相邻示教姿态间变化量最大的主导关节，容许其余非主动轴存在微小被动漂移。\code{motion} 执行前统一写入低速平稳的加减速寄存器并备份原值，下探到位后向夹爪写入 \code{HOLD_CURRENT=65} 限流闭爪，依据位置提前量与电流反馈确认夹持，随后严格逆序抬升并额外将 13 号肘部抬至 3000 刻度以增大瓶底离地间隙。\code{finally} 清理块区分了“已夹持”与“未夹持”状态：若中途异常中断，已确认夹持的 15 号夹爪不会自动张开，防止瓶子在高位坠落。
+\item \textbf{显式任务状态机与安全门控解耦（\code{runner.py}、\code{explore.py}）：} \code{MissionDrive} 继承自 \code{Survey}，将底盘自检、实时地图绑定、巡航搜索、目标锁定、对准停车、抓取抬升、持瓶收拢与运输投放组织为线性可追溯的状态机，每一跃迁均由 \code{MissionReport} 附带耗时与关键读数持久化为 JSON。在原地转向与微调逻辑（如 \code{rotate_in_place}）中，代码细化了安全判据：将“仅时间戳轻微陈旧但实体危险计数为零”的告警与真实物理碰撞/悬崖事件区分开，既守住硬件安全红线，又消除了正常转向过程中的误停。
+\end{itemize}
+
+\section{案例复现与结果}
+
+\subsection*{关口 1：连接与自检 \ev{E01}}
+\textbf{方法与结果：} 通过无线 SSH 登录 3 号车并核对网卡 MAC 与 FTDI 转接板标识，运行 \code{doctor} 与环境自检脚本。\code{turtlebot4.service} 状态为 \code{active}，DepthAI 相机驱动、\code{slam_toolbox}、\code{nav2_map_server} 与导航包全部定位成功，19 个 Python 依赖模块无缺失；车端 43 份部署文件的 SHA-256 摘要与清单逐一吻合，确认底层系统服务与软件部署完整一致。
+
+\subsection*{关口 2：底盘与感知 \ev{E02}}
+\textbf{方法与结果：} 离座后先核查车轮使能、电量与危险检测状态，再通过键盘 W/A 键执行三段直行与一段原地左转，每段完全停稳后记录里程计首末位姿差（平面欧氏距离作为位移，偏航角差作为转角，见表~\ref{tab:drive}）。四段动作末帧线速度与角速度均归零，三段直行累计位移 13.778 cm，左转 13.335$^\circ$ 且伴随仅 0.210 cm 的平面偏移，体现了 Create 3 差速底盘良好的原地转向同心度。同期传感器窗口内，\code{/scan} 更新 98 帧且单帧含 562 个有效回波，\code{/odom} 更新 260 帧，彩色相机更新 100 帧，雷达与里程计末帧消息龄分别为 0.151 s 和 0.091 s，验证了感知与运动控制闭环的实时性。
+
+\begin{table}[H]\centering\small
+\caption{键盘控制的里程计复核}\label{tab:drive}
+\begin{tabular}{@{}lrrrc@{}}\toprule
+动作段 & 位移/cm & 偏航变化/$^\circ$ & 里程计帧数 & 末帧速度/(m/s，rad/s) \\\midrule
+第一次直行 & 3.897 & $+0.393$ & 33 & 0，0 \\
+第二次直行 & 6.278 & $-0.217$ & 38 & 0，0 \\
+原地左转 & 0.210 & $+13.335$ & 42 & 0，0 \\
+第三次直行 & 3.603 & $+0.465$ & 39 & 0，0 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{关口 3：机械臂 \ev{E03}}
+\textbf{方法与结果：} 运行 \code{ArmCheck} 连续五轮轮询五轴寄存器，全部稳定响应；以初始位 $\pm 30$ 刻度为目标执行双向往返试动，各轴回程误差控制在 0--2 刻度（表~\ref{tab:arm}），折合角度重复精度优于 $0.18^\circ$，满足末端毫米级对准需求。肘部三段小幅点动从 2297 移至 2280，连续键控 22.84 s 内采样 253 点，最大偏转 $16.26^\circ$、松键后稳态保持在 $15.91^\circ$（图~\ref{fig:elbow}），两者相差 $0.35^\circ$ 反映制动停止时的轻微回弹；腕部上力保持 60 次采样最大波动仅 1 刻度且最低电压维持在 12.3 V，验证了重力载荷下位置环的静态刚度与供电稳定性。
+
+\begin{table}[H]\centering\small
+\caption{五轴初始位往返试动（编码器刻度）}\label{tab:arm}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+关节 & 初始位 & 试动一 & 试动二 & 回程 & 误差 \\\midrule
+11 底座 & 3266 & 3294 & 3245 & 3265 & 1 \\
+12 肩 & 2322 & 2340 & 2303 & 2320 & 2 \\
+13 肘 & 1907 & 1932 & 1884 & 1906 & 1 \\
+14 腕 & 2936 & 2964 & 2913 & 2936 & 0 \\
+15 夹爪 & $-211$ & $-181$ & $-234$ & $-211$ & 0 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.66\linewidth]{elbow.pdf}
+\caption{肘部连续键控的偏转角，偏转量 $=\lvert p-2281\rvert\times360^\circ/4096$。录像见 \video{elbow-trace.mp4}{反馈回放}、\video{elbow.mp4}{分段点动}。}\label{fig:elbow}
+\end{figure}
+
+\subsection*{关口 4：建图与自主探索 \ev{E04、E08}}
+\textbf{手动建图：} 3 号车启动 \code{Slam} 并在键控行驶中保存 8 份 0.05 m 分辨率栅格地图。图~\ref{fig:maps} 的连续三次保存清晰呈现了观测视野随底盘推进逐步扩展的过程：空闲栅格由 11{,}981 格增至 14{,}404 格，净增 2{,}423 格（约 6.06 m$^2$）；另记录到 6 次连续 \code{/map} 更新，地图扩展至 $358\times206$ 格。\code{ExploreCheck} 结合实时栅格与激光通道约束给出两次首段规划：直行 0.15 m 与先转向 $20^\circ$ 再前进 0.24 m。
+
+\textbf{自主探索实走：} 5 号车运行 \code{auto_survey.py}，在 0.14 m 栅格分辨率下使稀疏雷达点云形成连续的 0.32 m 安全可通行圆盘，单进程内连贯完成 360$^\circ$ 原地旋转建图（累计转角 6.315 rad）与 4 段自动前进（每段约 0.24 m，总行程 0.969 m），自动保存 $89\times119$ 格地图；同一建图会话中同步通过巡航准备联检（雷达 356 个有效点、SLAM 实时输出 $96\times155$ 格地图、Atlas 推理链路正常）。
+
+\begin{figure}[H]\centering
+\includegraphics[width=.3\linewidth]{map_before.png}\hfill
+\includegraphics[width=.3\linewidth]{20261212_102359.png}\hfill
+\includegraphics[width=.3\linewidth]{map_after.png}
+\caption{连续三次保存的局部地图；黑为占用，白为空闲，灰为未知。演示见 \video{drive-and-detect.mp4}{键控与建图}。}\label{fig:maps}
+\end{figure}
+
+\subsection*{关口 5：实时识别与定位 \ev{E05}}
+\textbf{实时推理与近距深度：} 板端健康检查返回 \code{ready} 后，单图请求返回 HTTP 200、标签 \code{bottle}、置信度 0.6454、检测框 $[246,257,292,375]$。接入车载连续视频流后，11.6 s 实时录像的 45 个源帧全部检出目标瓶，板端推理耗时中位数稳定在 23.13 ms，车板往返耗时中位数 184.7 ms（\video{bottle-live.mp4}{实时识别}）。开启 \code{RgbdNear} 后彩色图与深度图分辨率均为 $640\times480$，单帧有效深度像素达 124{,}401 个（占全图 40.5\%），改进时间配对机制后两次实车复测的 RGB 与深度时间差压缩至 0.07 ms。
+
+\textbf{三维定位与交叉复核：} 系统在检测框内采样聚类并以三帧坐标中位数确认空间位置（表~\ref{tab:loc}），其中桌面第 1 轮在 247 个采样点中取得 236 个有效深度并聚类保留 169 点，结合相机内参 $f_x=f_y\approx502.89$ px、主点 $(327.27,243.28)$ 转入 \code{base_link}。四组不同距离与高度场景的三帧离散度分布在 0.7--9.7 mm，且随保留深度点数增加呈显著收敛趋势（桌面第 2 轮保留 195 点时离散度仅 0.7 mm）。另一次停车复核测得瓶身位于车前 32.39 cm、右 0.47 cm，三次激光扫描在对应方位分别匹配 6、9、8 个实体回波点，视觉与雷达空间一致性检查返回 \code{PASS}。
+
+\begin{figure}[H]\centering
+\includegraphics[width=.7\linewidth]{recognition.pdf}
+\caption{左：单图请求的场景；右：桌面第 1 轮定位确认帧，框为 $[254,261,335,474]$。}\label{fig:recog}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{四组场景的三帧定位（\code{base_link}）}\label{tab:loc}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+场景 & 前向/cm & 左向/cm & 高度/cm & 末帧保留点 & 离散度/mm \\\midrule
+地面 B 组 & 48.59 & $-5.52$ & 10.23 & 231 & 4.2 \\
+支撑姿态 & 42.19 & $-11.53$ & 8.76 & 52 & 9.7 \\
+桌面第 1 轮 & 35.29 & 2.80 & 10.17 & 169 & 6.3 \\
+桌面第 2 轮 & 33.19 & $-0.97$ & 11.68 & 195 & 0.7 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{关口 6：系统联合验证 \ev{E06、E08}}
+\textbf{固定工位抓放（3 号车）：} 使用 \code{BottleGuide} 登记空爪开位 5213、闭位 6297 与手腕六步下探轨迹（表~\ref{tab:teach}），11、12 号保持在 2306、2200，13 号为 2100--2101；示教瓶身位于车前 32.09 cm、左 3.08 cm、高 11.09 cm（322 点，离散度 3.0 mm）。\code{BottlePick} 复测目标 $(32.09,3.18,11.19)$ cm 后自动下探闭爪，夹爪在 5660 刻度停止（较空爪闭位提前 637 刻度）且电流维持 65 ticks，准确触发夹持判定。六步逆序抬升中，手腕每步实测反馈均稳定滞后目标 5 刻度（约 $0.44^\circ$），直观反映了持瓶重力矩在位置比例控制下的微小静差；回到高位后三次复读手腕稳定在 1655、夹爪 5674、电流 64--65 ticks、电压 12.1 V、温度 35 $^\circ$C，无滑脱或过热。随后经 \code{PLACE}、\code{SUPPORTED}、\code{CLEAR} 原位放稳撤回，95.69 s 车载录像内的 376 次推理全部检出瓶子，框下缘纵坐标在抬升前、抬起、放回后依次为 477、451、478 px（图~\ref{fig:trial}），放回像素偏差仅 1 px。
+
+\begin{table}[H]\centering\small
+\caption{3 号车 14 号手腕示教目标与抬升反馈（刻度）；抬升按下探逆序执行。}\label{tab:teach}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+步序 & 高位 & 1 & 2 & 3 & 4 & 5 & 6 \\\midrule
+下探示教目标 & 1651 & 1676 & 1702 & 1728 & 1753 & 1779 & 1812 \\
+抬升实测反馈 & 1656 & 1681 & 1707 & 1733 & 1758 & 1784 & — \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{frame-161.jpg}\caption{抬升前}\end{subfigure}\hfill
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{frame-201.jpg}\caption{抬起}\end{subfigure}\hfill
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{frame-261.jpg}\caption{放回后}\end{subfigure}\hfill
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{gripper-side.jpg}\caption{现场夹口近照}\end{subfigure}
+\caption{3 号车定点抓放画面。视频见 \video{atlas-trial.mp4}{车载识别}、\video{grasp-side.mp4}{现场侧拍}。}\label{fig:trial}
+\end{figure}
+
+\textbf{自动靠近、抓取与放下（5 号车）：} 5 号车完成本车示教标定（开爪 3096、闭爪 2446，侧面与抓取高位 13 号 2300）并运行重构后的 \code{tb4} 联合任务链路。地面实测中，小车从远处锁定直立空瓶（初始三维定位 $x=0.882$ m）后自主分段前进并精确停靠在抓取走廊内（配准深度复测 $x=0.325$ m、$y=-0.010$ m）；在完整联调任务中，\code{runner.py} 依次通过 \code{bottle_locked}、\code{aligned_and_stopped}、\code{grasp_path_started}、\code{grip_feedback}（停止位置 2452、电流 $-33$ ticks）、\code{raised_with_grip_feedback} 与 \code{fold_with_bottle}，实机连贯完成了自动靠近、展臂对准、夹持抬起与转臂平稳放下（图~\ref{fig:final}）。
+
+\begin{figure}[H]\centering
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{final-approach.jpg}\caption{自动靠近目标瓶}\end{subfigure}\hfill
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{final-reach.jpg}\caption{停车展臂对准}\end{subfigure}\hfill
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{final-lift.jpg}\caption{夹持抬起空瓶}\end{subfigure}\hfill
+\begin{subfigure}{.24\linewidth}\includegraphics[width=\linewidth]{final-place.jpg}\caption{转臂并放下}\end{subfigure}
+\caption{5 号车自动定位、靠近、抓取与放下实机过程，完整视频见 \video{final.mp4}{全流程实拍}。}\label{fig:final}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{关口记录表}\label{tab:gates}
+\begin{tabularx}{\linewidth}{@{}p{25mm}p{16mm}p{18mm}X@{}}\toprule
+关口 & 完成情况 & 证据 & 问题及处理结果 \\\midrule
+1 连接与自检 & 完成 & E01 & 建立网卡与转接板硬件身份核对，消除跨车误连 \\
+2 底盘与感知 & 完成 & E02 & 识别 \code{BACKUP_LIMIT} 后退限位，验证前进与转向闭环 \\
+3 机械臂 & 完成 & E03 & 夹爪按多圈读数随上电实测登记开闭位，往返误差 $\le 2$ 刻度 \\
+4 建图与地图 & 完成 & E04、E08 & 3 号车保存 8 份地图；5 号车以 0.14 m 栅格完成 0.969 m 自主探索 \\
+5 识别与定位 & 完成 & E05 & 修正错帧配对与透明瓶深度聚类，三帧离散度低至 0.7 mm \\
+6 联合验证 & 完成 & E06--E08 & 3 号车完成定点抓放；5 号车完成自动靠近、夹取抬升与放下 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{问题诊断与分析}
+
+\subsection{多车同镜像环境下的跨车误连}
+\textbf{现象与根因：} 早期键控调试中，终端回读显示舵机位置随指令变化，但眼前小车保持静止。比对两次 SSH 会话列出的串口设备清单，发现机械臂 FTDI 转接板序列号不一致，揭示出根因在于同批小车共用克隆镜像导致 SSH 主机指纹相同，叠加实验室 DHCP 地址漂移，使得控制端连入了另一台空闲车辆。\textbf{处理与验证：} 组内将无线网卡 MAC、FTDI 转接板序列号与本机公钥统一登记，每次会话先核对硬件标识再下发运动指令 \ev{E01}；在 5 号车入口脚本中进一步将其固化为自动前置校验，连接通过即返回 \code{CAR5_OK} \ev{E08}，此后未再发生错连。
+
+\subsection{RGB—深度异步错帧与大消息反序列化异常}
+\textbf{现象与根因：} 早期自检程序只要彩色与深度通道各收到两帧便立即配对，未约束两帧的时间戳间隔，导致实测出现 699.84 ms 的严重错帧；后续在 5 号车联调高频深度流时，\code{rclpy} 直接将大尺寸 \code{Image} 转换为 Python 对象偶发类型转换报错，引发定位中断。\textbf{处理与验证：} 首先修改 \code{rgbd_check.py}，在 12 s 窗口内等待满足 60 ms 上限的新图像对，六项单元测试全部通过，实车配对时间差压缩至 0.07 ms，离座复测单帧取得 85{,}146 个有效深度像素 \ev{E05}；随后在重构后的 \code{bottle.py} 中将订阅切换为 \code{raw=True} 并显式调用 \code{deserialize_message}，彻底消除了大图像回调中断。
+
+\subsection{透明瓶身的双目深度稀疏与背景穿透}
+\textbf{现象与根因：} 地面 A 组测试中，42 帧图像全部稳定检出瓶子，但配对深度帧内检测框的有效采样点中位数仅为 13。核对源图可见透明瓶壁缺乏表面纹理，双目立体匹配无法在瓶壁形成可靠视差，大量采样像素实际穿透瓶身落在了后方地面与墙面上（图~\ref{fig:transp} 左）。\textbf{处理与验证：} 将印字标签转向相机以提供高对比度局部纹理后，桌面第 1 轮有效深度点中位数跃升至 229（图~\ref{fig:transp} 右）；同时算法层引入近距 25\% 分位数深度聚类与 \code{paired_label_point} 上下标签边缘一致性校验，自动剥离穿透到远处的背景离群点，使近距定位离散度收敛至毫米级 \ev{E05}。
+
+\begin{figure}[H]\centering
+\includegraphics[width=.28\linewidth]{transparent-probeA.jpg}\hspace{6mm}
+\includegraphics[width=.28\linewidth]{label-table1.jpg}
+\caption{深度排查源图对照：左为地面 A 组，右为桌面第 1 轮。}\label{fig:transp}
+\end{figure}
+
+\subsection{3 号车雷达测距故障定位、5 号车恢复与探索参数优化}\label{sec:lidar}
+\textbf{现象与分层诊断：} 3 号车在联调中连续两次离座自检收到 177、176 条 \code{/scan} 消息，有效回波却全部归零（此前同车在座单帧有 520 点、离座有 530--534 点）。在座连续复测 362 帧仍逐帧为零，而扫描频率 7.54 Hz 正常、TF 变换可用，初步排除了 ROS 通信链路中断。为进一步区分驱动软件与雷达硬件故障，本组绕过 ROS 直接读取串口原始字节流：被动采样的 406 个数据包校验全部通过且角度跨零 37 次，证明电机转子与通信协议均正常，异常精准定位于光学测距端 \ev{E07}。软复位后按 0.15--12 m 量程遍历四种扫描模式复测：Standard 模式下 5{,}449 个距离值全为 0；Express 模式 12{,}736 个值中仅 1 个非零值（118 mm，低于最小量程）；Boost 模式 8{,}512 个主距离值全为 0；Sensitivity 模式 137 帧中仅 5 帧出现 27 个有效点且集中于同一 $10^\circ$ 扇区。恢复原模式后 77 帧有 76 帧零有效点；在车前 50 cm 放置高反射白纸板复测 92 帧，94{,}341 个值中 94{,}320 个为无穷大、其余 21 个均小于 136 mm，30--80 cm 目标区间有效点为 0。全套定量数据随即整理归档并提交实验室报修。
+
+\textbf{换车接入与联调攻关：} 组内迅速切换至 5 号车（资产编号 23009403）接续实验。无线复测确认雷达单帧 478 个有效回波，RGB（$480\times480$）与深度（$1280\times720$）配对差 10.08 ms，有效深度达 616{,}147 像素。联调中又连续排除了两类隐蔽工程障碍：其一，自主探索使用默认 0.05 m 栅格时，稀疏激光射线间的未知空隙使 0.32 m 安全圆盘无法生成合法候选，而设为 0.15 m 时因单精度浮点表示 $0.15000000596$ 略超代码 \code{resolution <= 0.15} 的严格上限导致地图被持续丢弃，最终改用 0.14 m 栅格一举打通 0.969 m 自主探索；其二，接手机械臂时五轴处于失能状态且 11 号底座读数（5940）超出单圈写入上限，组内通过锁定其余关节、人工将 11 号回调至合法区间并小步归位，使 \code{arm-home} 成功恢复至 \code{2742/807/1186/1196/3056} 且五轴零错误，随后顺利完成自动靠近、抓取与放下全流程实机验证 \ev{E08}。
+
+\section{总结与自主拓展}
+
+\subsection{拓展：置信度阈值在静止定位与动态遮挡抓放中的权衡}
+\textbf{问题与实验设计：} 提高 YOLO 置信度阈值能抑制背景误检，但过高阈值会在机械臂进入视野遮挡瓶身时中断观测。本组利用 \code{live_yolo.py}、\code{live_yolo_2.py} 在同一工位两轮各 50 个静止源帧上遍历 0.40--0.93 阈值，记录唯一瓶框帧数与 \code{confirmed} 三帧定位确认次数；再利用 \code{verify.py} 将同一阈值梯度离线回放至 376 帧连续抓放录像记录，定量对比静态与动态场景的敏感度差异 \ev{E05、E06}。
+
+\begin{table}[H]\centering\small
+\caption{置信度阈值对照}\label{tab:conf}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+阈值 & 0.40 & 0.60 & 0.80 & 0.85 & 0.90 & 0.92 & 0.93 \\\midrule
+静止第 1 轮：瓶框帧数/确认次数 & 50/47 & 50/47 & 50/47 & 50/47 & 50/47 & — & — \\
+静止第 2 轮：瓶框帧数/确认次数 & 50/47 & — & 50/47 & — & 50/47 & 49/46 & 33/31 \\
+抓放录像：保留帧数（/376） & 376 & 372 & 312 & 245 & 0 & 0 & 0 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.66\linewidth]{confidence.pdf}
+\caption{每个源帧的最高瓶子置信度随抓放过程变化，横轴以首帧为时间零点。}\label{fig:conf}
+\end{figure}
+
+\textbf{结果分析：} 表~\ref{tab:conf} 与图~\ref{fig:conf} 揭示了静态标定与动态作业间的显著分布偏移：静止场景下瓶身完整无遮挡，阈值升至 0.90 仍保持 100\% 检出，直至 0.93 才明显衰减；但在实际抓放录像中，最高置信度仅为 0.8927，且在夹爪与瓶口重叠瞬间跌至 0.5404（第 208 帧），因为夹指遮挡了瓶盖与瓶颈的判别性局部特征，导致目标存在度与类别得分同步下降。若依据静止测试选取 0.90 阈值，抓放全程将损失 100\% 的有效观测。因此，系统在 \code{bottle.py} 中坚持保留 0.40 检测阈值以保障遮挡期的召回率，而将抑噪职责后移至几何层的近距深度聚类与连续帧空间一致性校验，实现了高召回与低误定位的协同平衡。
+
+\subsection{总结}
+本项目先后在 3 号车与 5 号车上完成了从硬件自检、底盘键控、机械臂标定、激光 SLAM 建图与自主探索、端侧 YOLO 识别与三维定位，到自动靠近、抓取抬升与平稳放下的全部六个关口验证。工程实践深刻表明，移动操作系统的鲁棒性并非取决于单个算法模块的孤立精度，而在于跨层接口的确定性契约：硬件身份指纹保证了指令指向的唯一性，源时间戳配对消除了端侧异步推理带来的时空撕裂，近距深度聚类与双传感器回退弥补了透明物体和雷达盲区的物理局限，电流限位与中断保夹则赋予了执行端基本的物理容错能力。
+
+\section{个人贡献与自评}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{14mm}p{26mm}Xp{16mm}p{15mm}@{}}\toprule
+姓名 & 学号 & 承担任务、完成情况与个人贡献 & 证据编号 & 自评/100 \\\midrule
+胡文锦 & 2024302021017 & 负责 3 号车环境部署与硬件身份校验、底盘键控与激光 SLAM 建图、Atlas 推理与近距深度配对调试、3 号车五轴标定示教与定点抓放闭环验证、置信度阈值对照实验，完成 3 号车激光雷达串口级排查报修并搭建 5 号车无线接入工具。完成情况：完成。 & E01--E07 & 100 \\\midrule
+苏泓宇 & 2024302121085 & 负责 5 号车全流程实机联调与车端 \code{tb4} 模块化代码重构，解决 0.14 m 栅格自主探索、大尺寸 ROS 图像原始订阅反序列化及机械臂硬件失能恢复问题，攻克两阶段自动靠近与近距回退逻辑，完成自动定位、靠近、抓取、抬升与放下全流程实机验证并录制最终演示视频。完成情况：完成。 & E04、E06、E08 & 100 \\\midrule
+陶赞宇 & 2025301042150 & 参与项目前期手册研读与实验准备，协助实机联调期间的底盘与机械臂现场安全监护、抓取与放回阶段的夹口及瓶底承重人工核验，负责现场侧拍视频采集、实验过程记录整理与报告内容核对。完成情况：完成。 & E02、E03、E06 & 100 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\appendix
+\section*{附录：证据与附件索引}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{10mm}p{28mm}>{\raggedright\arraybackslash}X@{}}\toprule
+编号 & 内容 & 对应材料 \\\midrule
+E01 & 环境与部署自检 & 车端环境检查、软件包清单及 ROS 2 话题自检日志 \\
+E02 & 键控与传感器 & 里程计分段记录及 \code{videos/drive-and-detect.mp4} \\
+E03 & 机械臂标定与点动 & 五轴回读、初始位标定、肘部采样及 \code{videos/elbow*.mp4} \\
+E04 & 地图与规划 & 8 份栅格地图（PGM/YAML）、探索首段规划与地图更新日志 \\
+E05 & 识别、深度与定位 & 单图与 45 帧实时识别、深度配对、四场景定位、阈值对照及 \code{videos/bottle-live.mp4} \\
+E06 & 3 号车示教与抓放 & 示教姿态、抬升电流反馈、376 帧识别记录及 \code{videos/atlas-trial.mp4}、\code{grasp-side.mp4} \\
+E07 & 3 号车雷达排查 & 本目录 \code{附件/E07_三号车雷达排查/}（串口统计、白纸板复测与报修说明） \\
+E08 & 5 号车接入与全流程 & 本目录 \code{附件/E08_五号车接入自检/}、仓库重构代码与任务日志、\code{videos/final.mp4} \\\bottomrule
+\end{tabularx}
+\end{table}
+完整源码与原始日志托管于 \url{https://github.com/asafox2086/DL_CAR}。
+
+\end{document}

@@ -1,0 +1,15 @@
+robot SHA256:wa7G4Smu8CUMorApXqBux+7kCy9PLUh29+DDVCFVGIc
+atlas SHA256:kmt4/buw4JnH1ptd2boN/pdjf2026I0C5sVGjf/mUHc
+本地工具已核对，共 72 份文件。现场数据目录为 .local/turtlebot/。
+当前 PowerShell 已载入 TB4_ROBOT_IP、TB4_ATLAS_IP 和 TB4_ATLAS_USER。
+小车 ubuntu@10.255.0.248    板卡 lab_c1g03@10.254.30.107
+工具 D:\锦\大学\大三\大三上\深度学习\DL_CAR\本机留档\5号车_23009403\.local\turtlebot
+CAR5_OK
+【停止】相机服务 /oakd/list_parameters 未回应
+舵机   电压范围        扭矩  错误   温度   位置
+ 11    10.5～10.5 V      1     0     36℃    4071
+ 12    10.3～10.3 V      1     0     36℃    687
+ 13    10.3～10.3 V      1     0     34℃    1989
+ 14    10.3～10.3 V      1     0     33℃    1205
+ 15    10.3～10.4 V      1     0     31℃    3057
+【机械臂待处理】11 号电压超出程序范围 10.8～13.5 V。11 号在首次标定范围边缘，当前姿态不适合 ArmSetup。12 号电压超出程序范围 10.8～13.5 V。13 号电压超出程序范围 10.8～13.5 V。14 号电压超出程序范围 10.8～13.5 V。15 号电压超出程序范围 10.8～13.5 V
